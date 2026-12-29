@@ -1,0 +1,43 @@
+双许可声明 / Dual License Notice
+
+代码部分（HTML/CSS/JavaScript、脚本、GitHub Actions 配置）：MIT License
+内容部分（科普文案、方法论说明、文献映射、文档与界面文案）：
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2026 谈讌 Ella
+
+-------------------------------------------------------------------------
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------
+CC BY-NC 4.0 (内容部分)
+
+你可以：分享、复制、改编本项目的文档、科普与方法论内容，用于非商业目的，
+但必须给出适当署名、提供许可链接、说明是否做了修改。
+不得将内容用于商业目的。完整法律文本：
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+-------------------------------------------------------------------------
+医疗免责 / Medical disclaimer
+
+本项目是自我记录与院外管理辅助工具，不构成医疗建议，不能替代精神科诊断、
+用药调整或心理治疗。文献内容仅供产品设计与研究规划参考。
+详见 docs/DISCLAIMER.md。
