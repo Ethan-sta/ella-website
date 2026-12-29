@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ella双相情绪管理系统 · 手机版试用</title>
+<meta name="description" content="Ella双相情绪管理系统手机版试用:情绪节律、复发预警、用药提醒、情绪急救与陪伴宠物。数据仅存本机。">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="双相管理">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuWPjOebuOaDhee7queuoeeQhuezu+e7nyIsICJzaG9ydF9uYW1lIjogIuWPjOebuOeuoeeQhiIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjZjRmN2ZiIiwgInRoZW1lX2NvbG9yIjogIiMyNTYzZWIiLCAibGFuZyI6ICJ6aC1DTiIsICJkZXNjcmlwdGlvbiI6ICLlvqror4HpmaLlpJboh6rmiJHnrqHnkIYgwrcg5oOF57uq6IqC5b6LIMK3IOWkjeWPkemihOitpiDCtyDpmarkvLTlvI/orrDlvZUo5pWw5o2u5LuF5a2Y5pys5py6KSJ9">
+<style>
+:root{--bg:#F6F5EF;--surface:#FFFDF8;--surface2:#ECEFE6;--text:#26362F;--text2:#5B6861;--text3:#66726B;--border:#DDE2D8;--primary:#426456;--soft:#DCE8DD;--ok:#3F6B4F;--warn:#8A5A1F;--danger:#9D3A3A;--shadow:none;--glow:none;--r:14px}
+html[data-theme=dark]{--bg:#151A17;--surface:#1E2622;--surface2:#232D27;--text:#E9E6DD;--text2:#A9B3AB;--text3:#8E9A92;--border:#2E3A34;--primary:#9CC2AD;--soft:rgba(156,194,173,.14);--ok:#8FC49A;--warn:#D9B36A;--danger:#E08A82;--shadow:none;--glow:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;transition:background .3s}
+html[data-theme=dark] body{background-image:none}
+.app{max-width:520px;margin:0 auto;min-height:100vh}
+.hd{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border);padding:calc(env(safe-area-inset-top) + 11px) 16px 11px;display:flex;align-items:center;gap:10px}
+.hd .lg{width:30px;height:30px;border-radius:10px;background:var(--primary);display:grid;place-items:center;font-size:16px;color:#fff}
+.hd b{font-size:15px;letter-spacing:.2px}.hd .sb{font-size:10px;color:var(--text3);display:block;margin-top:-2px}
+.hd .sp{flex:1}
+.icb{width:36px;height:36px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:16px;display:grid;place-items:center}
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 150px)}
+.t1{font-size:19px;font-weight:800;margin:6px 0 2px;letter-spacing:-.3px}
+.t2{font-size:12px;color:var(--text2);margin-bottom:14px}
+.c{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:13px}
+.c h3{font-size:13.5px;display:flex;align-items:center;gap:7px;margin-bottom:11px}
+.c h3 .r{margin-left:auto;font-size:11px;color:var(--text3);font-weight:400}
+.b{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 14px;font-size:13px;min-height:44px;cursor:pointer;transition:.15s}
+.b:active{transform:scale(.97)}
+.b.pri{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+html[data-theme=dark] .b.pri{color:#08131a}
+.b.sm{min-height:36px;padding:7px 11px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.muted{color:var(--text2)}.tiny{font-size:11px}.small{font-size:12.5px}.mt{margin-top:10px}.mb{margin-bottom:10px}
+.pill{display:inline-block;font-size:10.5px;padding:3px 9px;border-radius:20px;background:var(--surface2);border:1px solid var(--border);color:var(--text2)}
+.pill.on{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme=dark] .pill.on{color:#08131a}
+input,select,textarea{background:var(--surface2);border:1px solid var(--border);border-radius:11px;color:var(--text);padding:11px;font-size:13.5px;outline:none;width:100%;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+label.fld{display:block;font-size:11.5px;color:var(--text2);margin:9px 0 5px}
+.empty{text-align:center;padding:20px;color:var(--text3);font-size:12.5px}
+.divider{height:1px;background:var(--border);margin:13px 0}
+/* 每日一夸 */
+.affirm{background:linear-gradient(135deg,var(--soft),var(--surface) 65%);border:1px solid var(--primary);border-radius:20px;padding:18px 16px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+html[data-theme=dark] .affirm{border-color:var(--primary);box-shadow:var(--glow)}
+.affirm:before{content:"";position:absolute;top:-40px;right:-30px;width:130px;height:130px;border-radius:50%;background:var(--primary);opacity:.08}
+.affirm .lab{font-size:10px;letter-spacing:3px;color:var(--primary);font-weight:800}
+.affirm .q{font-size:17px;font-weight:700;line-height:1.65;margin:9px 0 4px;position:relative}
+.affirm .ic{font-size:30px;position:absolute;right:4px;top:14px;opacity:.9}
+.affirm .cat{font-size:11px;color:var(--text3)}
+/* 心境打分 */
+.scores{display:flex;gap:6px;overflow-x:auto;padding:3px 0 6px;scrollbar-width:none}
+.scores::-webkit-scrollbar{display:none}
+.score{flex:0 0 42px;height:42px;border-radius:13px;border:1px solid var(--border);background:var(--surface2);font-weight:700;font-size:14px;color:var(--text2);cursor:pointer}
+.score.on{background:var(--primary);color:#fff;border-color:var(--primary);transform:scale(1.06)}
+html[data-theme=dark] .score.on{color:#08131a}
+/* 列表项 */
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.li:last-child{border-bottom:none}
+.li .txt{flex:1;min-width:0}
+.li .sub{font-size:11px;color:var(--text3)}
+.li input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--primary)}
+.done{text-decoration:line-through;color:var(--text3)}
+.tag{font-size:10px;padding:2px 7px;border-radius:7px;background:var(--soft);color:var(--primary)}
+.warnbox{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border:1px solid var(--warn);border-radius:14px;padding:13px;font-size:12.5px;margin:10px 0}
+.okbox{background:color-mix(in srgb,var(--ok) 10%,var(--surface));border:1px solid var(--ok);border-radius:14px;padding:13px;font-size:12.5px;margin:10px 0}
+/* 底部导航 */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(env(safe-area-inset-bottom) + 7px);max-width:520px;margin:0 auto}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--text3);cursor:pointer;padding:4px 0}
+.tab .i{font-size:20px;line-height:1.2}
+.tab.on{color:var(--primary);font-weight:700}
+/* 弹层 */
+.overlay{position:fixed;inset:0;background:rgba(10,7,19,.5);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--surface);border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:86vh;overflow-y:auto;padding:20px 18px calc(env(safe-area-inset-bottom) + 24px);animation:up .25s ease;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.sheet h2{font-size:17px;margin-bottom:8px;padding-right:30px}
+.sheet .x{position:absolute;right:16px;top:14px;border:0;background:var(--surface2);width:32px;height:32px;border-radius:50%;font-size:17px;color:var(--text2)}
+.overlay{position:fixed}
+.toasts{position:fixed;top:calc(env(safe-area-inset-top) + 66px);left:12px;right:12px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto}
+.toast{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--primary);border-radius:12px;padding:11px 13px;font-size:12.5px;box-shadow:var(--shadow);animation:slidein .25s}
+.toast b{display:block}
+/* 宠物 */
+.pet{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 78px);width:104px;z-index:50;user-select:none;transition:transform .28s}
+.pet .pet-body{text-align:center;cursor:pointer}
+.pet .pet-svg{width:104px;height:104px;display:block;margin:0 auto;overflow:visible;animation:petFloat 3.4s ease-in-out infinite;transform-origin:60px 104px;filter:drop-shadow(0 8px 12px rgba(30,20,60,.14))}
+html[data-theme=dark] .pet .pet-svg{filter:drop-shadow(0 0 12px rgba(0,0,0,.4))}
+.pet .pet-svg .pet-body-g{animation:petBreathe 3.4s ease-in-out infinite;transform-origin:60px 92px}
+.pet .pet-svg .pet-head-g{animation:petNod 4.6s ease-in-out infinite;transform-origin:60px 78px}
+.pet .pet-svg .pet-tail-g{animation:petTail 2.1s ease-in-out infinite;transform-origin:84px 88px}
+.pet .pet-svg .pet-wing{animation:petWing 2.8s ease-in-out infinite;transform-origin:60px 66px}
+.pet .pet-svg .pet-eye{animation:petBlink 5.6s infinite;transform-box:fill-box;transform-origin:center}
+.pet .pet-svg .pet-ear-l{animation:petEar 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom right}
+.pet .pet-svg .pet-ear-r{animation:petEar 4.8s ease-in-out .22s infinite;transform-box:fill-box;transform-origin:bottom left}
+.pet .pet-svg .pet-spark{animation:petSpark 1.5s ease-in-out infinite}
+.pet .pet-svg.happy{animation:petHop .48s ease 3}
+@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.8deg)}}
+@keyframes petBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+@keyframes petNod{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.6deg)}}
+@keyframes petTail{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+@keyframes petWing{0%,100%{transform:scaleY(.94)}50%{transform:scaleY(1.06)}}
+@keyframes petBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes petEar{0%,88%,100%{transform:rotate(0)}93%{transform:rotate(-6deg)}}
+@keyframes petSpark{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes petHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-17px) rotate(-4deg)}}
+.pet .pn{font-size:10px;color:var(--text3);text-align:center;margin-top:-6px}
+.pet.travel{width:98px;pointer-events:none;bottom:auto;right:auto}
+.pet.travel .pn{display:none}
+.pet.travel .pet-svg{width:98px;height:98px;pointer-events:auto}
+.petgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-height:46vh;overflow-y:auto;padding:3px}
+.petopt{border:1px solid var(--border);border-radius:14px;padding:7px 3px;text-align:center;background:var(--surface2);font-size:10.5px}
+.petopt.on{border-color:var(--primary);background:var(--soft)}
+.petopt svg{width:58px;height:58px;display:block;margin:0 auto}
+.bigpet{width:170px;height:170px;margin:0 auto;display:block}
+.bigpet svg{width:170px!important;height:170px!important}
+/* 呼吸球 */
+.orb{width:120px;height:120px;border-radius:50%;margin:18px auto;background:var(--primary);display:grid;place-items:center;color:#fff;font-size:17px;font-weight:700;transition:transform 4s ease}
+html[data-theme=dark] .orb{color:#08131a}
+/* 曲线 */
+.chart{width:100%;height:auto;display:block}
+.menu{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--border);font-size:13.5px}
+.menu:last-child{border-bottom:none}
+.menu .mi{font-size:20px;width:28px;text-align:center}
+.menu .ms{margin-left:auto;color:var(--text3);font-size:11px}
+
+.hd>div:nth-child(2){flex:1;min-width:0;overflow:hidden}
+.hd b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .sb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .sp{flex:0}
+.hd .lg{flex:0 0 30px}.icb{flex:0 0 36px}
+.tab{min-width:0}
+.seg{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg .pill{flex:0 0 auto;padding:8px 15px;font-size:12px;cursor:pointer;border-radius:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick .b{display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left;font-size:12.5px}
+.bk{position:absolute;left:14px;top:14px;border:0;background:var(--surface2);color:var(--text2);font-size:12px;padding:5px 10px;border-radius:9px;cursor:pointer}
+.sheet{position:relative}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+details>summary:after{content:'⌄';float:right;color:var(--text3)}
+details[open]>summary:after{content:'⌃'}
+.fold{border-top:1px solid var(--border);margin-top:12px;padding-top:4px}
+html.low-stim *,html.low-stim *::before,html.low-stim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.low-stim .pet,html.low-stim .affirm,html.low-stim #btnAffirm,html.low-stim .tab[data-v=petpage]{display:none!important}
+html.low-stim .tabbar{grid-template-columns:repeat(4,1fr)}
+
+/* ============ v4.4 · 字号与配色（用户可调，仅影响显示） ============ */
+html{--fs:1.06}
+html[data-fs="s"]{--fs:1}
+html[data-fs="m"]{--fs:1.06}
+html[data-fs="l"]{--fs:1.16}
+html[data-fs="xl"]{--fs:1.27}
+html[data-fs] body{zoom:var(--fs)}
+html[data-fs] .app{min-height:calc(100vh / var(--fs))}
+
+html[data-palette="sage"]{--bg:#E9EEE7;--surface:#FDFEFA;--surface2:#E6ECE0;--text:#2E3A31;--text2:#5F6C59;--text3:#6E7A66;--border:#D6DECD;--primary:#5A7C58;--soft:#DEE8D6;--ok:#5A7A54;--warn:#87642F;--danger:#9E5543}
+html[data-theme=dark][data-palette="sage"]{--bg:#1B211D;--surface:#2B312B;--surface2:#3A4035;--text:#E8EBE2;--text2:#BFC7B8;--text3:#939C8B;--border:#3A4439;--primary:#A9C79B;--soft:rgba(90,124,88,.24);--ok:#B0C79C;--warn:#CFB273;--danger:#DFA08B}
+html[data-palette="mist"]{--bg:#E7ECF0;--surface:#FBFDFF;--surface2:#E2EAF0;--text:#2B3742;--text2:#586673;--text3:#63707C;--border:#D3DEE6;--primary:#4E7590;--soft:#D8E5EE;--ok:#4E7A67;--warn:#8A6A34;--danger:#9C5348}
+html[data-theme=dark][data-palette="mist"]{--bg:#171C21;--surface:#262D34;--surface2:#343C44;--text:#E6EAEF;--text2:#B8C2CC;--text3:#8C97A2;--border:#374252;--primary:#9CC0D8;--soft:rgba(78,117,144,.24);--ok:#A2C6B4;--warn:#D3B378;--danger:#E0A294}
+html[data-palette="rose"]{--bg:#F2E9E6;--surface:#FFFCFA;--surface2:#F4E8E7;--text:#3E2E2E;--text2:#6B5959;--text3:#77625F;--border:#E2D3CF;--primary:#A2645F;--soft:#F3E0DC;--ok:#6F7A5C;--warn:#93693A;--danger:#A04B45}
+html[data-theme=dark][data-palette="rose"]{--bg:#221B1C;--surface:#342B2C;--surface2:#433738;--text:#EFE4E1;--text2:#CBB9B6;--text3:#9F8C8A;--border:#4A3D3E;--primary:#D6A196;--soft:rgba(162,100,95,.24);--ok:#BEC59D;--warn:#D8B77F;--danger:#E4A096}
+.fs-row{display:flex;gap:7px;flex-wrap:wrap}
+.fs-row .pill{font-family:inherit;cursor:pointer;min-height:32px;padding:5px 12px;font-size:12px}
+.pal-row{display:flex;gap:8px;flex-wrap:wrap}
+.pal-chip{display:flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;font-family:inherit}
+.pal-chip.on{border-color:var(--primary);background:var(--soft);color:var(--primary);font-weight:700}
+.pal-chip i{width:10px;height:10px;border-radius:50%;display:block}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="hd">
+  <div class="lg">🌿</div>
+  <div><b>Ella双相情绪管理系统</b><span class="sb">手机版试用 · v4.6 · 数据仅存本机</span></div>
+  <div class="sp"></div>
+  <button class="icb" id="btnQuick" title="快捷记录">＋</button>
+  <button class="icb" id="btnAffirm" title="每日一夸">✨</button>
+  <button class="icb" id="btnTheme" title="切换主题">🌙</button>
+ </header>
+ <main id="page"></main>
+ <nav class="tabbar">
+  <div class="tab on" data-v="today"><span class="i">🏠</span>今日</div>
+  <div class="tab" data-v="record"><span class="i">📝</span>记录</div>
+  <div class="tab" data-v="firstaid"><span class="i">🧰</span>急救</div>
+  <div class="tab" data-v="petpage"><span class="i">🐾</span>伙伴</div>
+  <div class="tab" data-v="me"><span class="i">⚙️</span>我的</div>
+ </nav>
+</div>
+<div id="toasts" class="toasts"></div>
+<div id="overlay" class="overlay"><div class="sheet" id="modal"></div></div>
+<div id="pet" class="pet"><div class="pet-body" id="petBody"></div></div>
+<script>
+const AFFIRMATIONS=[
+["你已经在认真照顾自己了,这件事本身就值得被肯定。","🌱","自我接纳"],
+["情绪会起伏,但你不是情绪本身。你比今天的感觉更强大。","🌊","自我接纳"],
+["哪怕今天只做了一件小事,那也是向前走了一步。","👣","坚持与努力"],
+["允许自己慢下来,休息不是失败,是修复的一部分。","🛋️","身体与节律"],
+["你不需要每天都完美,你只需要每天都回来。","🔁","自我接纳"],
+["能察觉到变化,说明你一直在用心观察自己,这很了不起。","🔍","坚持与努力"],
+["过去那些难熬的日子,你都走过来了。今天也可以。","💪","难熬时刻"],
+["照顾好自己不是自私,而是你给这个世界最好的礼物。","🎁","自我接纳"],
+["无论今天心境如何,你都值得被温柔对待——包括被你自己。","🫶","自我接纳"],
+["规律服药、好好睡觉,这些平凡的小事,正是你为自己搭起的保护网。","🕸️","身体与节律"],
+["你不是你的诊断。你是一个完整、丰富、正在努力生活的人。","🌈","去病耻感"],
+["今天或许不容易,但你没有放弃,这已经足够勇敢。","⭐","难熬时刻"],
+["把此刻的焦虑放一放,先做一次深呼吸。此刻是安全的。","🌬️","情绪与想法"],
+["进步不总是线性的,反复也不代表倒退。你仍在路上。","🧭","坚持与努力"],
+["有人在乎你。如果暂时想不起是谁,那就先让我陪着你。","🤝","求助与连接"],
+["你能为自己建立这样一套管理系统,说明你对自己充满责任感。","📋","坚持与努力"],
+["情绪的高与低,都不定义你的价值。你本来就值得。","💎","自我接纳"],
+["少睡不等于精力好,多睡不等于懒。相信记录,不妄下判断。","📊","身体与节律"],
+["你比自己想象中更有韧性。看看过去,你已经证明过很多次了。","🧱","难熬时刻"],
+["照顾好身体,就是在为情绪稳定打地基。每一顿饭、每一次散步都算数。","🍚","身体与节律"],
+["不必和任何人比较。你的节奏,就是最适合你的节奏。","⏳","自我接纳"],
+["现在的你,正在为未来的自己铺路。未来的你会感谢现在的坚持。","🌉","希望与未来"],
+["如果你今天只做到了'活着',那也已经很好了。真的。","🫧","难熬时刻"],
+["想法只是想法,不是事实。你可以看着它来,也看着它走。","☁️","情绪与想法"],
+["寻求帮助是有力量,不是软弱。你一直都很努力。","🧲","求助与连接"],
+["你的价值不由今天的心情评分决定。它是恒定的。","⚖️","自我接纳"],
+["给现在的自己一个拥抱吧。你辛苦了。","🤗","自我接纳"],
+["哪怕世界很吵,你也可以为自己留一处安静的角落。","🍃","情绪与想法"],
+["你比昨天更了解自己一点,这就是成长。","📈","坚持与努力"],
+["把今天的担忧交给明天,现在只做眼前这一件小事。","🕰️","功能与日常"],
+["保持好奇,保持善意——尤其是对你自己。","🔆","希望与未来"],
+["你已经走过了那么多黑夜,请相信黎明一定会来。","🌅","希望与未来"],
+["你不需要向任何人证明你在努力生病或努力好起来。","🕊️","去病耻感"],
+["用'这是症状在变化'代替'我怎么又这样',是很大的一步。","🔤","去病耻感"],
+["按时吃药不是软弱,是你为自己做的清醒选择。","💊","身体与节律"],
+["记录不是为了审判自己,是为了更早看见自己需要支持。","📓","坚持与努力"],
+["被照顾、被陪伴、被理解,这些需求一点都不过分。","🫂","求助与连接"],
+["你有权在状态不好时降低标准,那叫自我照顾,不叫退步。","📉","自我接纳"],
+["今天能起床、能喝水、能打开这个页面,就已经完成了三件事。","🛏️","功能与日常"],
+["不必把每一天都过成有意义的一天,允许有空白。","⬜","自我接纳"],
+["你已经很擅长在混乱里给自己找秩序了,看看这些记录。","🗂️","坚持与努力"],
+["别人的不理解不等于你不值得被理解。","🪞","去病耻感"],
+["慢一点也没关系,方向还在就够了。","🐢","希望与未来"],
+["你可以同时是'正在康复的人'和'很有趣的人'。","🎈","去病耻感"],
+["每一次主动说出'我最近不太好',都在缩短独自硬扛的时间。","📞","求助与连接"],
+["你的身体一直在努力维持平衡,谢谢它,也谢谢你自己。","🫀","身体与节律"],
+["固定起床时间这种小事,其实是在给大脑一个安稳的信号。","⏰","身体与节律"],
+["情绪不是敌人,它是来报信的。你学会了听,就很了不起。","📨","情绪与想法"],
+["今天不必原谅所有人,先对自己温和一点。","🕯️","自我接纳"],
+["你写下的每一篇日记,都是留给未来自己的路标。","🪧","坚持与努力"],
+["累了就靠一会儿,你的小宠物一直在右下角等你。","🐾","求助与连接"],
+["把'我必须好起来'换成'我在慢慢好起来',呼吸会轻一点。","🌬️","希望与未来"],
+["你不是麻烦。需要支持的人,本来就值得被支持。","🧷","去病耻感"],
+["一顿热饭、一次晒太阳、一段散步,都是扎实的自我照料。","☀️","身体与节律"],
+["允许自己有不想说话的日子,沉默也是一种休息。","🤫","自我接纳"],
+["你能分辨'担心'和'事实',这已经是认知上的硬功夫。","⚖️","情绪与想法"],
+["这段时间的坚持,不需要被看见才算数。","🌙","被看见"],
+["你为自己设的每一个限额和冷静期,都是清醒时的温柔。","🧊","功能与日常"],
+["即使反复了很多次,你仍然愿意再试一次,这很珍贵。","🔁","难熬时刻"],
+["今天没有变差,就是一种稳稳的胜利。","🏅","功能与日常"],
+["你不欠任何人一个'状态良好'的交代。","📄","去病耻感"],
+["能把感受说出来的人,已经在把自己从孤岛里往外带。","🏝️","求助与连接"],
+["先照顾好睡眠,其余的事明天再谈,这是有依据的选择。","🌜","身体与节律"],
+["你的谨慎不是多疑,是经验累积出来的智慧。","🧭","坚持与努力"],
+["别急着给今天下结论,它还没过完呢。","🌆","情绪与想法"],
+["你已经很好地接住了自己很多次,这次也可以。","🫳","难熬时刻"],
+["不需要'值得'才配休息,累了就可以休息。","🛋️","自我接纳"],
+["做不完待办清单也没关系,清单是工具,不是考卷。","📝","功能与日常"],
+["愿意复诊、愿意反馈副作用,是在认真参与自己的治疗。","🏥","坚持与努力"],
+["你身上有很多和诊断无关的部分:喜好、幽默、审美、牵挂。","🎨","去病耻感"],
+["波动会过去,这不是安慰,是你过去记录里出现过很多次的事实。","📈","希望与未来"],
+["此刻不需要振作,只需要安全。","🛟","难熬时刻"],
+["你允许家人看到一部分近况,那是信任,不是负担。","🤝","求助与连接"],
+["能说'我现在需要安静一会儿',是很成熟的边界感。","🚪","自我接纳"],
+["每天那一分钟的记录,比你想的更有分量。","⏱️","坚持与努力"],
+["你的努力常常发生在没人看见的地方,我看见了。","👀","被看见"],
+["把注意力放回呼吸的那一刻,你就已经赢回了一点主动权。","🌬️","情绪与想法"],
+["不必急着变好,先稳稳地待着。","⚓","难熬时刻"],
+["你有权拒绝让自己不舒服的'为你好'。","🧱","去病耻感"],
+["今天的一次小社交,可能比一大段自我要求更有用。","💬","功能与日常"],
+["你不是被情绪拖着走的人,你是在学着看地图的人。","🗺️","希望与未来"],
+["已经很晚了,今天的事就到这里,剩下的交给明天。","🌌","身体与节律"],
+["你不必成为'励志故事'才配被好好对待。","📖","去病耻感"],
+["记得喝水。这一句很小,但此刻最要紧。","💧","身体与节律"],
+["你没有落后,你只是在自己的时区里。","🕰️","自我接纳"],
+["那些你以为白费的记录,正在悄悄拼出你的规律。","🧩","坚持与努力"],
+["能承认'我有点撑不住',比硬撑更需要勇气。","🪨","难熬时刻"],
+["你的存在本身,就让一些人觉得世界更好了一点。","✨","被看见"],
+["不必把每次波动都解释清楚,有时它只是发生了。","🌦️","情绪与想法"],
+["你正在练习的每一样小方法,都会在未来某个难熬的夜里帮上忙。","🧰","希望与未来"],
+["今天想给自己打几分都可以,分数不进档案,只属于你。","🎚️","功能与日常"],
+["如果只能做一件事,就做最轻的那件。","🪶","功能与日常"],
+["有人愿意陪你复诊、陪你走路、陪你沉默,记得叫上他们。","🚶","求助与连接"],
+["你已经在用比过去更温柔的方式对待自己了。","🌷","自我接纳"],
+["难受的时候不用讲道理,先让自己舒服一点点。","🧸","难熬时刻"],
+["你的判断力值得被相信,尤其是在状态平稳时写下的那些约定。","📜","坚持与努力"],
+["今天这份记录,是给下次复诊的医生最好的礼物。","🎁","坚持与努力"],
+["慢也好,绕路也好,你始终没有把自己丢下。","🧭","希望与未来"],
+["你不必时刻保持'值得被爱'的样子,你本来就是。","💗","自我接纳"],
+["脑子有点乱的时候,先写下三行,世界就会小一点。","✍️","情绪与想法"],
+["你为自己留的每一次冷静期,都是给未来的余地。","⏳","功能与日常"],
+["你不是孤例,有很多人和你走在同一条路上。","🌐","去病耻感"],
+["今天已经有人因为你在而觉得安心,哪怕你自己不知道。","🕯️","被看见"],
+["别催自己,修复有它自己的时间表。","⏳","身体与节律"],
+["你可以为小小的进展高兴,不必等到'完全好了'。","🎉","希望与未来"],
+["能对自己说'先这样也可以',是一种很难得的自由。","🕊️","自我接纳"],
+["你的坚持不喧哗,但一直没有断过。","🕯️","被看见"],
+["这一天无论怎样,都不改变你值得被好好对待。","🌅","自我接纳"]
+];
+
+const AFF_CATS=['全部',...new Set(AFFIRMATIONS.map(a=>a[2]))];
+
+const MED_LIB=[
+ // 心境稳定剂
+ {n:'碳酸锂 / 锂盐',cat:'心境稳定剂',spec:['0.25g','0.5g','0.3g缓释'],note:'需定期监测血锂浓度、肾功能、甲状腺;脱水/腹泻时及时联系医生'},
+ {n:'丙戊酸钠 / 丙戊酸盐',cat:'心境稳定剂',spec:['0.2g','0.5g','500mg缓释'],note:'育龄期女性用药前务必与医生讨论;需监测肝功能与血常规'},
+ {n:'卡马西平',cat:'心境稳定剂',spec:['0.1g','0.2g','200mg缓释'],note:'注意皮疹等过敏信号、血药浓度与药物相互作用'},
+ {n:'拉莫三嗪',cat:'心境稳定剂',spec:['25mg','50mg','100mg','200mg'],note:'需缓慢加量;出现皮疹应立即就医'},
+ {n:'奥卡西平',cat:'心境稳定剂(辅助)',spec:['0.15g','0.3g','0.6g'],note:'注意低钠血症与头晕'},
+ {n:'托吡酯',cat:'辅助用药',spec:['25mg','50mg','100mg'],note:'多用于辅助/体重管理,注意认知迟钝与感觉异常'},
+ {n:'加巴喷丁',cat:'辅助用药',spec:['0.1g','0.3g','0.4g'],note:'辅助用药,证据有限,遵医嘱'},
+ // 第二代抗精神病药
+ {n:'喹硫平',cat:'二代抗精神病药',spec:['25mg','0.1g','0.2g','0.3g','缓释400mg'],note:'常用于双相抑郁与维持;注意嗜睡、代谢指标'},
+ {n:'奥氮平',cat:'二代抗精神病药',spec:['2.5mg','5mg','10mg'],note:'注意体重、血糖血脂;常与氟西汀组成复方'},
+ {n:'阿立哌唑',cat:'二代抗精神病药',spec:['5mg','10mg','15mg'],note:'注意静坐不能;有长效针剂型'},
+ {n:'利培酮',cat:'二代抗精神病药',spec:['0.5mg','1mg','2mg'],note:'注意锥体外系与泌乳素;有长效针剂型'},
+ {n:'帕利哌酮',cat:'二代抗精神病药',spec:['3mg','6mg','9mg缓释'],note:'有长效针剂型'},
+ {n:'齐拉西酮',cat:'二代抗精神病药',spec:['20mg','40mg','80mg'],note:'需与餐同服;注意心电图相关评估'},
+ {n:'鲁拉西酮',cat:'二代抗精神病药',spec:['20mg','40mg','60mg','80mg'],note:'双相 I 型抑郁常用;需与餐同服(≥350千卡)'},
+ {n:'卡利拉嗪',cat:'二代抗精神病药',spec:['1.5mg','3mg','4.5mg','6mg'],note:'用于躁狂/混合与双相抑郁(不同地区适应症不同)'},
+ {n:'卢美哌隆',cat:'二代抗精神病药',spec:['42mg'],note:'部分地区获批双相抑郁,遵医嘱'},
+ {n:'氯氮平',cat:'二代抗精神病药',spec:['25mg','50mg','100mg'],note:'需定期监测血常规;通常用于难治性情况'},
+ {n:'氨磺必利',cat:'二代抗精神病药',spec:['0.1g','0.2g','0.4g'],note:'注意泌乳素与心电图;遵医嘱'},
+ {n:'布南色林',cat:'二代抗精神病药',spec:['2mg','4mg','8mg'],note:'部分地区使用,遵医嘱'},
+ {n:'依匹哌唑',cat:'二代抗精神病药',spec:['0.5mg','1mg','2mg'],note:'部分地区使用,遵医嘱'},
+ {n:'喹硫平缓释片',cat:'二代抗精神病药',spec:['50mg','150mg','200mg','300mg','400mg'],note:'通常每日一次,睡前服用,遵医嘱'},
+ // 长效针剂 / 复方
+ {n:'利培酮长效针剂',cat:'长效针剂',spec:['25mg/2周','37.5mg/2周','50mg/2周'],note:'按注射周期记录,不是每日口服'},
+ {n:'阿立哌唑长效针剂',cat:'长效针剂',spec:['300mg/月','400mg/月'],note:'按注射周期记录'},
+ {n:'帕利哌酮长效针剂',cat:'长效针剂',spec:['每月一次','每3月一次'],note:'按注射周期记录'},
+ {n:'奥氮平+氟西汀复方',cat:'复方制剂',spec:['6/25mg','12/25mg','12/50mg'],note:'双相抑郁专用复方,遵医嘱'},
+ // 抗抑郁药(双相慎用)
+ {n:'舍曲林',cat:'⚠️ 抗抑郁药(需合用心境稳定剂)',spec:['50mg','100mg'],note:'双相中单用有转躁风险,必须由医生评估后联合心境稳定剂'},
+ {n:'艾司西酞普兰',cat:'⚠️ 抗抑郁药(需合用心境稳定剂)',spec:['5mg','10mg','20mg'],note:'同上,勿自行加用'},
+ {n:'安非他酮',cat:'⚠️ 抗抑郁药(需合用心境稳定剂)',spec:['75mg','150mg','缓释150mg'],note:'转躁风险相对较低但仍须医生评估'},
+ {n:'氟西汀',cat:'⚠️ 抗抑郁药(需合用心境稳定剂)',spec:['20mg'],note:'同上,勿自行加用'},
+ {n:'文拉法辛',cat:'⚠️ 抗抑郁药(需合用心境稳定剂)',spec:['37.5mg','75mg','缓释75mg'],note:'双相中转躁风险需特别留意'},
+ {n:'米氮平',cat:'⚠️ 抗抑郁药(需合用心境稳定剂)',spec:['15mg','30mg'],note:'兼有助眠作用,须医生评估'},
+ // 辅助 / 对症
+ {n:'劳拉西泮',cat:'辅助(焦虑/助眠)',spec:['0.5mg','1mg'],note:'短期使用,注意依赖与嗜睡'},
+ {n:'氯硝西泮',cat:'辅助(焦虑/助眠)',spec:['0.5mg','2mg'],note:'短期使用,遵医嘱,勿自行增减'},
+ {n:'阿普唑仑',cat:'辅助(焦虑/助眠)',spec:['0.25mg','0.4mg'],note:'短期使用,注意依赖'},
+ {n:'唑吡坦',cat:'辅助(助眠)',spec:['5mg','10mg'],note:'短期助眠,注意夜间行为异常'},
+ {n:'褪黑素',cat:'辅助(节律)',spec:['0.5mg','1mg','3mg'],note:'节律相关辅助,使用前请与医生沟通'},
+ {n:'左甲状腺素',cat:'辅助(增效)',spec:['25μg','50μg','75μg'],note:'部分难治性双相增效方案,须专科监测'},
+ {n:'普瑞巴林',cat:'辅助(焦虑)',spec:['75mg','150mg'],note:'部分地区用于焦虑辅助,遵医嘱'},
+ {n:' ω-3 / 其他补充剂',cat:'辅助(补充剂)',spec:['按包装'],note:'辅助地位,不能替代心境稳定剂'}
+];
+const WD_LIB={
+ manic:{t:'躁狂 / 轻躁狂前驱',ic:'🔺',color:'var(--m-up)',hint:'最常见的第一个信号是"睡得少却精力充沛"——这不是好转。',items:[
+  ['睡眠需求明显减少(≤5小时)却不觉得累','早期'],['比平时早醒 1–2 小时且精神很好','早期'],['入睡困难但不焦躁,反而想做事','早期'],['精力突然变好,坐不住','早期'],['话变多、语速变快、抢话','早期'],['脑子里点子一个接一个,停不下来','早期'],['注意力容易被新刺激带走','早期'],['比平时更爱打扮、更在意形象','早期'],['音乐/声音开得比平时大声','早期'],['突然对很多新领域产生强烈兴趣','早期'],['同时启动多个计划或项目','进展'],['日程排得极满,不愿留空档','进展'],['语量大到别人插不上话','进展'],['花钱变快、下单不犹豫','进展'],['自我评价明显膨胀,觉得"我能搞定一切"','进展'],['对家人劝阻敏感、容易发怒','进展'],['开车更快、冒险行为增加','进展'],['社交异常活跃,频繁联系久未联系的人','进展'],['性欲或亲密需求明显增加','进展'],['咖啡/酒精/能量饮料摄入增加','进展'],['开始做重大决定(辞职、分手、搬家、投资)','进展'],['睡眠连续 2 天以上显著减少仍精力充沛','紧急'],['完全不觉得自己有变化,拒绝讨论','紧急'],['出现夸大信念或特殊使命感','紧急'],['大额借贷、危险投资、透支','紧急'],['行为失控、攻击性或明显冲动','紧急'],['出现幻听、妄想或思维明显紊乱','紧急'],['连续数日几乎不睡','紧急'],['需要他人协助才能停下来','紧急']]},
+ depressive:{t:'抑郁前驱',ic:'🔻',color:'var(--m-down)',hint:'抑郁前驱的失眠往往持续更久;睡得越来越多却仍疲惫也要警惕。',items:[
+  ['愉快感下降,喜欢的事提不起劲','早期'],['比平时更容易累、动作变慢','早期'],['早上最难熬,起床格外费力','早期'],['失眠、早醒或睡眠变浅','早期'],['食欲或体重开始变化','早期'],['注意力难集中,看书/看剧走神','早期'],['开始推掉不太重要的邀约','早期'],['担忧变多,反复想同一件事','早期'],['对声音/人群更不耐烦','早期'],['开始觉得"有点麻烦别人"','早期'],['回避社交,消息不回','进展'],['工作效率下降,简单事拖很久','进展'],['自责、无价值感反复出现','进展'],['白天补觉或睡很多仍疲惫','进展'],['个人卫生、家务开始松懈','进展'],['容易哭或情绪波动变大','进展'],['出现"没用 / 都是我的错"的想法','进展'],['对未来很难想象,计划感消失','进展'],['喝酒或使用助眠物变多','进展'],['和亲近的人更容易起冲突','进展'],['持续两周以上大部分时间低落','紧急'],['出现"活着没意思 / 不如消失"的念头','紧急'],['开始整理物品、送出贵重东西','紧急'],['写明遗书、交代后事、查询伤害方式','紧急'],['几乎无法进食、无法起床、无法工作','紧急'],['拒绝一切帮助、完全独处','紧急'],['出现自伤行为或具体计划','紧急'],['出现幻听、妄想或明显迟滞','紧急']]},
+ mixed:{t:'混合特征 / 焦虑激越',ic:'🌀',color:'var(--m-low)',hint:'混合状态风险较高:精力高但情绪差、或极度烦躁伴随低落,请更早就医。',items:[
+  ['情绪很低但脑子停不下来','早期'],['疲惫却坐立不安、无法放松','早期'],['易激惹,一点小事就爆发','早期'],['哭闹与亢奋在同一天交替','早期'],['话变多但内容是自责或绝望','进展'],['睡眠少同时情绪糟糕','进展'],['冲动念头伴随无望感','进展'],['一天内心境大幅摆动多次','进展'],['同时有躁狂与抑郁的多个信号','紧急'],['激越伴自伤念头','紧急'],['行为紊乱、无法被安抚','紧急']]},
+ family:{t:'家属可观察信号',ic:'👀',color:'var(--primary)',hint:'第三人称视角常比自我觉察更早、更准。建议稳定期与家人一起确认这份清单。',items:[
+  ['"他/她最近睡得很少却特别有精神"','早期'],['说话比平时快、音量大','早期'],['家里同时出现多个新计划/新购物','早期'],['作息时间明显偏移','早期'],['开始回避眼神或家人对话','早期'],['比平时更容易被小事激怒','进展'],['花钱方式、消费金额反常','进展'],['对关心表现出异常的抵触','进展'],['房间/个人卫生变化明显','进展'],['工作或上学出勤变化','进展'],['说出自责、无价值或告别式的话','紧急'],['完全否认变化、拒绝就医','紧急'],['出现危险行为或失控','紧急'],['提到自伤、消失或后事安排','紧急']]}
+};
+
+const WD_KEYS=Object.keys(WD_LIB);
+
+const EDU=[
+  {t:'📘 什么是双相情感障碍?',c:"双相情感障碍(旧称躁郁症)是一类以<b>躁狂/轻躁狂发作</b>与<b>抑郁发作</b>交替或混合出现为特征的心境障碍。它不是\"性格忽好忽坏\",也不是意志力问题,而是一种可治疗的医学疾病。<br><br>在躁狂/轻躁狂期,可能表现为精力异常旺盛、睡眠需求减少、话多、思维奔逸、自我评价膨胀、冲动消费或冒险;在抑郁期,则可能情绪低落、兴趣减退、疲惫、失眠或嗜睡、自责,严重时出现轻生念头。<br><br>好消息是:随着诊断更精准、药物与心理治疗手段更丰富,双相患者完全可以拥有稳定而有质量的生活。**规范治疗 + 自我管理 + 家人支持**是关键。<br><br>诊断分型与鉴别可参见国家卫生健康委《精神障碍诊疗规范(2020 年版)》第四章。"},
+  {t:'🚨 如何识别复发的早期信号?',c:"米克罗维兹强调:<b>预警信号高度个人化</b>。最好在状态平稳时,回顾既往发作,写出属于自己、家人也认可的清单(本工作台\"复发预警\"页已为你备好模板)。<br><br><b>躁狂常见前驱:</b>睡眠需求减少却精力充沛(最常见)、话多语快、思维奔逸、目标行为激增、易激惹、自尊膨胀、冲动消费。<br><b>抑郁常见前驱:</b>情绪低落、疲惫、愉快感减少、注意力难集中、失眠或早醒、回避社交。<br><br>每条信号应当具体、可观察、比日常轻微。<b>每天自查,任意一组命中≥3项,就启动紧急计划并联系医生。</b>宁可误报,不要漏报。<br><br>前驱表现存在明显个体差异,综述只能提供可选的观察例子,<b>不能为每一项信号确定统一阶段或时限</b>;以你自己的历史规律为准,拿不准时问医生。"},
+  {t:'😴 为什么睡眠这么重要?',c:"睡眠是双相最敏感的\"预警哨兵\",往往先于情绪变化出现。<br><br>• <b>睡得越来越少却不觉得累</b> → 警惕躁狂/轻躁狂。<br>• <b>睡得越来越多却仍疲惫</b> → 警惕抑郁。<br><br>连续 24 小时睡眠不足本身就可能诱发躁狂。规律作息是稳定节律的基石:<b>固定起床时间比固定入睡时间更关键</b>,周末与工作日差距尽量小于30分钟;减少白天补觉;早晨和日间晒太阳,睡前1小时远离屏幕。<br><br>若出现前驱信号,睡眠的主动调整(躁狂倾向时增加几小时睡眠、抑郁倾向时适度减少)也<b>务必在医生指导下进行</b>。<br><br>研究提示睡眠变化可能先于部分人的自报心境变化,但存在个体差异,<b>目前没有适用于所有人的睡眠时长阈值</b>;看自己基线是否偏移,而不是套固定数字。"},
+  {t:'💊 服药依从性:最重要的自我管理',c:`自行停药或减药,是复发最常见的可控原因。数据显示,擅自停药后短期内复发风险显著升高;而坚持心境稳定剂维持治疗,复发率明显下降。<br><br><b>做到"按时、按量、按医嘱":</b><br>• 每天固定时间服药,可用分格药盒 + 手机闹钟(本工作台"用药提醒"可帮忙)。<br>• 记录服药时间与身体反应,复诊时完整反馈。<br>• 副作用难受时先联系医生,<b>不要自己掰半片、隔天吃或加量</b>。<br>• 即使感觉好了、抑郁刚缓解,也不要自行停药。<br><br>病情稳定也应定期复诊,而不是照方取药;尽量固定医生,稳定的医患关系更有助于准确评估。`},
+  {t:'🌸 月经与情绪:女性的特殊晴雨表',c:"研究显示,约 44%-68% 的女性双相患者报告与月经周期相关的情绪变化,症状多在经前(黄体期)出现或加重,也有人在排卵期或经期加重。<br><br>问题通常不在激素水平异常,而在于个体对激素正常波动的敏感性。共病经前期烦躁障碍(PMDD)的患者往往病情更复杂。<br><br><b>怎么做:</b>用同一份日记记录月经日期、情绪评分、睡眠与服药,连续2-3个周期,找出\"症状—周期\"的对应关系,复诊时带给医生。<b>经前明显波动不要自行调药或加用抗抑郁药</b>(双相中有转躁风险),请交给医生判断。<br><br>回顾性研究报告约 64%–68%,前瞻性研究约 44%–65%,差异来自研究设计;这个数字指\"与月经周期相关的心境变化\",<b>不能当作经前期烦躁障碍(PMDD)的患病率</b>。"},
+  {t:'💰 冲动消费:不是人品问题,是症状',c:`冲动消费多发生在躁狂/轻躁狂期,是发作期症状:风险评估能力下降、奖赏追求被放大、加上夸大观念和睡眠不足削弱自控。事后往往极度自责——所以发作后不要羞辱、不要反复指责。<br><br><b>稳定期就做好的"事前协议":</b>调低信用卡额度、关闭一键支付、生活费与存款分账户;约定超过某金额需冷静 24-48 小时或经家人讨论;事先写下"若出现这些警讯,我同意家人协助保管支付工具"。<br><br><b>出现苗头时:</b>先控病(联系医生),临时保管大额卡片,把冲动转移到散步、运动等替代活动;不要激烈争辩讲道理。稳定后再复盘。`},
+  {t:'👨‍👩‍👧 家人如何支持?',c:`家庭支持是治疗的重要部分。家人可以做好五件事:<b>维持用药</b>(督促、异常及时联系医生)、<b>病情观察</b>(睡眠、自知力、情绪变化)、<b>心理支持</b>(去病耻感,理解疾病可控可治)、<b>生活照料</b>(卫生饮食睡眠)、<b>功能锻炼</b>(鼓励逐步回归社会)。<br><br>沟通上,用"我注意到……我感到……我希望……"的非指责式表达,避免在情绪激动时做重要决定。米克罗维兹的家庭聚焦治疗强调:<b>家庭冲突本身是复发诱因,改善沟通能降低复发</b>。<br><br>家属也要照顾好自己,避免长期照护带来的耗竭。`},
+  {t:'🛟 危机计划与求助资源',c:`建议在<b>状态平稳时</b>,和家人、医生一起写好一页纸危机计划(本工作台"危机计划"页可填写),放在家里固定位置并告知信任的人。内容应包括:我的警示信号、我能用的应对策略、可联系的人、专业联系人与医院、如何让环境更安全。<br><br><b>需要立即就医的情况:</b>出现自伤/伤人念头、连续数日几乎不睡且行为失控、意识混乱、严重冲动(飙车/危险投资)。<br><br><b>求助资源(中国大陆):</b>全国心理援助热线 <b>12356</b>(匿名,心理支持与危机干预);有即时人身危险拨打 <b>110</b> 或 <b>120</b>;各地精神专科医院急诊;社区精防医生。`},
+  {t:'📊 为什么要坚持做心境图表?',c:`单凭回忆描述情绪,往往不准确、受当下状态影响。连续记录的心境图表,能客观呈现情绪、睡眠、月经、服药之间的关系,帮助:<br><br>• 你和家人更早识别个人化的预警模式;<br>• 医生更准确判断疗效与调整方案;<br>• 自己看到"波动是会过去的",增强掌控感。<br><br>每天睡前花5分钟记一笔即可。复诊时把图表带给医生,比口头描述可靠得多。`},
+  {t:"🧪 记录频率:比\"写多少\"更关键的是\"记得住、量得准\"",c:"回忆会被当下情绪改写,固定时点、极短、重复的自我评分,更容易捕捉到波动变大的动态信号。但\"每天短记一定优于每周长写\"目前证据不足:2026 年一项纳入 8 项 RCT 的系统综述与 Meta 分析显示,抑郁与双相人群的心境监测干预症状改善证据有限,还不能证明哪种记录频率更好。<br><br><b>怎么做:</b>选一个你能长期坚持的频率——每天 1 分钟或每周一次长写都可以;关键是同一时点、同一口径、不补记;每周看一次趋势,而不是纠结某一天的分数。<br><br>要提醒的是:现有 RCT 主要报告症状负担与参与度,App 是专业治疗的<b>补充</b>,不宜宣称可独立预防复发。"},
+  {t:'🧩 症状缓解 ≠ 功能恢复',c:`很多人在心境平稳后,仍然觉得"回不到原来的工作和生活节奏"。这不是懒,也不是不努力。近五年的<b>功能矫正(functional remediation)</b>系列研究与职业功能系统综述指出:认知功能(尤其执行功能、注意、工作记忆)会中介影响职业与社会结局,症状评分和功能水平是两条不同的曲线。<br><br><b>怎么做:</b>除症状记录外,每周给自己 1–2 个"功能小目标"(做一顿饭、散一次步、回一条消息),拆成单步放进待办表格,用外部提示代替记忆;每月回顾一次功能变化,复诊时告诉医生。功能恢复以周/月为单位看,不要用单日状态评判自己。`},
+  {t:'🗂️ 记不住不是不努力:认知损害与低负荷设计',c:`缓解期双相障碍仍可能存在分领域的认知损害,且个体差异明显(数据驱动的认知亚组研究提示不同人受损领域不同);《心理学报》的三层元分析则聚焦风险决策。认知矫正 RCT 的荟萃分析提示这些能力<b>是可干预、可代偿的</b>。<br><br><b>怎么做(自我环境改造):</b>把"靠脑子记"换成"靠外部结构"——分格药盒、物品固定位置、重要事项写进待办表格并绑定固定时点提醒;每个任务只写一步;日常记录尽量用选择题和滑杆;状态波动时允许"最低配完成"。这不是认知训练疗法本身,而是让工具适应你,而不是让你适应工具。`},
+  {t:'🫶 病耻感:换一种和自己说话的方式',c:`自我病耻感(把疾病归因为"我不够好")与孤独、抑郁症状和自杀意念相关;而心理韧性可预测更低的自我病耻感与更强的抗污名能力。中文原创研究也提示内化病耻感与社会心理因素密切相关。<br><br><b>怎么做:</b>把"我怎么又这样"改成"这是症状在变化,不是我不够好";冲动或支出事件只记录事实与应对,不写自责评语;由自己决定家人同步的内容与时机;每天记一条"今天我做到了的小事"。<br><br>本工作台在措辞上刻意避免道德化归因(不说"乱花钱""不自律"),也把信息共享的控制权完全交给你——这本身就是去病耻感设计的一部分。`},
+  {t:'🧪 锂盐:为什么医生总让我查血药浓度?',c:`锂盐是双相维持治疗最经典的一线药物,近五年的随机试验系统综述与网络 Meta 仍支持它的地位。它的<b>治疗窗很窄</b>:血锂太低保护不足,太高则可能出现手抖、恶心、腹泻、口渴、意识模糊等中毒信号。<br><br><b>需要留意的:</b>出汗多、腹泻、脱水、大幅减盐、同时用某些止痛药或利尿剂,都可能让血锂升高;长期用药需定期查肾功能、甲状腺与电解质。<br><br><b>怎么做:</b>按医嘱时间抽血(通常末次服药后约12小时),把每次结果和副作用一起记录,复诊时带给医生。出现明显不适先联系医生,<b>不要自行掰半片、隔天吃或加量</b>。本工作台的"日记"与"用药提醒"可用来记这些。`},
+  {t:'💊 喹硫平与二代抗精神病药:它们各自管什么?',c:`喹硫平、奥氮平、阿立哌唑、鲁拉西酮、卡利拉嗪、卢美哌隆等二代抗精神病药,在双相中可用于<b>急性躁狂、双相抑郁或维持治疗</b>,但各自适应症与副作用谱不同。近五年的急性双相抑郁网络 Meta、FDA 批准药物系统综述与急性躁狂网络 Meta 提供了疗效与耐受性的比较证据。<br><br>常见需要监测的是<b>体重、血糖血脂、嗜睡、锥体外系反应、泌乳素</b>等;不同药差别很大,所以"别人吃着好"不能推导到你自己。<br><br><b>怎么做:</b>用药清单里写清药名与规格,把嗜睡程度、体重变化、手抖等记进日记,复诊时反馈。任何换药、加减量都由医生决定。`},
+  {t:'⚠️ 拉莫三嗪与"皮疹警报"',c:`拉莫三嗪常用于双相抑郁与维持(尤其 BD II),Cochrane 系统综述与 BD-II 专证系统综述都评价过它的位置。它最需要记住的一条安全规则是:<b>必须缓慢加量</b>,因为快速加量会显著增加严重皮疹风险。<br><br><b>出现皮疹、发热、口腔/眼部黏膜破损、淋巴结肿大,请立即联系医生并暂停自行加量</b>,不要等下次复诊。多数皮疹是良性的,但必须由医生判断。<br><br>本工作台药物库把它标为"需缓慢加量;出现皮疹应立即就医",就是为了在每天打卡时把这条提醒放在眼前。`},
+  {t:'🚧 抗抑郁药在双相里为什么要特别小心?',c:`双相抑郁和单相抑郁不是一回事。CANMAT/ISBD 等指南普遍<b>不推荐抗抑郁药单药治疗双相 I 型</b>,因为存在<b>转躁、诱发混合状态、加快循环</b>的风险;必要时由医生评估后与心境稳定剂联合使用,并密切监测。<br><br>研究也提示 BD II 与重性抑郁障碍的鉴别本身就容易出错,若被当作单相抑郁处理,用药策略会完全不同。<br><br><b>怎么做:</b>把既往"吃了抗抑郁药后变得异常兴奋/睡得少/易怒"的经历明确告诉医生;药物库里带 ⚠️ 标记的条目都属此类,提醒你不要自行加用或停用。经前情绪波动也不要自行加抗抑郁药。`},
+  {t:'📝 副作用怎么记,复诊才有用?',c:`"最近有点不舒服"这样的描述,医生很难判断是药物副作用、病情波动还是躯体问题。更有用的是<b>时间线 + 具体表现 + 程度</b>:什么时候开始、每天几点出现、持续多久、影响到吃饭睡觉走路没有。<br><br>常见值得记录的:手抖、口渴/多尿、恶心腹泻、嗜睡或失眠、体重与食欲变化、头晕、皮疹、静坐不能、月经变化、性功能变化。<br><br><b>怎么做:</b>用"心情日记"写一行客观描述,在"用药提醒"里核对有无漏服;复诊前导出家人摘要或自己整理一页。记录的目的不是自我诊断,而是给医生更准确的判断依据。`},
+  {t:'📖 临床指南是什么?我该看吗?',c:"CANMAT/ISBD 双相障碍管理指南、CANMAT 2024 更新、JAMA 与 Lancet 的综述,会把海量研究按证据强度归纳成可操作的推荐(急性期怎么选、维持期多久、心理治疗怎么配合)。它们面向医生,但了解框架能帮你更准确地和医生对话。<br><br>指南的共同主线:<b>心境稳定剂维持治疗是地基,心理治疗与自我管理是加成,急性期处理要分层,任何调整都需专科评估</b>。<br><br><b>注意:</b>指南会更新,且个体情况(共病、肝肾功能、生育计划)会改变推荐。不要拿指南条文自行调药,而是把疑问带去复诊。本工作台\"循证方法论\"页列出了这些指南对应的 10 套方法与出处。<br><br>CANMAT/ISBD 2023 年证据更新(见 Focus 2023 摘要)、NICE CG185(第 1.4.1 节讲个人前驱信号、应对计划与联系方式)、国家卫生健康委《精神障碍诊疗规范(2020 年版)》第四章。指南给的是推荐顺序与人群证据,<b>不能折算成某个练习的具体疗效</b>。"},
+  {t:'🕰️ IPSRT:把"节律"当成治疗靶点',c:`人际与社会节律治疗(IPSRT)的核心假设是:<b>昼夜与社会节律紊乱、人际压力事件,是发作的重要诱因</b>。它不只是"早点睡",而是把起床、第一餐、出门、开始工作、与人接触、上床这些"社会节律锚点"稳定下来,同时处理引发节律紊乱的人际问题。<br><br>靶向睡眠与昼夜节律的心理行为干预系统综述、IPSRT 后分领域功能改善研究、以及针对 BD II 抑郁成人自杀意念的研究,共同支撑这个方向。<br><br><b>怎么做:</b>固定起床时间(周末差<30分钟)、早晨晒自然光、每周看一次锚点波动、用"我注意到…我感到…我希望…"处理一个人际压力事件。工作台的"睡眠记录"和"循证方法论"里都有对应步骤。`},
+  {t:'🧠 CBT 的"有效成分"思路',c:`JAMA Psychiatry 的<b>成分网络 Meta 分析</b>没有把心理治疗当成一整包,而是拆开看哪些成分真正带来效益:自我监测、认知重构、行为激活、复发预防与问题解决等。这解释了为什么工作台里的"情绪急救箱"会分出 ABC 想法记录、证据检验、行为激活、去灾难化这些小方法。<br><br><b>关键理解:</b>练习这些成分 ≠ 完成一个结构化 CBT 疗程;它们是专业治疗的补充,也不替代药物。<br><br><b>怎么做:</b>状态平稳时先练熟 2–3 个方法并收藏,难受时才有"不用动脑就能照做"的路径。情绪持续恶化请尽快联系治疗师或医生。`},
+  {t:'🏠 家庭聚焦治疗与"高情绪表达"',c:`米克罗维兹的家庭聚焦治疗(FFT)强调:<b>家庭冲突、批评与过度卷入(高情绪表达)本身是复发诱因</b>,改善沟通能降低复发。家属心理教育、连带病耻感干预与患者及家属病耻感系统综述,都指向同一个方向——把家人纳入支持系统,而不是让他们当"监督者"。<br><br><b>怎么做:</b>用"我注意到…我感到…我希望…"的非指责式表达;不在情绪激动时做重大决定;稳定期一起确认预警清单与危机计划;家属也要休息,避免照护耗竭。<br><br>工作台的"家人同步"由你决定何时、导出什么内容,不自动推送,这是刻意保留的边界感。`},
+  {t:'🎓 心理教育为什么对家属也有效?',c:"心理教育不只是\"讲知识\"。系统综述显示,针对双相障碍的结构化心理教育能改善病程管理;针对家属的研究则提示它可降低<b>连带病耻感</b>(家人因患者患病而被连带污名化的感受),从而改善家庭互动质量。<br><br>家属最需要的往往是三件事:知道哪些变化是症状而不是\"脾气差\"、知道预警命中时该做什么、知道什么时候该联系医生而不是讲道理。<br><br><b>怎么做:</b>把工作台\"复发预警\"页的清单<b>导出给家人</b>,一起确认\"命中 1–2 项 / ≥3 项\"分别怎么做;每周导出一次近况摘要,让家人了解而不是猜测。<br><br>2026 年一项多中心 RCT 显示,由专业人员实施 12 次结构化心理教育可延长缓解期患者的至复发时间;<b>这不能外推为\"读一篇文章\"就有同样效果</b>,单篇科普的作用是提高理解与求助意愿。"},
+  {t:'🌀 混合特征:最容易被忽略的高风险状态',c:"\"情绪很低但脑子停不下来\"\"疲惫却坐立不安\"\"话变多,内容全是自责\"——这些<b>躁狂与抑郁症状同时存在</b>的状态叫混合特征。它比单纯的躁狂或抑郁更容易被漏认,且冲动与自伤风险更高,因此需要更早就医。<br><br>近年的临床特征综述与 BD II 前沿综述都强调以\"个体化管理\"为目标去刻画症状,而不是只看一个笼统的发作标签。<br><br><b>怎么做:</b>工作台的预警页单独列了\"混合特征 / 焦虑激越\"组;出现\"激越伴自伤念头\"\"同时有多个躁狂与抑郁信号\"属紧急期,请立即按危机计划行动。<br><br>诊断分型与鉴别可参见国家卫生健康委《精神障碍诊疗规范(2020 年版)》第四章。"},
+  {t:'🔍 BD I 与 BD II:差别不只是"严重一点"',c:"BD I 以<b>躁狂发作</b>为界定(常需住院、明显损害功能或伴精神病性特征),BD II 以<b>轻躁狂 + 重性抑郁发作</b>为界定。轻躁狂时间短、损害较轻,容易被本人当成\"状态特别好\",因此 BD II 常被误诊为单相抑郁,平均延迟诊断多年。<br><br>近五年 BD II 的证据明显增多:World Psychiatry 前沿综述、ICD-11 与 BD II、与 MDD 的比较、锂盐/拉莫三嗪专证、IPSRT 对自杀意念的影响等。<br><br><b>怎么做:</b>回顾有没有过\"连续几天睡很少却精力很好、话多、效率暴涨\"的时期,如实告诉医生——这是区分两型最关键的线索。<br><br>诊断分型与鉴别可参见国家卫生健康委《精神障碍诊疗规范(2020 年版)》第四章。"},
+  {t:'🌗 环性心境与双相谱系',c:"环性心境是<b>长期、反复的轻躁狂与抑郁样症状</b>,但都未达到完整发作标准,持续至少两年。它不像 BD I/II 那样有清晰发作边界,更像一种持续的心境不稳定背景,因此研究和干预都更少(近五年专门文献仅百余条量级)。<br><br>现有证据多在\"情感气质 / 双相谱系\"框架下:青少年环性-超敏气质评估、情感气质与季节性、夜晚型时型与情绪失调、病例-同胞对照等。<b>缺乏专门 RCT 与数字干预研究</b>。<br><br><b>怎么做:</b>长期、低幅度的波动更需要连续记录而非回忆;情绪节律与睡眠记录对这类模式尤其有用。若后续聚焦这一亚型,建议查阅调研报告里的\"亚型覆盖与证据缺口\"一节。<br><br>诊断分型与鉴别可参见国家卫生健康委《精神障碍诊疗规范(2020 年版)》第四章。"},
+  {t:'🔗 焦虑、物质使用与共病',c:`双相常与焦虑障碍、物质使用、代谢问题、ADHD 等共病,共病会让诊断更晚、病程更复杂、功能恢复更慢。纵向研究提示双相谱系中焦虑与抑郁症状存在动态交互;奖赏环路与轻躁狂特征的研究则解释了为何兴奋性物质容易在躁期被使用。<br><br><b>需要留意:</b>酒精、咖啡因、能量饮料与某些"提神"物质可能显著扰动睡眠与心境,而睡眠扰动本身就是最强的发作诱因之一。<br><br><b>怎么做:</b>把咖啡/酒精/助眠物摄入、以及"突然想用点什么"记进日记或预警备注;共病情况请由医生评估,不要自行用非处方方式处理。`},
+  {t:'☀️ 昼夜节律、光照与季节',c:`昼夜节律与心境障碍的机制综述、时钟基因与褪黑素的中文综述、睡眠变异与心境不稳定性的经验取样研究,共同指向一件事:<b>节律稳定是可测量、可干预的生物学靶点</b>。早晨的自然光是最强的校时信号,夜间强光/蓝光则会推后节律。<br><br><b>怎么做:</b>起床后 1 小时内出门或靠窗晒 15–30 分钟;尽量固定起床时间;睡前 1 小时调暗灯光、远离屏幕;周末与工作日差距<30分钟;留意季节转换时的睡眠与心境变化。<br><br>光照疗法、褪黑素或睡眠时长的主动调整,双相中<b>存在转躁/诱发混合的风险,务必在医生指导下进行</b>。`},
+  {t:'📱 数字疗法能做什么、不能做什么?',c:`LiveWell 智能手机自我管理 RCT、KIOS 自我监测应用、数字应用范围综述与可泛化风险预测模型,勾勒出"自评 → 预警 → 反馈"的技术路径;World Psychiatry 的数字精神病学综述则系统讨论了 App、聊天机器人与 VR 的证据与局限。<br><br><b>能做的:</b>降低记录负担、提高依从性、帮医生看到趋势、把心理教育内容随身可用、提升参与度。<br><br><b>不能做的:</b>现有 RCT 主要报告症状负担与参与度,<b>没有证据支持 App 可独立预防复发</b>,更不能替代心境稳定剂、复诊与心理治疗。预警命中时应导向医生与危机计划,而不是自行调药。<br><br>本工作台的定位就是"补充",所有数据也只留在本机。`},
+  {t:'💼 就业、职业功能与合理便利',c:`症状缓解不等于能回到原来的工作节奏。职业功能系统综述、认知功能对职业结局的中介分析、GAGE-BD 老年就业状态研究与社会融入综述都指出:认知功能、病耻感、公众态度与工作环境的弹性,共同影响就业结局。<br><br><b>可以争取的:</b>相对稳定的排班(避免频繁夜班)、可预期的休息节奏、复诊时间的弹性、必要时的工作量阶段性调整、以及一个可信任的沟通对象。<br><br><b>怎么做:</b>用"功能康复"方法设每周 1–2 个小目标,按月回顾;把就业/社区支持资源存进"家人同步"的联系人。遇到歧视不必归因为自己能力不足——这是证据充分的社会层面问题。`},
+  {t:'👶👵 青少年、老年与生育期用药的特殊考量',c:`不同生命阶段的用药与监测重点不同:<b>育龄期</b>使用丙戊酸盐等药物前必须与医生充分讨论致畸与避孕问题;<b>青少年</b>诊断需谨慎区分 BD I/II、环性气质与抑郁/ADHD,中文研究提示童年创伤与认知功能、症状网络都有关系;<b>老年</b>患者更需关注代谢、肾功能、认知与就业/社会参与状态。<br><br>相关证据包括 BD-II 青年认知性别差异、儿童青少年双相障碍认知与童年创伤、老年双相就业状态与有氧运动对老年患者认知功能的影响等中文原创研究。<br><br><b>怎么做:</b>把所处阶段、生育计划、共病与全部在用药物(含补充剂)完整告诉医生;本工作台的药物库备注里也标了部分需要监测的项目。`}
+];
+
+const EDU_CATS=['疾病基础','预警与监测','治疗与用药','自我管理','心理与社会','特殊人群','数字与前沿'];
+
+const EDU_CAT_MAP=['疾病基础','预警与监测','自我管理','治疗与用药','特殊人群','自我管理','心理与社会','预警与监测','预警与监测','数字与前沿','心理与社会','心理与社会','心理与社会',
+ '治疗与用药','治疗与用药','治疗与用药','治疗与用药','治疗与用药','治疗与用药','自我管理','心理与社会','心理与社会','心理与社会','疾病基础','疾病基础','疾病基础','疾病基础','自我管理','数字与前沿','心理与社会','特殊人群'];
+
+const METHODS=[
+{id:'ipsrt',ic:'🕰️',t:'社会节律稳定 (IPSRT)',en:'Interpersonal & Social Rhythm Therapy',level:'强',grp:'节律 · 心理干预',freq:'每日',
+ principle:'昼夜与社会节律紊乱是发作的重要诱因。IPSRT 通过稳定日常作息时点(尤其起床、进食、社交接触)并处理人际压力事件,降低复发风险。',
+ why:'靶向睡眠与昼夜节律的心理行为干预系统综述、IPSRT 功能改善研究与昼夜节律机制综述一致支持"规律即保护"。',
+ steps:[
+  ['固定起床时间,周末与工作日差距尽量小于 30 分钟','sleep'],
+  ['记录 6 个社会节律锚点:起床 / 第一餐 / 出门 / 开始工作 / 与人接触 / 上床','sleep'],
+  ['每周看一次时点波动,找出偏移最大的那个锚点','mood'],
+  ['早晨或日间晒自然光 15–30 分钟','todos'],
+  ['用"我注意到…我感到…我希望…"处理一个人际压力事件','family']],
+ refs:['10.1016/j.neubiorev.2021.12.002','10.1016/j.neuron.2023.09.023','10.3389/fpsyt.2022.767629','10.4088/JCP.24m15768','10.1016/j.jad.2026.122149'],
+ tip:'睡眠的主动增减(如躁狂倾向时延长睡眠)务必在医生指导下进行,本方法只做记录与规律化。'},
+
+{id:'warn',ic:'🚨',t:'个人化复发预警与分级行动',en:'Early Warning Signs & Staged Response',level:'强',grp:'预警 · 心理教育',freq:'每日',
+ principle:'前驱信号高度个人化。在稳定期与家人共同拟定具体、可观察的清单,每日自查,并按命中数量分级启动应对。',
+ why:'CANMAT/ISBD 与 CANMAT 2024 指南、心理教育系统综述、辅助心理治疗预防复发 RCT 一致强调早期识别;数字表型研究提供"临界减速"等量化预警思路。',
+ steps:[
+  ['稳定期与家人共同写下躁狂向 / 抑郁向各 8–10 条具体可观察信号','warning'],
+  ['每天固定时间自查勾选,只写事实不下判断','warning'],
+  ['命中 1–2 项:保睡眠、减刺激、启用情绪急救方法','coping'],
+  ['命中 ≥3 项:联系医生并启动危机计划','crisis'],
+  ['每月回顾命中记录,删掉不准确或过于宽泛的条目','family']],
+ refs:['10.1111/bdi.13135','10.1177/07067437241303031','10.5498/wjp.v11.i12.1407','10.1001/jamapsychiatry.2024.1310','10.1016/j.jad.2025.119972','10.1001/jama.2023.18588'],
+ tip:'宁可误报不要漏报。预警命中时导向"联系医生/启动计划",而不是自行调整药物。'},
+
+{id:'adh',ic:'💊',t:'服药依从性与维持治疗管理',en:'Maintenance Treatment Adherence',level:'强',grp:'药物 · 院外管理',freq:'每日',
+ principle:'自行停药或减药是最常见的可控复发原因。把服药绑定到稳定的日常锚点,如实记录漏服与副作用,复诊时完整反馈。',
+ why:'锂盐维持治疗随机试验系统综述、维持期网络 Meta 与两版 CANMAT/ISBD 指南构成一线依据;BD-II 另有锂盐/拉莫三嗪专证。',
+ steps:[
+  ['把每种药与一个固定日常锚点绑定(如早餐后 / 刷牙前)','meds'],
+  ['每日按点勾选;漏服如实记录原因,不自责也不自行补量','meds'],
+  ['记录副作用与身体反应,复诊时完整反馈','journal'],
+  ['出现"感觉好了想停药"的念头时,先联系医生','crisis'],
+  ['稳定期也定期复诊,尽量固定医生','todos']],
+ refs:['10.1016/j.euroneuro.2021.10.003','10.1038/s41380-020-00946-6','10.1111/bdi.13135','10.1177/07067437241303031','10.1016/j.jad.2025.04.125','10.1002/14651858.CD013575.pub2'],
+ tip:'本工作台只提醒、不调量。任何药物增减请以主治医生意见为准。'},
+
+{id:'cbt',ic:'🧠',t:'CBT 有效成分练习',en:'Component Network Meta-analysis Informed CBT Skills',level:'中-强',grp:'心理干预 · 认知行为',freq:'按需',
+ principle:'成分网络 Meta 提示辅助心理治疗的效益集中在自我监测、认知重构、行为激活与复发预防等成分,可拆解为日常可练的小动作。',
+ why:'JAMA Psychiatry 成分网络 Meta 与预防复发 RCT、情绪调节困难 Meta 支撑;定位为专业心理治疗的补充而非替代。',
+ steps:[
+  ['每天一次 ≤1 分钟的心境 / 睡眠短评(自我监测)','mood'],
+  ['出现负性自动思维时用 ABC 记录或证据检验写下来','coping'],
+  ['低落时挑一件 5 分钟能完成的小事,做了再说(行为激活)','coping'],
+  ['每周一次"想法 ≠ 事实"复盘','journal'],
+  ['把有效的方法收进收藏,形成个人急救卡','coping']],
+ refs:['10.1001/jamapsychiatry.2020.2993','10.1001/jamapsychiatry.2024.1310','10.1016/j.jad.2022.01.102','10.1016/j.rcpeng.2021.05.009','10.1186/s12888-022-03747-z'],
+ tip:'练习不替代正规 CBT 疗程;情绪持续恶化请尽快联系治疗师或医生。'},
+
+{id:'emoreg',ic:'🌊',t:'情绪调节策略包(适应 vs 非适应)',en:'Adaptive vs Malaptive Emotion Regulation',level:'中-强',grp:'心理机制 · 情绪调节',freq:'按需',
+ principle:'双相障碍存在显著的情绪调节困难。方向是增加适应性策略(认知重评、接纳、问题解决),减少非适应策略(反刍、压抑、回避、冲动)。',
+ why:'情绪调节困难系统综述与 Meta、适应性/非适应性策略梳理、EMA 情感变异性比较与双相谱系路径模型共同支持。',
+ steps:[
+  ['给此刻情绪命名并评分,不评判好坏','mood'],
+  ['分辨自己正在用反刍 / 压抑,还是重评 / 接纳','coping'],
+  ['反刍时用着陆法或呼吸练习打断循环','coping'],
+  ['用一个可解决的小动作替代反复担忧','todos'],
+  ['睡前写三件好事,训练注意偏向','coping']],
+ refs:['10.1016/j.jad.2022.01.102','10.1111/acps.13626','10.1016/j.psychres.2021.113739','10.1016/j.jpsychires.2024.01.010','10.1016/j.jad.2026.122149'],
+ tip:'目标不是"消灭情绪",而是缩短被情绪带着走的时间。'},
+
+{id:'digital',ic:'📱',t:'数字自我监测与动态预警',en:'Digital Self-monitoring & Digital Phenotyping',level:'中',grp:'数字疗法 · 自我监测',freq:'每日',
+ principle:'把情感不稳定性转化为可计算的时序指标:固定时点短评 + 睡眠规律 + 趋势与波动性,而非依赖回忆或单日分数。',
+ why:'LiveWell 智能手机自我管理 RCT 及其理论基础/可用性研究、KIOS 应用、可泛化风险预测模型与基于智能手机数据的复发预警信号研究。',
+ steps:[
+  ['每天固定时点做一次 ≤1 分钟短评,不补记、不长问卷','mood'],
+  ['同步记录入睡 / 起床与睡眠规律性','sleep'],
+  ['每周看一次趋势,而不是纠结某一天的分数','mood'],
+  ['留意"波动变大 / 恢复变慢"这类动态信号','warning'],
+  ['导出趋势摘要,复诊时带给医生','family']],
+ refs:['10.1001/jamapsychiatry.2022.4304','10.1016/j.jad.2024.01.099','10.2196/30710','10.1111/bdi.13362','10.1038/s41398-023-02720-y','10.1016/j.jad.2025.119972','10.1002/wps.20883'],
+ tip:'现有 RCT 主要报告症状负担与参与度,不宜宣称 App 可独立预防复发;它是专业治疗的补充。'},
+
+{id:'family',ic:'👨‍👩‍👧',t:'家庭心理教育与沟通',en:'Family Psychoeducation / FFT-informed',level:'中-强',grp:'社会支持 · 家庭',freq:'每周',
+ principle:'高情绪表达与家庭冲突是复发诱因。家属心理教育可降低连带病耻感、改善沟通;信息共享应由本人掌控范围与时机。',
+ why:'患者及家属病耻感系统综述、家属连带病耻感心理教育研究、心理教育系统综述与自我病耻感最佳证据综合。',
+ steps:[
+  ['稳定期与家人共同确认预警清单与危机计划','warning'],
+  ['用非指责式表达:"我注意到…我感到…我希望…"','family'],
+  ['每周导出一次近况摘要,让家人了解而不是猜测','family'],
+  ['约定情绪激动时"暂缓重大决定 24 小时"','spending'],
+  ['家属也安排自己的休息,避免照护耗竭','family']],
+ refs:['10.1186/s40345-023-00290-y','10.1177/23779608221132166','10.5498/wjp.v11.i12.1407','10.1016/j.jad.2023.05.041','10.1001/jamapsychiatry.2024.1310'],
+ tip:'共享由你决定:本工作台不会自动向任何人发送数据。'},
+
+{id:'func',ic:'🧩',t:'功能康复与社会参与',en:'Functional Remediation',level:'中',grp:'社会支持 · 功能',freq:'每周',
+ principle:'症状缓解不等于功能恢复。功能矫正针对认知、日常功能与社会参与;认知功能还中介影响职业结局。',
+ why:'功能矫正疗效系列研究(含性别差异与认知储备)、职业功能系统综述与认知-职业结局中介分析。',
+ steps:[
+  ['每周设 1–2 个功能小目标(做饭 / 散步 / 回一条消息)','todos'],
+  ['拆成单步写进待办表格,用外部提示代替记忆','todos'],
+  ['记录一次社交或工作参与及当时的感受','journal'],
+  ['认知吃力时降低任务颗粒度,而不是整个放弃','todos'],
+  ['每月回顾功能变化,复诊时反馈','family']],
+ refs:['10.3390/brainsci13050708','10.1111/acps.13748','10.1016/j.jad.2026.122832','10.3389/fpsyt.2022.951008','10.1017/S1092852924002293','10.1017/S0033291725101827'],
+ tip:'功能恢复以周/月为单位看,不要用单日状态评判自己。'},
+
+{id:'cog',ic:'🗂️',t:'认知友好的自我环境改造',en:'Cognitive-friendly Environmental Scaffolding',level:'中',grp:'心理机制 · 认知',freq:'按需',
+ principle:'缓解期仍可能存在执行功能、注意与工作记忆损害,且个体差异大。把"靠脑子记"改为"靠外部结构",降低认知负荷。',
+ why:'缓解期分领域认知 Meta、数据驱动认知亚组、认知矫正 RCT Meta 与《心理学报》风险决策三层元分析。',
+ steps:[
+  ['重要事项放进待办表格 + 固定时点提醒','todos'],
+  ['每个任务只写一步,避免多步骤记忆负担','todos'],
+  ['药盒分格、常用物品固定位置','meds'],
+  ['日常记录用选择题和滑杆,想写长文时再写','mood'],
+  ['状态波动时允许"最低配完成"','todos']],
+ refs:['10.1017/S0033291725101827','10.1017/S0033291723001897','10.1016/j.euroneuro.2024.10.008','10.3724/sp.j.1041.2025.0100','10.1111/bdi.13163'],
+ tip:'这是产品与环境的适配原则,不是认知训练疗法;正式认知矫正请在专业人员指导下进行。'},
+
+{id:'stigma',ic:'🫶',t:'去病耻感与自我接纳',en:'Anti-stigma & Self-compassion',level:'中',grp:'社会支持 · 病耻感',freq:'按需',
+ principle:'自我病耻感与孤独、抑郁症状及自杀意念相关。用去道德化的措辞、可自主控制的信息共享与韧性取向的自我记录来缓冲。',
+ why:'自我病耻感最佳证据综合、患者及家属病耻感系统综述、心理韧性-抗污名研究、中文内化病耻感原创研究与社会融入综述。',
+ steps:[
+  ['把"我怎么又这样"改成"这是症状在变化,不是我不够好"','journal'],
+  ['冲动或支出事件只记录事实与应对,不写自责评语','spending'],
+  ['由自己决定家人同步的内容与时机','family'],
+  ['每天记一条"今天我做到了的小事"','journal'],
+  ['把可求助的社区 / 职业支持资源存进联系人','family']],
+ refs:['10.1016/j.jad.2023.05.041','10.1186/s40345-023-00290-y','10.3389/fpsyt.2021.678807','10.3390/jcm13144000','10.13479/j.cnki.jip.2025.04.023','10.1002/wps.70031'],
+ tip:'诊断不定义你的价值。措辞上的一小步,长期会改变你和自己说话的方式。'}
+];
+
+const PET_TYPES=[
+ {id:'cat',n:'猫猫',e:'🐱'},{id:'dog',n:'狗狗',e:'🐶'},{id:'chinchilla',n:'龙猫',e:'🐭'},
+ {id:'rabbit',n:'兔子',e:'🐰'},{id:'guinea',n:'荷兰猪',e:'🐹'},{id:'turtle',n:'乌龟',e:'🐢'},
+ {id:'parrot',n:'鹦鹉',e:'🦜'},{id:'fox',n:'狐狸',e:'🦊'},{id:'panda',n:'熊猫',e:'🐼'},
+ {id:'duck',n:'鸭子',e:'🦆'},{id:'frog',n:'青蛙',e:'🐸'},{id:'owl',n:'猫头鹰',e:'🦉'},
+ {id:'blackcat',n:'黑猫',e:'🐈‍⬛'},{id:'whitecat',n:'白猫',e:'🐈'},{id:'calico',n:'三花猫',e:'🐱'},
+ {id:'shiba',n:'柴犬',e:'🦮'},{id:'trex',n:'霸王龙',e:'🦖'},{id:'triceratops',n:'三角龙',e:'🦕'},
+ {id:'dragon',n:'小龙',e:'🐉'},{id:'unicorn',n:'独角兽',e:'🦄'},{id:'redpanda',n:'小熊猫',e:'🦝'},
+ {id:'hedgehog',n:'刺猬',e:'🦔'},{id:'penguin',n:'企鹅',e:'🐧'},{id:'koala',n:'考拉',e:'🐨'},
+ {id:'sloth',n:'树懒',e:'🦥'},{id:'octopus',n:'章鱼',e:'🐙'},{id:'jellyfish',n:'水母',e:'🪼'},
+ {id:'snail',n:'蜗牛',e:'🐌'},{id:'ferret',n:'雪貂',e:'🦡'},{id:'chameleon',n:'变色龙',e:'🦎'},
+ {id:'alpaca',n:'羊驼',e:'🦙'},{id:'whale',n:'小鲸鱼',e:'🐳'},{id:'bat',n:'蝙蝠',e:'🦇'},
+ {id:'hamster',n:'仓鼠',e:'🐹'},{id:'butterfly',n:'蝴蝶',e:'🦋'}
+];
+/* 经典 12 种 + 扩展体,统一由 genPetSVG 拼装(也可按描述生成新宠) */
+const PET_CFG={
+ cat:{c:'#fbb475',s:'round',ear:'point',ex:'whisker'},dog:{c:'#e8b87a',s:'round',ear:'flop',ex:'snout'},
+ chinchilla:{c:'#bdbac9',s:'round',ear:'round',ex:'belly'},rabbit:{c:'#faf8fb',s:'slim',ear:'long',ex:'belly'},
+ guinea:{c:'#f0d089',s:'tiny',ear:'round',ex:'belly'},turtle:{c:'#4f9d6b',s:'tiny',ear:'none',ex:'shell'},
+ parrot:{c:'#5ed3e5',s:'slim',ear:'crest',ex:'beak'},fox:{c:'#eb904e',s:'round',ear:'point',ex:'snout'},
+ panda:{c:'#fafafc',s:'round',ear:'round',ex:'patch'},duck:{c:'#ffe066',s:'round',ear:'none',ex:'beak'},
+ frog:{c:'#7fd471',s:'tiny',ear:'eyes',ex:'belly'},owl:{c:'#c19a72',s:'round',ear:'tuft',ex:'beak'},
+ blackcat:{c:'#2f2b3a',s:'round',ear:'point',ex:'whisker',dark:1},whitecat:{c:'#f2f3f7',s:'round',ear:'point',ex:'whisker'},
+ calico:{c:'#f6d8a8',s:'round',ear:'point',ex:'patch'},shiba:{c:'#e39a4e',s:'round',ear:'point',ex:'snout'},
+ trex:{c:'#5fa86b',s:'slim',ear:'none',ex:'teeth',tail:1},triceratops:{c:'#7fb87a',s:'round',ear:'horn',ex:'frill'},
+ dragon:{c:'#a78bfa',s:'slim',ear:'horn',ex:'wings',tail:1},unicorn:{c:'#f7e8fb',s:'slim',ear:'horn',ex:'mane'},
+ redpanda:{c:'#d98055',s:'round',ear:'round',ex:'stripes',tail:1},hedgehog:{c:'#b08968',s:'tiny',ear:'round',ex:'spikes'},
+ penguin:{c:'#374151',s:'slim',ear:'none',ex:'belly',dark:1},koala:{c:'#a8adb6',s:'round',ear:'round',ex:'belly'},
+ sloth:{c:'#b09a7e',s:'round',ear:'round',ex:'patch'},octopus:{c:'#c084fc',s:'round',ear:'none',ex:'tentacle'},
+ jellyfish:{c:'#93c5fd',s:'tiny',ear:'none',ex:'tentacle'},snail:{c:'#d9b382',s:'tiny',ear:'none',ex:'shell'},
+ ferret:{c:'#e6d3b3',s:'slim',ear:'round',ex:'stripes',tail:1},chameleon:{c:'#86c98a',s:'slim',ear:'none',ex:'stripes',tail:1},
+ alpaca:{c:'#f0e2c8',s:'slim',ear:'point',ex:'mane'},whale:{c:'#60a5fa',s:'round',ear:'none',ex:'spout'},
+ bat:{c:'#6b5b8a',s:'tiny',ear:'point',ex:'wings',dark:1},hamster:{c:'#f2c17a',s:'tiny',ear:'round',ex:'belly'},
+ butterfly:{c:'#f9a8d4',s:'tiny',ear:'none',ex:'wings'}
+};
+const PET_COLORS=['#2f2b3a','#fbb475','#f2f3f7','#5fa86b','#a78bfa','#60a5fa','#f9a8d4','#f6d8a8','#5ed3e5','#e39a4e'];
+const PET_SHAPES=[['round','圆润'],['slim','修长'],['tiny','小巧']];
+const PET_EARS=[['point','尖耳'],['round','圆耳'],['long','长耳'],['flop','垂耳'],['horn','角'],['crest','羽冠'],['tuft','耳簇'],['eyes','鼓眼'],['none','无']];
+const PET_EXTRA=[['whisker','胡须'],['snout','口鼻'],['belly','肚皮'],['patch','斑块'],['stripes','条纹'],['wings','翅膀'],['shell','壳'],['spikes','刺'],['mane','鬃毛'],['teeth','尖牙'],['frill','颈盾'],['tentacle','触手'],['beak','喙'],['spout','喷水'],['none','无']];
+/* ---------- 宠物绘制:按物种的自然姿态,不再统一画成直立小人 ---------- */
+function shade(hex,amt){
+ let c=String(hex||'#f9a45c').replace('#','');
+ if(c.length===3)c=c.split('').map(x=>x+x).join('');
+ const n=parseInt(c,16)||0xf9a45c;let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+ if(amt>=0){r+=(255-r)*amt;g+=(255-g)*amt;b+=(255-b)*amt}else{r*=1+amt;g*=1+amt;b*=1+amt}
+ return '#'+[r,g,b].map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+}
+let petSeq=0;
+const PET_POSES=[['curl','蜷着打盹'],['lie','趴着休息'],['crouch','蹲坐着'],['stand','四足站着'],['bird','栖息着'],['swim','游动着'],['shell','背着壳'],['wings','展开翅膀']];
+const PET_POSE={
+ cat:'curl',blackcat:'curl',whitecat:'curl',calico:'curl',fox:'curl',redpanda:'curl',koala:'curl',sloth:'curl',
+ chinchilla:'crouch',hedgehog:'crouch',hamster:'crouch',guinea:'crouch',rabbit:'crouch',frog:'crouch',
+ dog:'lie',shiba:'lie',panda:'lie',ferret:'lie',
+ trex:'stand',triceratops:'stand',dragon:'stand',unicorn:'stand',alpaca:'stand',chameleon:'stand',
+ parrot:'bird',owl:'bird',duck:'bird',penguin:'bird',
+ whale:'swim',jellyfish:'swim',octopus:'swim',
+ turtle:'shell',snail:'shell',butterfly:'wings',bat:'wings'
+};
+function poseOf(cfg){
+ if(cfg.pose&&PET_POSES.some(x=>x[0]===cfg.pose))return cfg.pose;
+ if(cfg.id&&PET_POSE[cfg.id])return PET_POSE[cfg.id];
+ const ex=cfg.ex||'',ear=cfg.ear||'';
+ if(ex==='tentacle'||ex==='spout')return 'swim';
+ if(ex==='shell')return 'shell';
+ if(ex==='wings')return 'wings';
+ if(ex==='beak'||ear==='crest'||ear==='tuft')return 'bird';
+ if(ear==='long'||ear==='eyes'||ex==='spikes'||cfg.s==='tiny')return 'crouch';
+ if(cfg.tail||ear==='horn'||cfg.s==='slim')return 'stand';
+ if(ear==='flop')return 'lie';
+ return 'curl';
+}
+/* 眼睛 / 嘴 / 腮红:位置由各姿态的头部坐标系决定 */
+function faceSVG(expr,ink,side){
+ const eyes=expr==='happy'
+  ?`<path class="pet-eye" d="M40 55 q7 -9 14 0 M66 55 q7 -9 14 0" stroke="${ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`
+  :expr==='sleep'
+  ?`<path class="pet-eye" d="M40 55 q7 6 14 0 M66 55 q7 6 14 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  :side
+  ?`<g class="pet-eyes"><ellipse class="pet-eye" cx="72" cy="54" rx="5.6" ry="7" fill="${ink}"/><circle cx="74" cy="51" r="2.1" fill="#fff" opacity=".95"/><circle cx="70" cy="57" r="1.1" fill="#fff" opacity=".6"/></g>`
+  :`<g class="pet-eyes"><ellipse class="pet-eye" cx="47" cy="54" rx="6" ry="7.4" fill="${ink}"/><ellipse class="pet-eye" cx="73" cy="54" rx="6" ry="7.4" fill="${ink}"/>
+     <circle cx="49" cy="51" r="2.3" fill="#fff" opacity=".95"/><circle cx="75" cy="51" r="2.3" fill="#fff" opacity=".95"/>
+     <circle cx="45" cy="57" r="1.2" fill="#fff" opacity=".6"/><circle cx="71" cy="57" r="1.2" fill="#fff" opacity=".6"/></g>`;
+ const mouth=expr==='happy'
+  ?`<path d="M52 66 q8 12 16 0 q-8 3 -16 0" fill="#e9798d" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/><path d="M56 73 q4 4 8 0" fill="#ffb3c1"/>`
+  :`<path d="M55 66 q2.5 3 5 0 q2.5 3 5 0" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ const blush=`<ellipse cx="36" cy="64" rx="7" ry="4" fill="#ff7fa1" opacity=".24"/><ellipse cx="84" cy="64" rx="7" ry="4" fill="#ff7fa1" opacity="${side?'.12':'.24'}"/>`;
+ return blush+eyes+mouth;
+}
+/* 耳朵 / 角:以旧模板的头部中心 (60,51) 为基准,由姿态统一缩放平移 */
+function earsSVG(ear,o){
+ const {id,D}=o,B=`url(#B${id})`,IN='#ff9fb6',M=o.M;
+ return ({
+  point:`<path class="pet-ear-l" d="M34 34 L29 7 L56 27 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.2"/><path d="M36 30 L33 15 L49 27 Z" fill="${IN}" opacity=".55"/>
+         <path class="pet-ear-r" d="M86 34 L91 7 L64 27 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.2"/><path d="M84 30 L87 15 L71 27 Z" fill="${IN}" opacity=".55"/>`,
+  round:`<circle class="pet-ear-l" cx="31" cy="30" r="13" fill="${B}" stroke="${D}" stroke-opacity=".25"/><circle cx="31" cy="30" r="7" fill="${IN}" opacity=".4"/>
+         <circle class="pet-ear-r" cx="89" cy="30" r="13" fill="${B}" stroke="${D}" stroke-opacity=".25"/><circle cx="89" cy="30" r="7" fill="${IN}" opacity=".4"/>`,
+  long:`<ellipse class="pet-ear-l" cx="45" cy="19" rx="8.5" ry="25" fill="${B}" stroke="${D}" stroke-opacity=".25" transform="rotate(-9 45 19)"/><ellipse cx="45" cy="19" rx="4" ry="18" fill="${IN}" opacity=".5" transform="rotate(-9 45 19)"/>
+        <ellipse class="pet-ear-r" cx="75" cy="19" rx="8.5" ry="25" fill="${B}" stroke="${D}" stroke-opacity=".25" transform="rotate(9 75 19)"/><ellipse cx="75" cy="19" rx="4" ry="18" fill="${IN}" opacity=".5" transform="rotate(9 75 19)"/>`,
+  flop:`<ellipse class="pet-ear-l" cx="29" cy="50" rx="11" ry="22" fill="${B}" stroke="${D}" stroke-opacity=".25" transform="rotate(12 29 50)"/><ellipse class="pet-ear-r" cx="91" cy="50" rx="11" ry="22" fill="${B}" stroke="${D}" stroke-opacity=".25" transform="rotate(-12 91 50)"/>`,
+  horn:`<path d="M54 26 L60 2 L66 26 Z" fill="#ffd97a" stroke="#e6ab4a" stroke-width="1"/><path d="M56 14 l8 0" stroke="#fff" opacity=".6" stroke-width="2"/>
+        <path class="pet-ear-l" d="M33 33 L26 18 L45 29 Z" fill="${B}"/><path class="pet-ear-r" d="M87 33 L94 18 L75 29 Z" fill="${B}"/>`,
+  crest:`<path d="M38 27 q-11 -20 5 -23 q12 6 6 23" fill="#ff8a8a"/><path d="M48 22 q-2 -15 8 -17 q8 7 2 18" fill="#ffb36b"/>`,
+  tuft:`<path class="pet-ear-l" d="M28 28 l5 -14 l7 13" fill="${B}"/><path class="pet-ear-r" d="M92 28 l-5 -14 l-7 13" fill="${B}"/>`,
+  eyes:`<circle cx="31" cy="31" r="13" fill="${B}"/><circle cx="89" cy="31" r="13" fill="${B}"/><circle cx="31" cy="31" r="6" fill="#fff"/><circle cx="89" cy="31" r="6" fill="#fff"/>`,
+  none:''
+ })[ear]||'';
+}
+/* 头部特征:同样以 (60,51) 为基准 */
+function extraHeadSVG(o){
+ const {id,D,L,M,ex}=o,B=`url(#B${id})`;
+ return ({
+  whisker:`<path d="M30 62 l-13 -4 M30 67 l-13 3 M90 62 l13 -4 M90 67 l13 3" stroke="${D}" stroke-width="1.4" opacity=".6" stroke-linecap="round"/><path d="M56.5 61 L63.5 61 L60 64 Z" fill="#d98a9b"/>`,
+  snout:`<ellipse cx="60" cy="65" rx="14" ry="10" fill="${L}" opacity=".92"/><ellipse cx="60" cy="62" rx="4.5" ry="3.4" fill="#4a3440"/><path d="M55 68 q5 4 10 0" stroke="#4a3440" stroke-width="1.6" fill="none"/>`,
+  belly:`<ellipse cx="60" cy="70" rx="15" ry="8" fill="#fff" opacity=".2"/>`,
+  patch:`<ellipse cx="43" cy="50" rx="10" ry="12" fill="${D}" opacity=".5" transform="rotate(-16 43 50)"/><ellipse cx="77" cy="50" rx="10" ry="12" fill="${D}" opacity=".5" transform="rotate(16 77 50)"/>`,
+  stripes:`<path d="M39 30 q10 7 21 0 M62 30 q10 7 21 0" stroke="${D}" stroke-width="3.4" opacity=".35" fill="none" stroke-linecap="round"/>`,
+  wings:'',shell:'',spikes:`<path d="M30 34 l4 -16 l9 12 l6 -18 l9 16 l9 -16 l9 18 l6 -12 l4 16 Z" fill="${D}" opacity=".75"/>`,
+  mane:`<circle cx="60" cy="51" r="36" fill="none" stroke="${M}" stroke-width="8" stroke-dasharray="7 7" opacity=".5"/>`,
+  teeth:`<path d="M52 70 l3 6 l3 -6 l3 6 l3 -6 l3 6" fill="#fff" stroke="${D}" stroke-width=".7"/>`,
+  frill:`<path d="M22 42 q38 -30 76 0 q-38 -12 -76 0" fill="${M}" opacity=".7"/>`,
+  tentacle:'',
+  beak:`<path d="M52 62 L70 67 L52 72 Z" fill="#ffb648" stroke="#e08c22" stroke-width="1"/><path d="M53 67 h14" stroke="#e08c22" stroke-width="1"/>`,
+  spout:`<path d="M60 20 q-7 -13 0 -19 q7 7 0 19" fill="#a9dcff" opacity=".9"/><circle cx="50" cy="6" r="2.5" fill="#a9dcff"/><circle cx="71" cy="9" r="2" fill="#a9dcff"/>`,
+  none:''
+ })[ex]||'';
+}
+function headShell(o,shape){
+ const {id,D}=o,B=`url(#B${id})`,G=`url(#G${id})`;
+ const base=shape==='oval'?`<ellipse cx="60" cy="51" rx="33" ry="28" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.3"/>`
+  :shape==='side'?`<path d="M28 51 C28 30 48 20 66 24 C86 28 94 44 90 60 C86 78 62 84 44 76 C32 70 28 60 28 51 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.3"/>`
+  :`<circle cx="60" cy="51" r="32" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.3"/>`;
+ return base+`<ellipse cx="47" cy="35" rx="14" ry="6" fill="#fff" opacity=".2" transform="rotate(-18 47 35)"/>
+  <ellipse cx="60" cy="77" rx="26" ry="20" fill="${G}"/>`;
+}
+function headUnit(o,shape,side){
+ const T=`translate(${o.hx} ${o.hy}) scale(${(o.hr/32).toFixed(3)}) translate(-60 -51)`;
+ return `<g transform="${T}">${earsSVG(o.ear,o)}${headShell(o,shape)}${extraHeadSVG(o)}${faceSVG(o.expr,o.ink,side)}</g>`;
+}
+/* 各姿态:返回 {back,body,head,deco},统一注入渐变与动画 class */
+const POSES={
+ curl:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  const tail=`<g class="pet-tail-g"><path d="M84 90 C108 98 114 74 98 66 C90 62 84 70 88 76" fill="none" stroke="${B}" stroke-width="11" stroke-linecap="round"/><circle cx="98" cy="66" r="6" fill="${L}"/></g>`;
+  const stripe=o.ex==='stripes'?`<path d="M56 52 q9 12 4 24 M74 52 q9 12 4 24 M90 58 q7 12 3 22" stroke="${D}" stroke-width="4" opacity=".3" fill="none" stroke-linecap="round"/>`:'';
+  const spikes=o.ex==='spikes'?`<path d="M44 50 l5 -14 l9 10 l7 -15 l9 13 l9 -13 l9 15 l8 -10 l5 14 Z" fill="${D}" opacity=".75"/>`:'';
+  const patch=o.ex==='patch'?`<ellipse cx="76" cy="66" rx="13" ry="9" fill="${D}" opacity=".28"/>`:'';
+  return {back:tail,body:`<path d="M24 88 C18 64 38 48 62 48 C88 48 104 64 100 88 C98 102 82 105 60 105 C38 105 26 100 24 88 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+   <ellipse cx="68" cy="90" rx="27" ry="12" fill="#fff" opacity=".16"/>
+   <path d="M36 64 C48 55 72 53 88 62" stroke="#fff" stroke-width="5" opacity=".2" fill="none" stroke-linecap="round"/>
+   ${spikes}${stripe}${patch}
+   <ellipse cx="52" cy="100" rx="12" ry="6" fill="${L}" stroke="${D}" stroke-opacity=".2"/><ellipse cx="70" cy="101" rx="10" ry="5.5" fill="${L}" stroke="${D}" stroke-opacity=".2"/>`,
+   head:(()=>{o.hx=42;o.hy=68;o.hr=24;return headUnit(o,'oval')})(),deco:''};
+ },
+ lie:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  return {back:`<g class="pet-tail-g"><path d="M96 74 C110 66 112 56 106 52" fill="none" stroke="${B}" stroke-width="10" stroke-linecap="round"/><circle cx="106" cy="52" r="5" fill="${L}"/></g>`,
+   body:`<ellipse cx="64" cy="82" rx="40" ry="21" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+    <ellipse cx="70" cy="88" rx="27" ry="10" fill="#fff" opacity=".16"/>
+    <path d="M42 70 C56 62 80 64 92 72" stroke="#fff" stroke-width="5" opacity=".2" fill="none" stroke-linecap="round"/>
+    <path d="M30 96 q-9 6 -16 2 M42 98 q-6 7 -13 5" stroke="${B}" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="14" cy="98" rx="8" ry="5" fill="${L}"/><ellipse cx="29" cy="103" rx="8" ry="5" fill="${L}"/>`,
+   head:(()=>{o.hx=34;o.hy=70;o.hr=21;return headUnit(o,'oval')})(),deco:''};
+ },
+ crouch:o=>{
+  const {id,D,L,S2}=o,B=`url(#B${id})`;
+  const tail=o.cfg.tail?`<g class="pet-tail-g"><path d="M24 80 C12 78 10 68 14 64" stroke="${S2}" stroke-width="8" fill="none" stroke-linecap="round"/></g>`:'';
+  return {back:tail,
+   body:`<path d="M22 88 C18 70 32 60 54 60 C74 60 86 70 86 86 C86 98 74 104 52 104 C34 104 24 98 22 88 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+    <path d="M28 82 C14 84 12 96 22 100 C32 104 40 98 38 90 Z" fill="${L}" stroke="${D}" stroke-opacity=".2"/>
+    <path d="M20 94 h12 M20 98 h10" stroke="${D}" stroke-width="1.2" opacity=".3"/>
+    <ellipse cx="56" cy="88" rx="22" ry="11" fill="#fff" opacity=".18"/>
+    <path d="M30 72 C42 64 64 64 76 70" stroke="#fff" stroke-width="4.5" opacity=".22" fill="none" stroke-linecap="round"/>
+    <ellipse cx="68" cy="101" rx="9" ry="5.5" fill="${L}"/><ellipse cx="80" cy="100" rx="8" ry="5" fill="${L}"/>`,
+   head:(()=>{o.hx=76;o.hy=54;o.hr=22;return headUnit(o,'side',true)})(),deco:''};
+ },
+ stand:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  const tail=`<g class="pet-tail-g"><path d="M28 58 C16 54 12 44 14 36" fill="none" stroke="${B}" stroke-width="9" stroke-linecap="round"/><circle cx="14" cy="36" r="5" fill="${L}"/></g>`;
+  const wings=o.ex==='wings'?`<g class="pet-wing"><path d="M46 48 C34 26 22 28 26 48 C28 62 40 62 48 54 Z" fill="${L}" stroke="${D}" stroke-opacity=".25"/></g>`:'';
+  return {back:tail+wings,
+   body:`<path d="M26 62 C24 50 38 44 62 44 C84 44 96 50 94 64 C92 78 80 84 60 84 C38 84 28 76 26 62 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+    <path d="M36 54 C48 48 74 48 88 54" stroke="#fff" stroke-width="4.5" opacity=".2" fill="none" stroke-linecap="round"/>
+    <g stroke="${o.S2}" stroke-width="10" stroke-linecap="round" fill="none"><path d="M36 78 v22"/><path d="M50 81 v19"/><path d="M78 81 v19"/><path d="M88 77 v23"/></g>
+    <g fill="${L}"><ellipse cx="36" cy="101" rx="6" ry="4"/><ellipse cx="50" cy="101" rx="6" ry="4"/><ellipse cx="78" cy="101" rx="6" ry="4"/><ellipse cx="88" cy="101" rx="6" ry="4"/></g>
+    <path d="M86 52 C88 38 94 32 100 34 L100 58 Z" fill="${B}" stroke="${D}" stroke-opacity=".25"/>`,
+   head:(()=>{o.hx=100;o.hy=40;o.hr=18;return headUnit(o,'side',true)})(),deco:''};
+ },
+ bird:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  return {back:`<path d="M42 86 L16 100 L44 100 Z" fill="${B}" stroke="${D}" stroke-opacity=".25"/><path d="M42 90 L22 100" stroke="#fff" stroke-width="2" opacity=".25"/>`,
+   body:`<path d="M42 96 C32 78 36 54 56 48 C76 42 90 58 86 80 C84 94 70 102 58 102 C50 102 45 100 42 96 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+    <ellipse cx="66" cy="84" rx="14" ry="18" fill="#fff" opacity=".18"/>
+    <g class="pet-wing"><path d="M56 60 C74 58 82 72 76 90 C64 86 56 74 56 60 Z" fill="${L}" stroke="${D}" stroke-opacity=".25"/><path d="M62 68 q9 8 9 17" stroke="#fff" stroke-width="2.5" opacity=".35" fill="none"/></g>
+    <g stroke="#d6a15a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M54 100 v7"/><path d="M68 100 v7"/><path d="M49 107 h10"/><path d="M63 107 h10"/></g>`,
+   head:(()=>{o.hx=56;o.hy=42;o.hr=19;return headUnit(o,'oval')})(),deco:''};
+ },
+ swim:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  if(o.ex==='tentacle'){
+   return {back:`<g class="pet-tail-g"><path d="M36 74 q-6 20 4 26 M50 76 q-3 22 6 26 M70 76 q3 22 -6 26 M84 74 q6 20 -4 26" stroke="${B}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/></g>`,
+    body:`<path d="M20 66 C20 34 100 34 100 66 C100 76 88 80 60 80 C32 80 20 76 20 66 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+     <path d="M28 56 C40 42 80 42 92 56" stroke="#fff" stroke-width="6" opacity=".25" fill="none" stroke-linecap="round"/>
+     <ellipse cx="60" cy="70" rx="38" ry="8" fill="#fff" opacity=".12"/>`,
+    head:'',deco:`<g transform="translate(0 8) scale(.62) translate(20 22)">${faceSVG(o.expr,o.ink,false)}</g>`};
+  }
+  return {back:`<g class="pet-tail-g"><path d="M22 66 C12 58 8 50 10 46 C18 48 24 54 28 60 Z M22 70 C12 78 8 86 10 90 C18 88 24 82 28 76 Z" fill="${L}" stroke="${D}" stroke-opacity=".25"/></g>`,
+   body:`<path d="M20 70 C30 50 66 44 88 58 C98 64 104 60 110 52 C108 72 100 88 78 92 C50 96 26 86 20 70 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.4"/>
+    <path d="M34 62 C50 52 74 52 90 62" stroke="#fff" stroke-width="5" opacity=".22" fill="none" stroke-linecap="round"/>
+    <path d="M56 48 L64 34 L74 48 Z" fill="${L}" stroke="${D}" stroke-opacity=".2"/>
+    <ellipse cx="62" cy="84" rx="30" ry="7" fill="#fff" opacity=".16"/>
+    <path d="M92 62 q14 4 16 14" stroke="${D}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/>`,
+   head:'',deco:`<g transform="translate(14 12) scale(.6) translate(-8 -4)">${faceSVG(o.expr,o.ink,true)}</g>`+
+     (o.ex==='spout'?`<path d="M60 40 q-7 -14 0 -22 q7 8 0 22" fill="#a9dcff" opacity=".85"/><circle cx="50" cy="20" r="2.5" fill="#a9dcff"/><circle cx="72" cy="24" r="2" fill="#a9dcff"/>`:'')};
+ },
+ shell:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  const snail=o.ear==='eyes'||o.cfg.id==='snail';
+  return {back:`<g fill="${L}" stroke="${D}" stroke-opacity=".2"><ellipse cx="34" cy="99" rx="10" ry="6"/><ellipse cx="84" cy="99" rx="10" ry="6"/></g>`,
+   body:`<path d="M22 84 C22 56 42 44 62 44 C84 44 100 58 98 84 C96 96 82 100 60 100 C36 100 22 96 22 84 Z" fill="${B}" stroke="${D}" stroke-opacity=".3" stroke-width="1.5"/>
+    <path d="M24 84 h74" stroke="${D}" stroke-width="2" opacity=".3"/>
+    <path d="M60 46 v52 M34 58 q26 -12 52 0 M34 94 q26 10 52 0" stroke="#fff" stroke-width="2.4" opacity=".3" fill="none"/>
+    ${snail?`<path d="M62 84 C62 68 86 68 86 82 C86 94 68 96 68 84" stroke="${D}" stroke-width="4" opacity=".5" fill="none"/>`:''}
+    <path d="M34 64 C46 54 72 52 88 62" stroke="#fff" stroke-width="5" opacity=".2" fill="none" stroke-linecap="round"/>`,
+   head:(()=>{o.hx=100;o.hy=76;o.hr=15;return (snail?`<g stroke="${o.D}" stroke-width="3" fill="none"><path d="M104 62 v-14"/><path d="M112 64 v-12"/></g><circle cx="104" cy="46" r="4" fill="${o.L}"/><circle cx="112" cy="50" r="4" fill="${o.L}"/>`:'')+headUnit(o,'oval',true)})(),deco:''};
+ },
+ wings:o=>{
+  const {id,D,L}=o,B=`url(#B${id})`;
+  return {back:`<g class="pet-wing">
+    <path d="M58 62 C38 28 10 32 12 58 C14 82 40 88 58 74 Z" fill="${L}" stroke="${D}" stroke-opacity=".28" stroke-width="1.3"/>
+    <path d="M62 62 C82 28 110 32 108 58 C106 82 80 88 62 74 Z" fill="${L}" stroke="${D}" stroke-opacity=".28" stroke-width="1.3"/>
+    <circle cx="32" cy="54" r="7" fill="#fff" opacity=".3"/><circle cx="88" cy="54" r="7" fill="#fff" opacity=".3"/>
+    <circle cx="38" cy="70" r="4" fill="#fff" opacity=".22"/><circle cx="82" cy="70" r="4" fill="#fff" opacity=".22"/></g>`,
+   body:`<ellipse cx="60" cy="72" rx="7" ry="26" fill="${B}" stroke="${D}" stroke-opacity=".3"/>
+    <path d="M56 64 h8 M56 74 h8 M56 84 h8" stroke="${D}" stroke-width="1.6" opacity=".28"/>`,
+   head:(()=>{o.hx=60;o.hy=44;o.hr=12;return `<path d="M54 34 q-8 -14 -14 -16 M66 34 q8 -14 14 -16" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="18" r="3" fill="${L}"/><circle cx="80" cy="18" r="3" fill="${L}"/>`+headUnit(o,'oval')})(),deco:''};
+ }
+};
+function genPetSVG(cfg,expr){
+ const id='pg'+(++petSeq),c=cfg.c||'#f9a45c';
+ const L=shade(c,.45),M=shade(c,.2),D=shade(c,-.3),S2=shade(c,-.12),ink='#3a2b38';
+ const o={id,c,L,M,D,S2,ink,cfg,expr,ear:cfg.ear||'point',ex:cfg.ex||'belly',hx:60,hy:51,hr:32};
+ const P=(POSES[poseOf(cfg)]||POSES.curl)(o);
+ const deco=expr==='happy'?'<g class="pet-spark"><text x="96" y="22" font-size="16">✨</text><text x="10" y="36" font-size="13">💛</text></g>'
+  :expr==='sleep'?'<g class="pet-spark"><text x="94" y="26" font-size="14" fill="var(--text3)">z</text><text x="104" y="16" font-size="11" fill="var(--text3)">z</text></g>':'';
+ return `<svg class="pet-svg pet-art ${expr==='happy'?'happy':''}" viewBox="0 0 120 120" aria-label="桌面宠物">
+  <defs><linearGradient id="B${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${S2}"/></linearGradient>
+   <radialGradient id="G${id}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse class="pet-shadow" cx="60" cy="110" rx="34" ry="5.5" fill="#1b1030" opacity=".11"/>
+  ${P.back}
+  <g class="pet-body-g">${P.body}</g>
+  <g class="pet-head-g">${P.head}</g>
+  ${P.deco||''}${deco}</svg>`;
+}
+
+function petCfg(type){const c=(S.pet.custom||[]).find(x=>x.id===type);return c||Object.assign({id:type},PET_CFG[type]||PET_CFG.cat)}
+function petSVG(type,expr){return genPetSVG(petCfg(type),expr)}
+function petName(type){const t=PET_TYPES.find(x=>x.id===type),c=(S.pet.custom||[]).find(x=>x.id===type);return t?t.n:(c?c.n:'自定义伙伴')}
+function petEmoji(type){const t=PET_TYPES.find(x=>x.id===type),c=(S.pet.custom||[]).find(x=>x.id===type);return t?t.e:(c?(c.e||'🐾'):'🐾')}
+
+const MEDU=EDU.map((e,i)=>({t:e.t,c:e.c,cat:EDU_CAT_MAP[i]||'自我管理'}));
+
+/* ================= 基础 ================= */
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+// Shared by both standalone pages. Run node tools/build.cjs after editing.
+function createEllaStore(device, defaults, state) {
+  const mobile = device === 'mobile';
+  const prefix = mobile ? 'bwm_' : 'bw_';
+  const keys = Object.keys(defaults);
+  const versions = new Map();
+  const dirty = new Set();
+  const reminders = new Map();
+  const session = {
+    getItem(k){try{return sessionStorage.getItem(k)??reminders.get(k)}catch{return reminders.get(k)}},
+    setItem(k,v){reminders.set(k,v);try{sessionStorage.setItem(k,v)}catch{}}
+  };
+  const cloneValue = value=>typeof structuredClone==='function'
+    ? structuredClone(value) : JSON.parse(JSON.stringify(value));
+  let db, writing, failure;
+  let channel;
+  const alertBox = document.createElement('div');
+  alertBox.setAttribute('role','alert');
+  alertBox.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#752338;color:white;padding:14px;z-index:2147483647;text-align:center';
+  function warn(message, retry) {
+    alertBox.textContent = message;
+    if (retry) {
+      const button = document.createElement('button');
+      button.textContent = '重试';
+      button.onclick = retry;
+      alertBox.append(' ', button);
+    }
+    document.body.append(alertBox);
+  }
+
+  function open() {
+    return new Promise((resolve,reject)=>{
+      const req = indexedDB.open('Ella-' + device, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('state');
+      req.onblocked = () => warn('数据库升级被阻止，请关闭其他 Ella 标签页。');
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        db = req.result;
+        db.onversionchange = () => { db.close(); warn('数据库版本已变化，请先备份再刷新。'); };
+        resolve();
+      };
+    });
+  }
+
+  // Do not resolve on request success: later writes or the commit can still fail.
+  function transaction(mode, run) {
+    return new Promise((resolve,reject)=>{
+      const tx = db.transaction('state', mode);
+      let reason;
+      function abort(err) { reason = err; tx.abort(); }
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(reason || tx.error || new Error('事务中止'));
+      try { run(tx.objectStore('state'), abort); } catch(err) { abort(err); }
+    });
+  }
+
+  async function init() {
+    let stage='打开本地数据库';
+    try {
+      if(!window.indexedDB) throw new DOMException('IndexedDB','NotSupportedError');
+      await open();
+      stage='迁移旧版记录';
+      // Marker and imported values commit atomically, including simultaneous first opens.
+      await transaction('readwrite', (store, abort)=>{
+        store.get('@migrated').onsuccess = e => {
+          if (e.target.result) return;
+          try {
+            for (const k of keys) {
+              const raw = localStorage.getItem(prefix + k);
+              if (raw === null) continue;
+              const value = JSON.parse(raw);
+              validate(k, value);
+              store.add({value, version:1}, k);
+            }
+            if (!mobile) {
+              const notes = {};
+              for (let i=0; i<localStorage.length; i++) {
+                const name = localStorage.key(i);
+                if (name?.startsWith('bw_cope_')) notes[name.slice(3)] = localStorage.getItem(name);
+              }
+              if (Object.keys(notes).length) store.put({value:notes, version:1}, 'practiceNotes');
+            }
+            store.add({time:Date.now()}, '@migrated');
+          } catch(err) { abort(err); }
+        };
+      });
+      stage='读取本地记录';
+      await transaction('readonly', store=>{
+        for (const k of keys) store.get(k).onsuccess = e=>{
+          const row = e.target.result;
+          versions.set(k, row?.version || 0);
+          state[k] = row ? row.value : cloneValue(defaults[k]);
+        };
+      });
+      if (!mobile && typeof BroadcastChannel==='function') {
+        try {
+          channel=new BroadcastChannel('Ella-desktop-changes');
+          channel.onmessage=()=>showToast('其他标签页已更新记录','请先保存当前编辑，再刷新查看最新数据。');
+        } catch {} // Optional notification; revision checks remain active.
+      }
+      alertBox.remove();
+    } catch(err) {
+      for (const node of document.body.children) node.inert = true;
+      alertBox.inert = false;
+      const hint=({SecurityError:'请允许本网站使用浏览器存储，或用系统浏览器打开。',NotSupportedError:'当前环境不支持本地数据库，请换用系统浏览器。',QuotaExceededError:'请检查可用空间。',VersionError:'当前数据库版本较新，请使用匹配的网页版本。',SyntaxError:'旧版记录格式异常，请保留原数据。'})[err.name]||'请检查存储权限和可用空间。';
+      warn(stage+'失败（'+err.name+'）。'+hint+'请勿清理站点数据。', ()=>location.reload());
+      throw err;
+    }
+  }
+
+  function validate(k, value) {
+    const sample = defaults[k];
+    if (value == null || typeof value !== typeof sample || Array.isArray(value)!==Array.isArray(sample))
+      throw new Error('数据类型不符: '+k);
+    if (k==='mood' || k==='sleep') {
+      for (const r of value) day(r.date);
+    }
+    if (k==='meds' && value.some(m=>!Array.isArray(m?.times))) throw new Error('用药计划格式不符');
+  }
+
+  async function drain() {
+    while (dirty.size) {
+      const batch = [...dirty];
+      dirty.clear();
+      try {
+        const snapshot = cloneValue(batch.map(k=>state[k]));
+        await transaction('readwrite', (store,abort)=>{
+          for (const [i,k] of batch.entries()) store.get(k).onsuccess = e=>{
+            const version = versions.get(k);
+            if ((e.target.result?.version || 0) !== version)
+              return abort(new Error('conflict'));
+            try { store.put({version:version+1, value:snapshot[i]},k); }
+            catch(err) { abort(err); }
+          };
+        });
+        for (const k of batch) versions.set(k, versions.get(k)+1);
+        channel?.postMessage('changed');
+      } catch(err) {
+        batch.forEach(k=>dirty.add(k));
+        failure = err;
+        if (err.message==='conflict') warn('其他页面已修改同一类记录，本页更改未保存。请先导出备份，再刷新核对。');
+        else warn('保存失败，更改暂留在本页。请勿关闭页面，请检查存储空间。', ()=>{
+          failure = null;
+          schedule().then(()=>{ if (!failure) {
+            alertBox.remove();
+            const status=document.getElementById('historyStatus');
+            if(status)status.textContent='已保存到本机';
+            showToast('已保存','重试成功','ok');
+          } });
+        });
+        break;
+      }
+    }
+    writing = null;
+  }
+
+  function schedule() {
+    if (!writing && !failure) writing = Promise.resolve().then(drain);
+    return writing;
+  }
+  function save(k) {
+    if (!keys.includes(k)) throw new Error('未知记录类型: '+k);
+    dirty.add(k);
+    schedule();
+  }
+  async function flush() {
+    while (writing) await writing;
+    if (failure) throw failure;
+  }
+  function notify(fn) {
+    if (!writing && !failure) return fn();
+    flush().then(fn, ()=>{});
+  }
+  window.addEventListener('beforeunload', e=>{
+    if (writing || dirty.size) { e.preventDefault(); e.returnValue = true; }
+  });
+
+  function day(s) {
+    if (typeof s!=='string' || !/^\d{4}-\d\d-\d\d$/.test(s)) throw new RangeError('日期应为 YYYY-MM-DD');
+    const ms = Date.parse(s+'T00:00:00Z');
+    if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0,10)!==s) throw new RangeError('无效日期');
+    return ms;
+  }
+  async function getDailyHistory(startDate, endDate) {
+    const start = day(startDate), end = day(endDate);
+    if (end<start || end-start>3659*86400000) throw new RangeError('请选择 1 至 3660 天');
+    await flush();
+    const data = {};
+    await transaction('readonly', store=>{
+      for (const k of ['mood','sleep','medLog','medPlans'])
+        store.get(k).onsuccess = e=>{data[k]=e.target.result?.value ?? defaults[k];};
+    });
+    // Keep the last daily entry if an older backup contained duplicates.
+    const mood = new Map(data.mood.map(r=>[r.date,r]));
+    const sleep = new Map(data.sleep.map(r=>[r.date,r]));
+    const num = v=>Number.isFinite(v) ? v : null;
+    const rows = [];
+    for (let ms=start; ms<=end; ms+=86400000) {
+      const date = new Date(ms).toISOString().slice(0,10);
+      const m=mood.get(date), s=sleep.get(date), log=data.medLog[date];
+      const plan = data.medPlans[date];
+      rows.push({
+        date, mood:num(m?.mood), energy:num(m?.energy), anxiety:num(m?.anxiety),
+        irritability:num(m?.irritability), sleepHours:num(s?.hours), sleepQuality:num(s?.quality),
+        medCheckins:log ? Object.values(log).filter(v=>v===true).length : null,
+        medPlanned:num(plan),
+        source: !m && !s && !log && plan==null ? 'missing' :
+          (m && !m.recorded || s && !s.recorded || log && plan==null) ? 'legacy' : 'recorded'
+      });
+    }
+    return rows;
+  }
+
+  function restore(data) {
+    if (!data || (data._device && data._device!==device)) throw new Error('备份端别不符');
+    const fields = keys.filter(k=>Object.prototype.hasOwnProperty.call(data,k));
+    if (!fields.length) throw new Error('空备份');
+    for (const k of fields) validate(k,data[k]);
+    if (fields.includes('medLog') && !fields.includes('medPlans')) {
+      state.medPlans = {};
+      save('medPlans');
+    }
+    for (const k of fields) {state[k]=data[k]; save(k);}
+  }
+  // Called only after the existing double confirmation and a successful reset.
+  function removeLegacy(){
+    for(const k of keys)localStorage.removeItem(prefix+k);
+    if(!mobile)for(const key of Object.keys(localStorage)){
+      if(key.startsWith('bw_cope_'))localStorage.removeItem(key);
+    }
+  }
+  return {init,save,flush,notify,restore,getDailyHistory,removeLegacy,session};
+}
+
+const todayStr=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayOffset=n=>{const d=new Date();d.setDate(d.getDate()+n);return todayStr(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtCN=d=>{const x=new Date(d);return `${x.getMonth()+1}/${x.getDate()}`};
+const APP='Ella双相情绪管理系统',VER='4.6 (手机版试用)',VNUM='4.6';
+const DEF={mood:[],sleep:[],meds:[],medLog:{},medPlans:{},medSlots:{},alarm:{enabled:true,sound:true},
+ warn:{},journal:[],spend:[],period:[],eviDone:{},
+ pet:{type:'cat',name:'',custom:[],mode:'fixed',lastWords:''},
+ affirm:{last:'',fav:[]},theme:'light',fontSize:'m',palette:'paper',calm:true,feedback:[],profile:{name:''},onboard:false,crisisSigns:'',crisisDo:'',crisisWho:'',lowStim:false,backup:{last:''},history:{onset:'',firstType:'',manicN:'',depN:'',mixedN:'',family:'',meds:'',current:'',questions:'',updatedAt:''}};
+const S={};
+const DB=createEllaStore('mobile',DEF,S);
+function normalizeState(){S.lowStim=!!S.lowStim;if(!S.backup||typeof S.backup!=='object'||Array.isArray(S.backup))S.backup={last:''};else if(typeof S.backup.last!=='string')S.backup.last=''}
+function save(k){
+  if(k==='medLog'||k==='meds'){
+    S.medPlans[todayStr()]=S.meds.reduce((n,m)=>n+m.times.length,0);
+    DB.save('medPlans');
+  }
+  DB.save(k);
+}
+
+function toast(...args){DB.notify(()=>showToast(...args))}
+function showToast(t,m){const d=document.createElement('div');d.className='toast';d.innerHTML=`<b>${esc(t)}</b>${esc(m||'')}`;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3800)}
+function openModal(html){$('#modal').innerHTML=html;$('#overlay').classList.add('show')}
+let sheetStack=[];
+function rememberTab(card=false){
+ try{window.history.replaceState({ellaTab:cur,card},'')}catch{}
+}
+function closeSheet(){sheetStack=[];$('#overlay').classList.remove('show');rememberTab()}
+function sheet(t,html){
+ rememberTab();
+ const m=$('#modal'),prev=m.innerHTML;
+ if(prev&&$('#overlay').classList.contains('show'))sheetStack.push(prev);
+ else sheetStack=[];
+ m.innerHTML=`<button class="x" onclick="closeSheet()">×</button>`+(sheetStack.length?`<button class="bk" onclick="sheetBack()">‹ 返回</button>`:'')+`<h2>${esc(t)}</h2>${html}`;
+ $('#overlay').classList.add('show');
+}
+function sheetBack(){const h=sheetStack.pop();if(h){$('#modal').innerHTML=h}else closeSheet()}
+function openQuick(){
+ const A=[['mood','😊','记心境'],['med','💊','用药打卡'],['sleep','😴','记睡眠'],['journal','📔','写日记'],
+  ['spend','💰','支出冷静'],['period','🌸','记月经'],['warn','🚨','预警速查'],['crisis','🛟','危机计划']];
+ sheet('想记点什么? ＋',`<div class="tiny muted mb">不用一次做完,选一个就好;随时可以关掉。</div>
+  <div class="quick">${A.map(([k,e,n])=>`<button class="b" data-act="quickGo" data-v="${k}">${e} ${n}</button>`).join('')}</div>
+  <div class="okbox mt">记录只存在这台手机上,不会上传。</div>`)
+}
+function quickGo(k){
+ if(k==='journal'){openJournal();return}
+ if(k==='crisis'){openCrisis();return}
+ if(k==='mood'||k==='med'){closeSheet();cur='today';render();setTimeout(()=>{const el=$(k==='mood'?'#moodCard':'#medCard');if(el)el.scrollIntoView({behavior:S.lowStim?'auto':'smooth',block:'center'})},60);return}
+ recSeg=k==='warn'?'warn':k==='sleep'?'sleep':k==='period'?'period':'spend';
+ closeSheet();cur='record';render();window.scrollTo(0,0)
+}
+function dl(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('已复制','可粘贴发送'),()=>toast('复制失败','改用导出文件吧'))}
+const FS_NAME={s:'小',m:'标准',l:'大',xl:'特大'};
+const PAL_DEF=[['paper','暖棕','#B28A48'],['sage','鼠尾草','#5A7C58'],['mist','雾蓝','#4E7590'],['rose','藕粉','#A2645F']];
+function initTheme(){
+ const r=document.documentElement;
+ r.dataset.theme=S.theme;
+ r.dataset.fs=FS_NAME[S.fontSize]?S.fontSize:'m';
+ r.dataset.palette=PAL_DEF.some(p=>p[0]===S.palette)?S.palette:'paper';
+ document.querySelector('meta[name=theme-color]').content=S.theme==='dark'?'#0a0713':'#f4f7fb';
+ $('#btnTheme').textContent=S.theme==='dark'?'☀️':'🌙';
+ r.classList.toggle('calm',!!S.calm);r.classList.toggle('low-stim',!!S.lowStim);
+}
+
+let cur='today',affIdx=0,eduQ='',eduCat='全部',affCat='全部',pickColor=PET_COLORS[0],breathT=null;
+function affirmOfDay(){const t=todayStr(),seed=t.split('-').reduce((a,b)=>a*31+Number(b),7);return AFFIRMATIONS[seed%AFFIRMATIONS.length]}
+function affirmCard(){const a=AFFIRMATIONS[affIdx% AFFIRMATIONS.length]||affirmOfDay();
+ return `<div class="affirm"><div class="lab">今 日 一 夸</div><div class="ic">${a[1]}</div><div class="q">${esc(a[0])}</div><div class="cat">${esc(a[2])} · 今天也值得被好好夸一夸</div>
+ <div class="row mt"><button class="b sm" data-act="affirm">🎲 换一句</button><button class="b sm" data-act="affirmLib">📚 夸夸库(${AFFIRMATIONS.length})</button></div></div>`}
+function moodChart(){const days=[];for(let i=13;i>=0;i--)days.push(dayOffset(-i));
+ const data=days.map(d=>S.mood.find(x=>x.date===d)).filter(Boolean);
+ if(!data.length)return '<div class="empty">还没有心境记录 🌱</div>';
+ const w=320,h=130,p=20,vals=data.map(x=>x.mood),mn=Math.min(...vals,1)-.5,mx=Math.max(...vals,9)+.5;
+ const X=i=>p+i*(w-2*p)/Math.max(1,data.length-1),Y=v=>h-p-(v-mn)/(mx-mn)*(h-2*p);
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}"><polyline points="${data.map((d,i)=>X(i)+','+Y(d.mood)).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+ ${data.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d.mood)}" r="3.4" fill="var(--primary)"><title>${fmtCN(d.date)}:${d.mood}</title></circle>`).join('')}
+ <text x="${p}" y="${h-4}" font-size="9" fill="var(--text3)">${fmtCN(data[0].date)}</text><text x="${w-p}" y="${h-4}" text-anchor="end" font-size="9" fill="var(--text3)">${fmtCN(data[data.length-1].date)}</text></svg>`}
+function todayMood(){return S.mood.find(x=>x.date===todayStr())}
+function todaySleep(){return S.sleep.find(x=>x.date===todayStr())}
+function slotName(tm){const h=+tm.split(':')[0];return h<10?'早':h<14?'中':h<19?'晚':'睡前'}
+function slotTime(k,d){return (S.medSlots||{})[k]||d}
+const SLOTS=[['morning','08:00'],['noon','12:30'],['evening','19:00'],['night','22:00']];
+function wdCount(){const l=S.warn[todayStr()]||{};return Object.values(l).reduce((s,a)=>s+(a||[]).filter(Boolean).length,0)}
+
+/* ================= 页面 ================= */
+function rToday(){
+ const m=todayMood(),sl=todaySleep(),t=todayStr();
+ const done=S.meds.reduce((a,x)=>a+x.times.filter((_,i)=>(S.medLog[t]||{})[x.id+'_'+i]).length,0);
+ const total=S.meds.reduce((a,x)=>a+x.times.length,0);
+ const moodCard=`<div class="c" id="moodCard"><h3>😊 此刻的心境 <span class="r">1-10 分${S.lowStim?'':',选一个就好'}</span></h3>
+  <div class="scores">${Array.from({length:10},(_,i)=>`<button class="score ${m&&m.mood===i+1?'on':''}" data-act="moodPick" data-v="${i+1}">${i+1}</button>`).join('')}</div>
+  <div class="tiny muted">1–2 很低落 · 3–4 偏低 · 5 左右平稳 · 6–7 偏高 · 8–10 很高亢<br>分数只用于自我描述,不是诊断。</div>
+  ${S.lowStim?'':`<label class="fld">想记一句吗(可不填)</label><input id="mNote" value="${esc(m?m.note||'':'')}" placeholder="比如:今天有点累,但还好">`}
+  <details class="fold" id="moodMore"><summary class="small" style="padding:8px 0;color:var(--text2)">多记一点(可不填)</summary>
+   <div class="grid2"><div><label class="fld">精力 0–10</label><input type="number" id="mEnergy" min="0" max="10" step="1" value="${m&&m.energy!=null?esc(m.energy):''}"></div>
+   <div><label class="fld">焦虑 0–10</label><input type="number" id="mAnxiety" min="0" max="10" step="1" value="${m&&m.anxiety!=null?esc(m.anxiety):''}"></div>
+   <div><label class="fld">易激惹 0–10</label><input type="number" id="mIrritability" min="0" max="10" step="1" value="${m&&m.irritability!=null?esc(m.irritability):''}"></div></div>
+   <label class="li"><input type="checkbox" id="mUnusual" ${m&&m.unusual?'checked':''}><span class="txt">出现不像自己的念头或行为</span></label>
+   <div class="tiny muted">这些补充也只描述你的感受,不用于诊断。</div></details>
+  <div class="row mt"><button class="b pri" data-act="saveMood">保存心境</button>${m?`<span class="tiny muted">今天记的是 ${m.mood}/10</span>`:`<span class="tiny muted">${S.lowStim?'尚未选择分数':'不打分也没关系'}</span>`}</div></div>`;
+ const medCard=`<div class="c" id="medCard"><h3>💊 今日用药 <span class="r">${total?done+' / '+total+' 次':'还没添加'}</span></h3>
+  ${S.meds.length?S.meds.map(x=>x.times.map((tm,i)=>{const k=x.id+'_'+i,ck=(S.medLog[t]||{})[k];
+   return `<label class="li"><input type="checkbox" data-act="medck" data-v="${k}" ${ck?'checked':''}><span class="txt ${ck?'done':''}">${slotName(tm)} ${tm} · ${esc(x.name)} ${esc(x.dose||'')}</span>${ck?'<span class="tag">✓</span>':''}</label>`}).join('')).join(''):'<div class="empty">到「我的 → 药物与闹钟」添加</div>'}
+  <div class="row mt"><button class="b sm" data-act="medMgr">⚙️ 药物与闹钟</button>${S.lowStim?'':'<button class="b sm" data-act="quickGo" data-v="warn">🚨 预警速查</button>'}</div>
+  ${!S.calm&&!S.lowStim&&total?`<div class="tiny muted mt">今日完成 ${Math.round(done/total*100)}%</div>`:''}</div>`;
+ if(S.lowStim)return `<div class="t1">你好${S.profile.name?','+esc(S.profile.name):''}</div><div class="t2">${fmtCN(t)}</div>
+ ${moodCard}${medCard}
+ <div class="c"><div class="row"><button class="b sm" data-act="quickGo" data-v="sleep">😴 ${sl?'睡眠 '+esc(sl.hours)+' 小时':'记录睡眠'}</button><button class="b sm" data-act="quickGo" data-v="warn">🚨 预警速查</button><button class="b sm" data-act="crisis">🛟 危机计划</button></div></div>`;
+ const steps=[];METHODS.filter(x=>x.freq==='每日').forEach(x=>x.steps.forEach((s,i)=>{if(steps.length<6)steps.push({key:x.id+'_'+i,txt:s[0]})}));
+ return `<div class="t1">你好${S.profile.name?','+esc(S.profile.name):''} 🌿</div><div class="t2">${fmtCN(t)} · 今天按自己的节奏就好</div>
+ ${affirmCard()}
+ <div class="c"><h3>🌤️ 今天的小结 <span class="r">只是回看,不是考核</span></h3>
+  <div class="small muted">心境 ${m?`记了 ${m.mood}/10`:'还没记'} · 睡眠 ${sl?`记了 ${sl.hours} 小时`:'还没记'} · 用药 ${total?`已完成 ${done} 次,共 ${total} 次`:'还没添加药物'}</div>
+  <div class="row mt"><button class="b sm pri" data-act="quick">＋ 记一笔</button><button class="b sm" data-act="nav" data-v="record">📝 全部记录</button><button class="b sm" data-act="nav" data-v="firstaid">🧰 情绪急救</button></div></div>
+ ${moodCard}${medCard}
+ <div class="c"><h3>⚡ 现在需要的话</h3><div class="row">
+  <button class="b sm" data-act="cope" data-v="0">🌬️ 深呼吸</button><button class="b sm" data-act="journal">📔 写日记</button>
+  <button class="b sm" data-act="spend">💰 冷静一下</button><button class="b sm" data-act="crisis">🛟 危机计划</button></div></div>
+ <details><summary class="small" style="padding:10px 2px;color:var(--text2)">😴 补记昨晚睡眠</summary>
+  <div class="c"><div class="grid2"><div><label class="fld">入睡</label><input type="time" id="sBed" value="${sl?sl.bed:'23:00'}"></div><div><label class="fld">起床</label><input type="time" id="sWake" value="${sl?sl.wake:'07:00'}"></div></div>
+  <label class="fld">实际睡了(小时)</label><input type="number" id="sHours" step="0.5" value="${sl?sl.hours??8:8}">
+  <button class="b pri mt" data-act="saveSleep">记下睡眠</button></div></details>
+ <details><summary class="small" style="padding:10px 2px;color:var(--text2)">🧪 今天可以做的几件小事</summary>
+  <div class="c">${steps.map(s=>`<label class="li"><input type="checkbox" data-act="evick" data-v="${s.key}" ${(S.eviDone[t]||[]).includes(s.key)?'checked':''}><span class="txt">${esc(s.txt)}</span></label>`).join('')}
+  <div class="tiny muted mt">来自 10 套循证方法的每日层,没有进度条、没有连续打卡。</div></div></details>
+ <div class="tiny muted" style="text-align:center;padding:12px 10px 10px">${APP} · 手机版试用<br>自我管理辅助,不替代诊疗;有紧急情况请拨 120 / 12356</div>`;
+}
+let recSeg='trend',trendRange=7;
+const REC_SEGS=[['trend','📈 趋势'],['warn','🚨 预警'],['sleep','😴 睡眠'],['period','🌸 月经'],['spend','💰 支出']];
+function recBar(){return `<div class="seg">${REC_SEGS.map(([k,n])=>`<span class="pill ${recSeg===k?'on':''}" data-act="recSeg" data-v="${k}">${n}</span>`).join('')}</div>`}
+function trendReview(){
+ const n=trendRange,dates=new Set(Array.from({length:n},(_,i)=>dayOffset(-i)));
+ const valid=v=>v!==''&&v!=null&&Number.isFinite(+v);
+ const moods=S.mood.filter(x=>dates.has(x.date)&&valid(x.mood)),sleeps=S.sleep.filter(x=>dates.has(x.date)&&valid(x.hours));
+ const recorded=new Set([...moods,...sleeps].map(x=>x.date)).size;
+ const avg=(a,k)=>a.length?(a.reduce((s,x)=>s+(+x[k]),0)/a.length).toFixed(1):'—';
+ const note=recorded<3?`样本不足:本周期只有 ${recorded} 天有效记录,不作进一步概括。`:`在这 ${n} 天中,有 ${recorded} 天留下心境或睡眠记录;未记录日期不参与平均。`;
+ return `<div class="c"><h3>周 / 月复盘 <span class="r">仅汇总已有记录</span></h3>
+  <div class="row mb"><span class="pill ${n===7?'on':''}" data-act="trendRange" data-v="7">7 天</span><span class="pill ${n===30?'on':''}" data-act="trendRange" data-v="30">30 天</span></div>
+  <div class="li"><span class="txt">记录天数</span><b>${recorded} / ${n} 天</b></div>
+  <div class="li"><span class="txt">平均心境</span><b>${avg(moods,'mood')}${moods.length?' / 10':''}</b></div>
+  <div class="li"><span class="txt">平均睡眠</span><b>${avg(sleeps,'hours')}${sleeps.length?' 小时':''}</b></div>
+  <div class="small muted mt">${note}</div><div class="tiny muted mt">以上是本机已有数据的客观汇总,不作诊断或预测。</div></div>`;
+}
+function rRecord(){
+ const t=todayStr(),log=S.warn[t]||{},cnt=wdCount(),hit=cnt>=3;
+ let body='';
+ if(recSeg==='trend')body=`<div class="c"><h3>近 14 天心境</h3><div class="small muted mb">看趋势,不看单日分数。</div>${moodChart()}</div>
+  ${trendReview()}
+  <div class="c"><h3>😴 最近睡眠</h3>${S.sleep.slice(-5).reverse().map(x=>`<div class="li"><span class="txt">${fmtCN(x.date)} · ${x.hours}h</span><span class="sub">${x.bed} → ${x.wake}</span></div>`).join('')||'<div class="empty">还没有记录</div>'}
+   <button class="b sm mt" data-act="recSeg" data-v="sleep">去记睡眠 →</button></div>
+  <div class="c"><h3>💰 最近冷静期</h3>${S.spend.slice(-3).reverse().map(x=>`<div class="li"><span class="txt">¥${x.amt} ${esc(x.note||'')}</span><span class="sub">${fmtCN(x.date)}</span></div>`).join('')||'<div class="empty">还没有记录</div>'}</div>`;
+ if(recSeg==='warn'){
+  const signals=[];WD_KEYS.forEach(k=>WD_LIB[k].items.forEach((it,i)=>{if((log[k]||[])[i])signals.push({text:it[0],stage:it[1]||'早期'})}));
+  const emergency=signals.some(x=>x.stage==='紧急'),progress=signals.some(x=>x.stage==='进展'),showWarn=hit||emergency;
+  const next=emergency?'下一动作:立即启动危机计划并联系医生;若有自伤/伤人或严重失控,立即拨打 120 / 110,不要独处。':progress?'下一动作:联系医生或治疗师,并请家人协助观察、陪伴与处理日常事务。':'下一动作:减少刺激、保住睡眠,并告诉你的支持人。';
+  const groups=WD_KEYS.map(k=>{const L=WD_LIB[k];return `<details ${k==='manic'?'open':''}><summary style="font-size:13px;font-weight:700;padding:9px 0;cursor:pointer">${L.ic||'🔎'} ${esc(L.t||k)} <span class="tiny muted">(${Math.min(12,L.items.length)} 条)</span></summary>
+   ${L.items.slice(0,12).map((it,i)=>`<label class="li"><input type="checkbox" data-act="wdck" data-v="${k}_${i}" ${(log[k]||[])[i]?'checked':''}><span class="txt">${esc(it[0])}</span><span class="tag">${esc(it[1]||'早期')}</span></label>`).join('')}</details>`}).join('');
+  body=`<div class="c"><h3>🚨 复发信号速查 <span class="r">今天记下 ${cnt} 条</span></h3>
+   ${showWarn?`<div class="warnbox"><b>${emergency?'今天有紧急期信号,请立即行动。':'今天勾选的信号需要一些行动。'}</b><div class="tiny muted mt">今日已勾信号(最多显示 5 条):</div>${signals.slice(0,5).map(x=>`<div class="li"><span class="txt">${esc(x.text)}</span><span class="tag">${esc(x.stage)}</span></div>`).join('')}<div class="small mt">${next}</div><div class="row mt"><button class="b sm pri" data-act="crisis">打开危机计划</button><button class="b sm" data-act="hotline">看求助热线</button></div></div>`:'<div class="okbox">现在没有需要警觉的信号聚集。继续按自己的节奏就好 🌿</div>'}
+   ${groups}<div class="tiny muted mt">完整 82 条分期清单在桌面版「复发预警」页。命中阈值仅作自我观察提示,不构成诊断。</div></div>`;
+ }
+ if(recSeg==='sleep')body=`<div class="c"><h3>😴 记昨晚睡眠</h3>
+  <div class="grid2"><div><label class="fld">入睡</label><input type="time" id="sBed" value="${(todaySleep()||{}).bed||'23:00'}"></div><div><label class="fld">起床</label><input type="time" id="sWake" value="${(todaySleep()||{}).wake||'07:00'}"></div></div>
+  <label class="fld">实际睡了(小时)</label><input type="number" id="sHours" step="0.5" value="${(todaySleep()||{}).hours??8}">
+  <button class="b pri mt" data-act="saveSleep">记下睡眠</button></div>
+  <div class="c"><h3>最近记录</h3>${S.sleep.slice(-7).reverse().map(x=>`<div class="li"><span class="txt">${fmtCN(x.date)} · ${x.hours}h</span><span class="sub">${x.bed} → ${x.wake}</span></div>`).join('')||'<div class="empty">还没有记录</div>'}</div>`;
+ if(recSeg==='period')body=`<div class="c"><h3>🌸 月经记录</h3><div class="grid2"><div><label class="fld">日期</label><input type="date" id="pDate" value="${t}"></div><div><label class="fld">是否来潮</label><select id="pFlow"><option>无</option><option>少量</option><option>中等</option><option>较多</option></select></div></div>
+  <label class="fld">身体/情绪变化(可不填)</label><input id="pNote" placeholder="例如:经前容易低落、睡不好">
+  <button class="b sm mt" data-act="savePeriod">记一笔</button></div>
+  <div class="c"><h3>最近记录</h3>${S.period.slice(-6).reverse().map(x=>`<div class="li"><span class="txt">${fmtCN(x.date)} · ${esc(x.flow)}</span><span class="sub">${esc(x.note||'')}</span></div>`).join('')||'<div class="empty">还没有记录</div>'}</div>`;
+ if(recSeg==='spend')body=`<div class="c"><h3>💰 支出冷静期</h3><div class="small muted mb">想买的东西先放一放,24 小时后再决定。只记事实,不写自责的话。</div>
+  <div class="grid2"><div><label class="fld">金额 ¥</label><input type="number" id="spAmt"></div><div><label class="fld">想买什么</label><input id="spNote" placeholder="例如:耳机"></div></div>
+  <button class="b sm mt" data-act="saveSpend">先记下来,不马上买</button></div>
+  <div class="c"><h3>最近记下</h3>${S.spend.slice(-6).reverse().map(x=>`<div class="li"><span class="txt">¥${x.amt} ${esc(x.note||'')}</span><span class="sub">${fmtCN(x.date)} · 冷静中</span></div>`).join('')||'<div class="empty">还没有记录</div>'}</div>
+  <div class="tiny muted">桌面版另有单笔 / 日 / 周 / 月四层限额与趋势。</div>`;
+ return `<div class="t1">记录 📝</div><div class="t2">一次只做一件事;记录是为了早一点照顾自己</div>
+ ${recBar()}${body}
+ <div class="row mt"><button class="b sm pri" data-act="quick">＋ 快捷记录</button><button class="b sm" data-act="nav" data-v="today">🏠 回今日</button></div>`;
+}
+const COPING=[
+ ['🌬️','4-7-8 呼吸','吸气 4 秒、屏气 7 秒、呼气 8 秒,做 3–4 轮。','跟着圆球慢慢来,不用数得很准。'],
+ ['🖐️','5-4-3-2-1 着陆','说出:看见 5 样、摸到 4 样、听到 3 样、闻到 2 样、尝到 1 样。','把注意力从念头拉回当下,适合焦虑或解离感。'],
+ ['💪','渐进肌肉放松','从脚趾到额头,逐组绷紧 5 秒再松开 10 秒。','身体先松下来,情绪常会跟着松一点。'],
+ ['💧','温度与冷水','用凉水洗脸、握一杯温水或冷饮,感受温度与触感。','强烈的身体感觉能帮情绪"降温",温和、无药物。'],
+ ['🧠','认知重评','写:发生了什么 → 我脑中第一句话 → 换一种同样真实的说法。','不是强行正面思考,只是给大脑多一个选项。'],
+ ['🚶','行为激活小行动','挑一件 5 分钟内能做完的小事:拉开窗帘、洗个杯子、走到门口。','低落时先有行动,动力常常随后才来。'],
+ ['🎧','转移注意清单','听一首熟悉的歌、整理一格抽屉、数窗外的颜色、拼一小块图。','给情绪一个可以待一会儿的地方,不用马上解决它。'],
+ ['📞','联系他人','给信任的人发一句"今天有点难,能陪我聊两句吗",或拨 12356。','把人拉进来,比一个人硬扛更安全。']
+];
+function rFirstaid(){
+ return `<div class="t1">情绪急救箱 🧰</div><div class="t2">方法多样,挑一个现在做得到的就好;不需要全部试完</div>
+ ${COPING.map((c,i)=>`<div class="c" style="margin-bottom:10px;padding:14px"><div class="row"><span style="font-size:24px">${c[0]}</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(c[1])}</b><div class="tiny muted">${esc(c[3])}</div></div><button class="b sm pri" data-act="cope" data-v="${i}">开始</button></div></div>`).join('')}
+ ${S.lowStim?'':`<div class="c"><h3>✨ 想被夸一夸</h3><div class="small muted mb">${AFFIRMATIONS.length} 句、${AFF_CATS.length-1} 类,随便翻翻,不用记。</div>
+  <div class="row"><button class="b sm pri" data-act="affirm">🎲 随机一句</button><button class="b sm" data-act="affirmLib">📚 打开夸夸库</button></div></div>`}
+ <div class="tiny muted" style="text-align:center;padding:2px 10px 10px">这些是自我调节练习,属于专业治疗的补充,不是治疗本身。</div>`;
+}
+function rPetPage(){
+ const p=S.pet,all=[...PET_TYPES,...(p.custom||[]).map(c=>({id:c.id,n:c.n,e:c.e||'🐾'}))];
+ return `<div class="t1">我的伙伴 🐾</div><div class="t2">它只是陪着你,没有任务、没有状态条、没有必须完成的事</div>
+ <div class="c" style="text-align:center"><div class="bigpet">${petSVG(p.type,'idle')}</div>
+  <div class="small" style="font-weight:700;margin-top:4px">${esc(p.name||petName(p.type))}</div>
+  <label class="fld">给它起个名字</label><input id="petName" value="${esc(p.name||'')}" placeholder="例如:小煤球" data-act="petName">
+  <div class="row mt" style="justify-content:center">${[['fixed','📌 待在这儿'],['follow','👆 跟着手指'],['roam','🚶 自由漫游']].map(([k,n])=>`<button class="b sm ${p.mode===k?'pri':''}" data-act="petMode" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="tiny muted mt">跟随 / 漫游时,屏幕上只会有这只小家伙,不显示任何进度条或按钮。</div></div>
+ <div class="c"><h3>🎨 挑一只 <span class="r">${all.length} 位伙伴</span></h3>
+  <div class="petgrid">${all.map(t=>`<div class="petopt ${p.type===t.id?'on':''}" data-act="petPick" data-v="${t.id}">${petSVG(t.id,'idle').replace('class="pet-svg ','class="')}<div>${t.e} ${esc(t.n)}</div></div>`).join('')}</div></div>
+ <div class="c"><h3>✨ 自己生成一只</h3>
+  <div class="small muted mb">选个颜色、体型和特征,就能领养一只只属于你的。</div>
+  <label class="fld">名字</label><input id="pcName" placeholder="例如:霸王龙小绿">
+  <label class="fld">主色</label><div class="row">${PET_COLORS.map(c=>`<span data-act="pcColor" data-v="${c}" style="width:28px;height:28px;border-radius:50%;background:${c};border:2px solid ${pickColor===c?'var(--primary)':'transparent'};cursor:pointer"></span>`).join('')}</div>
+  <div class="grid2"><div><label class="fld">体型</label><select id="pcShape">${PET_SHAPES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+  <div><label class="fld">耳朵 / 角</label><select id="pcEars">${PET_EARS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div></div>
+  <div class="grid2"><div><label class="fld">姿态(平常的样子)</label><select id="pcPose">${PET_POSES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+   <div><label class="fld">特征</label><select id="pcExtra">${PET_EXTRA.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div></div>
+  <button class="b pri mt" data-act="petGen">✨ 生成并领养</button>
+  <div class="tiny muted mt">灵感:黑猫 / 霸王龙 / 独角兽 / 小粉龙,用上面的颜色与特征组合即可。</div></div>`;
+}
+const UPDATES=[{
+  "v": "4.6",
+  "d": "2026-12-28",
+  "t": "模块化协作版",
+  "items": [
+    "按职责拆分存储、算法、页面和内容源码。",
+    "保留原有记录和分析逻辑，仍支持单文件使用。"
+  ]
+},{"v":"4.5.1","d":"2026-12-28","t":"病史卡保存与刷新定位修复","items":["病史卡输入后自动保存","刷新保留当前页面，首次访问仍进入首页","改进本地数据库兼容性和错误提示"]},{"v":"4.5","d":"2026-12-28","t":"科普文献增补 · 表述边界修正","items":["科普与文献库增补 14 条:近五年研究与经典试验、指南,覆盖诊断鉴别、睡眠与心境、数字监测、心理教育与功能康复","修正\"每天短记优于每周长写\"的表述:记录频率没有优劣,能长期坚持、口径一致更重要,并标明证据仍有限","科普正文补充边界说明:经前加重数字不能当作患病率、前驱信号无统一时限、心理教育不能外推为单篇文章的效果"]},{v:'4.4',d:'2026-12-28',t:'本地数据库 · 旧记录自动迁移',items:['记录改存浏览器 IndexedDB，首次打开自动迁移原有记录，旧数据保留','迁移失败会回滚，不覆盖旧数据','多标签页同时编辑会提示冲突并阻止覆盖','算法与显示未改动，周报月报结果与原版一致']},{v:'4.3',d:'2026-12-26',t:'字号可调 · 四套配色',items:['字号整体加大一号,并可在「我的 → 外观与节奏」选择小／标准／大／特大','新增暖棕、鼠尾草、雾蓝、藕粉四套配色,可与白天／夜间组合','配色会同步调整侧栏、按钮、输入框与弹层的纸面颜色,不改变任何记录']},
+{v:'4.2',d:'2026-12-25',t:'低刺激 · 极简记录 · 安全行动与周期复盘',items:['新增低刺激模式、心境分数含义与可选深入记录','新增周/月复盘、分期预警行动卡与危机计划一页打印','新增备份提醒与每周系统日历提醒','修复 0 小时睡眠被误记为 8 小时的问题']},
+{v:'4.1',d:'2026-12-19',t:'Ella 冠名 · 双端下载 · 在线更新',items:['更名为「Ella双相情绪管理系统」','提供 GitHub 下载中心:电脑版 / 手机版在线打开或直接下载','新增「检查更新」,联网时提示新版本与更新说明','维护者可一键发布新版本并持续迭代']},
+{v:'4.0',d:'2026-12-19',t:'更名 · 反馈闭环 · 减压升级',items:['定名为「双相情绪管理系统」','新增用后建议与更新日志,可经常迭代','宠物重绘、跟随/漫游只显示宠物本体','默认开启减压模式,去掉进度条与连续打卡','新增手机 App 试用版']}];
+function rMe(){
+ const menu=[['medMgr','💊','药物与闹钟','39 种常用药可选'],['edu','📚','科普速览','31 篇可检索'],['crisis','🛟','危机计划与热线','一键可看'],['data','📦','数据备份与恢复','导出 / 导入'],];
+ return `<div class="t1">我的 ⚙️</div><div class="t2">设置都只存在这台设备上</div>
+ <div class="c"><h3>👤 我的资料</h3><label class="fld">称呼(只用于问候)</label><input id="pfName" value="${esc(S.profile.name||'')}" placeholder="怎么称呼你"><button class="b sm mt" data-act="saveProfile">保存</button></div>
+ <div class="c"><h3>🎨 外观与节奏</h3>
+  <div class="menu"><span class="mi">🌙</span><span style="flex:1">夜间霓虹主题</span><button class="b sm" data-act="theme">${S.theme==='dark'?'切到白天':'切到夜间'}</button></div>
+  <div class="menu"><span class="mi">🌿</span><span style="flex:1">减压模式<div class="tiny muted">隐藏进度条、完成率与连续打卡</div></span><button class="b sm ${S.calm?'pri':''}" data-act="calm">${S.calm?'已开启':'已关闭'}</button></div>
+  <div class="menu"><span class="mi">◌</span><span style="flex:1">低刺激模式<div class="tiny muted">精简首页,关闭动画、宠物与今日一夸</div></span><button class="b sm ${S.lowStim?'pri':''}" data-act="lowStim">${S.lowStim?'已开启':'已关闭'}</button></div>
+  <div class="fold"><div class="tiny muted mb">字号（同时放大文字、间距与图标）</div><div class="fs-row">${[['s','小'],['m','标准'],['l','大'],['xl','特大']].map(([k,n])=>`<button class="pill ${(S.fontSize||'m')===k?'on':''}" data-act="fs" data-v="${k}">${n}</button>`).join('')}</div>
+   <div class="tiny muted mt">默认「标准」已比旧版大一号。</div></div>
+  <div class="fold"><div class="tiny muted mb">配色（可与白天／夜间组合，共 8 种）</div><div class="pal-row">${PAL_DEF.map(([k,n,c])=>`<button class="pal-chip ${(S.palette||'paper')===k?'on':''}" data-act="palette" data-v="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div></div>
+ <div class="c"><h3>🗂️ 就诊准备</h3><div class="menu" onclick="openHistorySheet()"><span class="mi">🗂️</span><span style="flex:1">病史回顾卡<div class="tiny muted">起病年龄 / 发作次数 / 家族史 / 用药经过，一页看完</div></span><span class="ms">›</span></div></div>
+ <div class="c"><h3>📋 更多</h3>${menu.map(m=>`<div class="menu" data-act="${m[0]}"><span class="mi">${m[1]}</span><span style="flex:1">${m[2]}<div class="tiny muted">${m[3]}</div></span><span class="ms">›</span></div>`).join('')}</div>
+ ${S.lowStim?'':'<div class="c"><h3>🐾 桌面宠物</h3><div class="small muted">点右下角的小家伙可以抚摸、喂食、玩耍、换模式;它不会给你打分。</div><button class="b sm mt" data-act="petMenu">和它玩一会儿</button></div>'}
+ <div class="tiny muted" style="text-align:center;padding:2px 10px 10px">${APP} ${VER}<br>数据仅存本机 · 无后端、无账号、无统计<br>本工具不替代精神科诊疗,药物调整请遵医嘱</div>`;
+}
+
+/* ================= 弹层内容 ================= */
+/* ================= 病史回顾卡（手机版） ================= */
+function openHistorySheet(){
+ const h=(S.history&&typeof S.history==='object')?S.history:{};
+ const inp=(k,label,ph)=>`<label class="fld">${label}</label><input id="hr_${k}" value="${esc(h[k]||'')}" placeholder="${ph}">`;
+ sheet('病史回顾卡 🗂️', `<div class="tiny muted mb">内容自动保存在本机，复诊时可直接出示。</div>
+  ${inp('onset','第一次出现症状的年龄','例如 19 岁')}
+  ${inp('firstType','第一次发作的表现','躁狂 / 轻躁狂 / 抑郁 / 混合 / 不清楚')}
+  ${inp('manicN','躁狂或轻躁狂发作次数','约几次')}
+  ${inp('depN','抑郁发作次数','约几次')}
+  ${inp('mixedN','混合发作次数','留空也可以')}
+  <label class="fld">家族史</label><textarea id="hr_family" rows="2" placeholder="谁、什么诊断">${esc(h.family||'')}</textarea>
+  <label class="fld">用过的药与效果</label><textarea id="hr_meds" rows="3" placeholder="药名、剂量、效果、副作用">${esc(h.meds||'')}</textarea>
+  <label class="fld">目前最困扰的 1–3 件事</label><textarea id="hr_current" rows="2">${esc(h.current||'')}</textarea>
+  <label class="fld">想问医生的问题</label><textarea id="hr_questions" rows="2">${esc(h.questions||'')}</textarea>
+  <button class="b pri mt" onclick="saveHistorySheet()">保存</button>
+  <button class="b sm mt" onclick="copyHistorySheet()">复制全部</button>`);
+ rememberTab(true);
+ const fields=$$('#modal [id^="hr_"]');
+ for(const el of fields){
+   const update=()=>{
+     const key=el.id.slice(3);
+     if(S.history[key]===el.value)return;
+     S.history[key]=el.value;
+     S.history.updatedAt=todayStr();save('history');
+   };
+   el.oninput=e=>{if(!e.isComposing)update()};
+   el.oncompositionend=update;
+   el.onchange=update;
+ }
+}
+function saveHistorySheet(){
+ const ks=['onset','firstType','manicN','depN','mixedN','family','meds','current','questions'];
+ const h={};ks.forEach(k=>{const el=$('#hr_'+k);h[k]=el?el.value.trim():''});
+ h.updatedAt=todayStr();S.history=h;save('history');toast('已保存','病史回顾卡已更新');
+}
+function historySheetText(){
+ const h=S.history||{},L=['病史回顾卡 · '+todayStr(),''];
+ L.push('【发病经过】首次出现症状年龄：'+(h.onset||'未填')+'；第一次发作表现：'+(h.firstType||'未填'));
+ L.push('发作次数(约)：躁狂/轻躁狂 '+(h.manicN||'未填')+'；抑郁 '+(h.depN||'未填')+'；混合 '+(h.mixedN||'未填'));
+ L.push('【家族史】'+(h.family||'未填'));
+ L.push('【用过的药与效果】'+(h.meds||'未填'));
+ L.push('【目前最困扰的事】'+(h.current||'未填'));
+ L.push('【想问医生的问题】'+(h.questions||'未填'));
+ return L.join('\n');
+}
+function copyHistorySheet(){
+ Promise.resolve().then(()=>navigator.clipboard.writeText(historySheetText())).then(()=>toast('已复制','可以发给医生或家人')).catch(()=>toast('提示','复制失败，请手动选择文字'));
+}
+
+function openCope(i){
+ const c=COPING[i];if(!c)return;
+ let body=`<div class="small muted mb">${esc(c[2])}</div><div class="okbox">${esc(c[3])}</div>`;
+ if(i===0)body+=`<div class="orb" id="orb">准备</div><div class="row" style="justify-content:center"><button class="b pri sm" data-act="breath">开始 4-7-8 呼吸</button></div>`;
+ if(i===1)body+=['看见 5 样','摸到 4 样','听到 3 样','闻到 2 样','尝到 1 样'].map((x,j)=>`<div class="li"><span class="tag">${5-j}</span><span class="txt">${x}</span></div>`).join('');
+ if(i===2)body+=['脚趾与小腿','大腿与臀部','腹部与肩','手臂与手','脸与额头'].map(x=>`<div class="li"><span class="txt">${x} · 绷紧 5 秒 → 松开 10 秒</span></div>`).join('');
+ if(i===4)body+=`<label class="fld">发生了什么</label><textarea id="crA" rows="2"></textarea><label class="fld">我脑中第一句话</label><textarea id="crB" rows="2"></textarea><label class="fld">换一种同样真实的说法</label><textarea id="crC" rows="2"></textarea><button class="b sm mt" data-act="copeSave">存进日记</button>`;
+ if(i===6)body+=['听一首熟悉的歌','整理一格抽屉','数窗外的颜色','给植物浇点水','看 3 张喜欢的照片'].map(x=>`<div class="li"><span class="txt">${x}</span></div>`).join('');
+ if(i===7)body+=`<div class="warnbox">有自伤念头或严重失控,请立即拨打 120 / 110,或全国心理援助热线 12356,并前往精神科急诊、不要独处。</div><button class="b pri" data-act="hotline">查看求助方式</button>`;
+ sheet(c[0]+' '+c[1],body)
+}
+function openAffirmLib(){
+ const cats=AFF_CATS,list=AFFIRMATIONS.map((a,i)=>({a,i})).filter(x=>affCat==='全部'||x.a[2]===affCat);
+ sheet('夸夸库 ✨',`<div class="row mb">${cats.map(c=>`<span class="pill ${affCat===c?'on':''}" data-act="affCat" data-v="${c}">${c}</span>`).join('')}</div>
+  <div style="max-height:56vh;overflow:auto">${list.map(x=>`<div class="li"><span style="font-size:19px">${x.a[1]}</span><span class="txt">${esc(x.a[0])}<div class="sub">${esc(x.a[2])}</div></span><button class="b sm" data-act="affOne" data-v="${x.i}">这句</button></div>`).join('')}</div>`)
+}
+function openMedMgr(){
+ sheet('药物与闹钟 💊',`<div class="small muted mb">内置 ${MED_LIB.length} 种双相常用药,剂量只是记录标签,<b>不构成用药建议</b>。请遵医嘱,不要自行停药或调量。</div>
+  <label class="fld">从药物库选(可输入搜索)</label><input id="mdSearch" placeholder="🔍 碳酸锂 / 喹硫平 / 拉莫三嗪" data-act="mdSearch">
+  <div id="mdList" style="max-height:150px;overflow:auto;margin:8px 0">${MED_LIB.slice(0,8).map(x=>`<div class="li"><span class="txt">${esc(x.n)}<div class="sub">${esc(x.cat)} · ${(x.spec||[]).join(' / ')}</div></span><button class="b sm" data-act="mdPick" data-v="${esc(x.n)}">选</button></div>`).join('')}</div>
+  <label class="fld">或自行填报药名</label><input id="mdName" placeholder="药库里没有?自己写">
+  <label class="fld">剂量 / 规格</label><input id="mdDose" placeholder="如 0.25g / 100mg">
+  <label class="fld">服药时段(可多选)</label><div class="row">${SLOTS.map(([k,d])=>`<label class="pill"><input type="checkbox" data-slot="${k}" style="width:auto;padding:0;margin-right:4px"> ${slotName(slotTime(k,d))} ${slotTime(k,d)}</label>`).join('')}</div>
+  <button class="b pri mt" data-act="mdAdd">添加药物</button>
+  <div class="divider"></div><h3 style="font-size:13px">已在用的药</h3>
+  ${S.meds.map(x=>`<div class="li"><span class="txt"><b>${esc(x.name)}</b> ${esc(x.dose||'')}<div class="sub">${x.times.map(slotName).join(' / ')} · ${x.times.join(' ')}</div></span><button class="b sm" data-act="mdDel" data-v="${x.id}">删</button></div>`).join('')||'<div class="empty">还没有添加</div>'}
+  <div class="divider"></div><div class="grid2">${SLOTS.map(([k,d])=>`<div><label class="fld">${slotName(slotTime(k,d))}时段</label><input type="time" data-stime="${k}" value="${slotTime(k,d)}"></div>`).join('')}</div>
+  <div class="row mt"><button class="b sm" data-act="mdSlots">保存时段</button><button class="b sm" data-act="notify">开启通知</button></div>
+  <div class="tiny muted mt">闹钟需保持页面打开;开启浏览器通知后,切到别的标签页也能提醒。声音由本机生成,不联网。</div>`)
+}
+function eduList(){return MEDU.map((e,i)=>({e,i})).filter(x=>eduCat==='全部'||x.e.cat===eduCat).filter(x=>!eduQ||(x.e.t+x.e.c).replace(/<[^>]+>/g,'').toLowerCase().includes(eduQ.toLowerCase()))}
+function eduRows(list){return list.map(x=>`<div class="li"><span class="txt"><b>${esc(x.e.t)}</b><div class="sub">${esc(x.e.cat||'自我管理')}</div></span><button class="b sm" data-act="eduOne" data-v="${x.i}">读</button></div>`).join('')||'<div class="empty">没有匹配的科普</div>'}
+function openEdu(){
+ sheet('科普速览 📚',`<input id="eduQ" placeholder="🔍 检索标题与正文" value="${esc(eduQ)}" data-act="eduQ">
+  <div class="row mb mt">${['全部',...EDU_CATS].map(c=>`<span class="pill ${eduCat===c?'on':''}" data-act="eduCat" data-v="${c}">${c}</span>`).join('')}</div>
+  <div style="max-height:52vh;overflow:auto" id="eduRows">${eduRows(eduList())}</div>
+  <div class="tiny muted mt">共 ${MEDU.length} 篇;完整出处 DOI / 文献库在桌面版「循证文献库」。</div>`)
+}
+function openFb(){
+ sheet('用后建议 💌',`<div class="small muted mb">哪里不顺手、想要什么、哪里让你不舒服,都可以写。内容只在这台设备里,导出后才会发给维护者,不含任何健康记录。</div>
+  <label class="fld">想说的话</label><textarea id="fbText" rows="4" placeholder="例如:希望宠物能再大一点..."></textarea>
+  <label class="fld">署名(可不填)</label><input id="fbBy" placeholder="昵称 / 匿名">
+  <div class="row mt"><button class="b sm pri" data-act="fbSave">存到本机</button><button class="b sm" data-act="fbExport">📦 导出建议包</button><button class="b sm" data-act="fbIssue">🐙 生成 Issue 文案</button></div>
+  <div class="divider"></div><div class="small muted">已写下 ${S.feedback.length} 条:${S.feedback.slice(0,5).map(x=>`<div class="li"><span class="txt">${esc(x.text)}</span><span class="sub">${fmtCN(x.date)}</span></div>`).join('')}</div>
+  <div class="tiny muted mt">维护者在桌面版「用后建议」页导入建议包、标状态、归纳成新版本并发布更新公告 —— 这样就可持续迭代。</div>`)
+}
+function openUpdates(){sheet('版本更新日志 ✨',UPDATES.map(u=>`<div class="c" style="margin:0 0 10px"><h3>v${u.v} · ${u.t}<span class="r">${u.d}</span></h3><ul style="margin-left:18px;font-size:12.5px;color:var(--text2)">${u.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')+`<div class="row mt"><button class="b sm pri" data-act="checkupd">🔄 检查在线更新</button></div><div class="tiny muted">桌面版可自行新增版本说明并导出 CHANGELOG.md / 更新公告.json,方便经常更新。</div>`)}
+/* ===== 在线检查更新:只读取同目录 version.json,不上传任何数据 ===== */
+function verNum(v){return String(v||'0').split('.').map(x=>parseInt(x,10)||0)}
+function verGt(a,b){const x=verNum(a),y=verNum(b),n=Math.max(x.length,y.length);for(let i=0;i<n;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+async function checkOnlineUpdate(silent){
+ if(!/^https?:$/.test(location.protocol)){if(!silent)toast('现在离线用着','本地打开不会自动检查更新,可到下载中心看看');return}
+ let j;try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('http');j=await r.json()}
+ catch(e){if(!silent)toast('暂时查不到更新','稍后再试,或打开下载中心看看');return}
+ if(!j||!j.version)return;
+ if(!verGt(j.version,VNUM)){if(!silent)toast('已是最新版本',`${APP} v${VNUM} · 慢慢来就好 🌿`);return}
+ sheet('有个新版本 ✨ v'+esc(j.version),`<div class="small muted mb">${esc(j.title||'版本更新')} · ${esc(j.date||'')}</div>
+  <ul style="margin-left:18px;font-size:12.5px;color:var(--text2)">${(j.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>功能与内容更新</li>'}</ul>
+  <div class="okbox mt">更新不会动你的记录:数据在这个浏览器里,和 HTML 文件无关;下载新版覆盖旧文件即可,也可以不更新。</div>
+  <div class="row mt"><button class="b sm" data-act="close">以后再说</button><a class="b sm pri" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">去下载中心 →</a></div>`);
+ if(silent)toast('发现新版本',`v${j.version} 已发布,点开看看更新了什么`)
+}
+
+function crisisPrint(){
+ const read=(id,v)=>{const el=$(id);return el?el.value:v};
+ const signs=read('#cSigns',S.crisisSigns),actions=read('#cDo',S.crisisDo),who=read('#cWho',S.crisisWho);
+ const w=window.open('','_blank');if(!w){toast('打印窗口被拦截','请允许本站打开弹窗后再试');return}
+ const text=s=>esc(s||'未填写').replace(/\r?\n/g,'<br>');
+ w.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>我的一页危机计划</title><style>
+ @page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12pt;line-height:1.6}h1{font-size:22pt;margin:0 0 2mm}h2{font-size:14pt;margin:0 0 2mm}.meta{color:#666;font-size:10pt;margin-bottom:6mm}section{border:1px solid #bbb;border-radius:4px;padding:4mm;margin-bottom:4mm;break-inside:avoid}.emergency{border:2px solid #666}.emergency p{margin:2mm 0 0}strong{font-weight:700}
+ </style></head><body><h1>我的一页危机计划</h1><div class="meta">${APP} · ${todayStr()}</div>
+ <section><h2>我的早期信号</h2><div>${text(signs)}</div></section>
+ <section><h2>能稳住我的事</h2><div>${text(actions)}</div></section>
+ <section><h2>可以联系的人</h2><div>${text(who)}</div></section>
+ <section class="emergency"><h2>紧急求助</h2><strong>120 急救 · 110 报警 · 12356 全国心理援助热线</strong><p>有自伤/伤人念头或计划、严重失控、意识混乱时,立即求助并前往最近的急诊。</p><p><strong>不要独处。请联系信任的人陪着我,并移除可能造成伤害的物品。</strong></p></section>
+ </body></html>`);w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(e){toast('无法自动打开打印','可在打印窗口中使用浏览器打印功能')}},200);
+}
+function openCrisis(){
+ sheet('危机计划 🛟',`<div class="small muted mb">在平稳时和信任的人一起填好,波动时照着做,不用临场想。</div>
+  <label class="fld">我的早期信号</label><textarea id="cSigns" rows="2" placeholder="例如:连续两天睡得少、话变快">${esc(S.crisisSigns||'')}</textarea>
+  <label class="fld">能让我稳一点的事</label><textarea id="cDo" rows="2" placeholder="例如:关掉社交软件、找人陪、按时吃药">${esc(S.crisisDo||'')}</textarea>
+  <label class="fld">可以联系的人</label><input id="cWho" value="${esc(S.crisisWho||'')}" placeholder="姓名 / 电话">
+  <button class="b pri mt" data-act="crisisSave">保存计划</button>
+  <div class="divider"></div><div class="warnbox"><b>立即行动的情况</b><br>有自伤/伤人念头或计划;连续数日几乎不睡、行为失控;意识混乱、幻觉妄想;严重冲动行为。<br><b>请立即拨打 120 / 110,前往最近的精神科急诊,并加强看护、不要独处。</b></div>
+  <div class="row"><button class="b sm" data-act="hotline">📞 求助热线</button><button class="b sm" data-act="crisisCopy">复制计划</button><button class="b sm" data-act="crisisPrint">打印一页</button></div>`)
+}
+function openHotline(){sheet('求助方式 📞',`<div class="li"><span class="txt"><b>120</b> 急救 / <b>110</b> 报警<div class="sub">紧急、有自伤伤人风险时</div></span></div>
+ <div class="li"><span class="txt"><b>12356</b> 全国心理援助热线<div class="sub">24 小时心理支持</div></span></div>
+ <div class="li"><span class="txt">精神科急诊 / 主治医生<div class="sub">严重躁狂、意识混乱、药物问题</div></span></div>
+ <div class="okbox mt">先联系一个人,告诉 TA「我现在不太稳,能陪我一会儿吗」。不必一个人扛。</div>`)}
+function backupICS(){
+ const d=new Date();d.setDate(d.getDate()+1);d.setHours(20,0,0,0);
+ const two=n=>String(n).padStart(2,'0'),local=`${d.getFullYear()}${two(d.getMonth()+1)}${two(d.getDate())}T${two(d.getHours())}${two(d.getMinutes())}00`;
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ella//Weekly Backup//ZH-CN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:ella-weekly-backup-'+Date.now()+'@local','DTSTAMP:'+stamp,'DTSTART:'+local,'DURATION:PT15M','RRULE:FREQ=WEEKLY','SUMMARY:Ella 每周数据备份','DESCRIPTION:打开「我的 → 数据备份与恢复」导出全部数据。此提醒由导入后的系统日历执行,网页不会自动提醒。','BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:备份 Ella 本机数据','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ dl(ics,'Ella_每周备份提醒.ics','text/calendar;charset=utf-8');toast('已生成日历文件','请用系统日历打开并导入;网页不会自动提醒');
+}
+function backupReminder(){
+ const t=todayStr(),key='bwm_backup_tip';if(DB.session.getItem(key)===t)return;
+ const last=(S.backup||{}).last;let overdue=!last;
+ if(last){const before=new Date(last+'T00:00:00').getTime(),now=new Date(t+'T00:00:00').getTime();overdue=!Number.isFinite(before)||Math.floor((now-before)/86400000)>7}
+ if(!overdue)return;DB.session.setItem(key,t);
+ toast('记得备份一下',last?'最近备份日期:'+last:'还没有备份记录,可在「我的 → 数据备份」导出');
+}
+function openData(){
+ const last=(S.backup||{}).last;
+ sheet('数据备份 📦',`<div class="small muted mb">所有记录只存本机 IndexedDB，旧记录在首次启动时迁移。换设备、清缓存会丢,建议定期导出。</div>
+  <div class="okbox" id="backupLast">最近备份:${last?esc(last):'还没有备份记录'}</div>
+  <div class="row"><button class="b sm pri" data-act="exportAll">📦 导出全部数据</button><label class="b sm" style="position:relative;overflow:hidden">📥 导入备份<input type="file" accept="application/json" style="position:absolute;inset:0;opacity:0" data-act="importAll"></label></div>
+  <div class="row mt"><button class="b sm" data-act="backupICS">每周备份提醒加入系统日历</button></div><div class="tiny muted mt">下载 ICS 后用系统日历打开并导入;提醒由日历应用执行,网页不会自动提醒。</div>
+  <div class="divider"></div><div class="tiny muted">导出的是你自己的记录;分享系统文件或部署网页不会带走这些数据。</div>`)
+}
+function openAbout(){
+ sheet('关于手机版试用 ℹ️',`<div class="small muted mb">这是 ${APP} 的<b>手机 App 试用版</b>:单文件网页应用,离线可用、无需安装、无需账号,数据只存本机。</div>
+  <h3 style="font-size:13px;margin:14px 0 6px">📱 装到手机主屏幕(像 App 一样)</h3>
+  <ol style="margin-left:18px;font-size:12.5px;color:var(--text2)"><li>把本文件放到手机能打开的位置(网盘 / 文件管理 / 或部署成网页链接)。</li><li>用 Chrome / Edge / Safari 打开它。</li><li>浏览器菜单 → 「添加到主屏幕」/「添加到主屏幕(Web App)」。</li><li>之后从桌面图标进入,全屏、无地址栏,和原生 App 差不多。</li></ol>
+  <h3 style="font-size:13px;margin:14px 0 6px">🧩 想要真正的 .apk / .ipa</h3>
+  <div class="small muted">用 Capacitor 或 PWA Builder 把这个 HTML 套一层壳即可打包;闹钟、通知、离线存储都是网页 API,套壳后仍可用。需要发布到应用商店时再走签名与审核流程。</div>
+  <h3 style="font-size:13px;margin:14px 0 6px">🖥️ 与桌面版的区别</h3>
+  <div class="small muted">试用版保留:今日一夸、心境/睡眠打卡、用药闹钟、预警速查、8 类情绪急救、35 种宠物、科普速览、用后建议、危机计划、双主题、减压模式。<br>桌面版另有:120 篇已核验文献库、10 套方法论 50 步、82 条完整预警、31 篇带出处科普、家人同步摘要、完整危机计划编辑与 GitHub 部署步骤。</div>
+  <div class="warnbox mt">自我管理辅助,不替代精神科诊断、用药调整或心理治疗。出现自伤念头或严重失控请立即就医或拨 120 / 12356。</div>`)
+}
+function openJournal(){sheet('写日记 📔',`<label class="fld">标题(可不填)</label><input id="jTitle" placeholder="给今天起个小标题"><label class="fld">想说的话</label><textarea id="jText" rows="6" placeholder="只写事实也可以,不用写得好看"><label class="fld">今日心境</label><select id="jMood">${Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}/10</option>`).join('')}</select><button class="b pri mt" data-act="journalSave">保存</button>`)}
+function openSpend(){sheet('支出冷静期 💰',`<div class="small muted mb">想买先放 24 小时。只记事实,不写自责评语。</div><label class="fld">金额 ¥</label><input type="number" id="spAmt2"><label class="fld">想买什么</label><input id="spNote2" placeholder="例如:耳机"><button class="b pri mt" data-act="saveSpend2">先记下来,不马上买</button><div class="tiny muted mt">桌面版还有单笔/日/周/月四层限额、冲动程度、支付方式与趋势。</div>`)}
+function openPetMenu(){
+ const p=S.pet;
+ sheet('和 '+esc(p.name||petName(p.type))+' 待一会儿 🐾',`${p.lastWords?`<div class="okbox">💬 「${esc(p.lastWords)}」</div>`:''}
+  <div class="grid2">${[['pet','🤍 抚摸'],['feed','🍪 喂食'],['play','🎾 玩耍'],['petpage','🎨 换宠']].map(([k,n])=>`<button class="b" data-act="petAct" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="divider"></div><div class="row">${[['fixed','📌 固定'],['follow','👆 跟随'],['roam','🚶 漫游']].map(([k,n])=>`<button class="b sm ${p.mode===k?'pri':''}" data-act="petMode" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="tiny muted mt">这里没有任务、没有进度条,想怎么玩都行。</div>`)
+}
+
+/* ================= 交互 ================= */
+const PET_LINES={pet:['蹭蹭~ 好舒服','你今天也很棒哦','我一直都在呀','有你在真好'],feed:['好吃!谢谢你','吃饱饱啦~','和你一起吃饭最开心'],play:['好开心呀!','再玩一会儿嘛','你笑起来好看']};
+let petExpr='idle',petRaf=null,petMouse=null,petRoam=null;
+function renderPet(){
+ const p=S.pet;
+ $('#petBody').innerHTML=`<div>${petSVG(p.type,petExpr)}</div><div class="pn">${esc(p.name||petName(p.type))}</div>`;
+ $('#petBody').onclick=()=>openPetMenu();applyPetMode();
+}
+function applyPetMode(){
+ const el=$('#pet'),mode=S.pet.mode||'fixed';
+ if(petMouse){document.removeEventListener('pointermove',petMouse);petMouse=null}
+ if(petRoam){clearInterval(petRoam);petRoam=null}
+ if(petRaf){cancelAnimationFrame(petRaf);petRaf=null}
+ if(S.lowStim){el.classList.remove('travel');el.style.cssText='';return}
+ el.classList.toggle('travel',mode!=='fixed');
+ if(mode==='fixed'){el.style.cssText='';return}
+ const W=()=>Math.max(0,window.innerWidth-110),H=()=>Math.max(0,window.innerHeight-140);
+ let cx=parseFloat(el.style.left)||W()*.6,cy=parseFloat(el.style.top)||H()*.55,tx=cx,ty=cy,dir=1;
+ const frame=()=>{const dx=tx-cx;cx+=dx*.16;cy+=(ty-cy)*.16;el.style.left=cx.toFixed(1)+'px';el.style.top=cy.toFixed(1)+'px';
+  if(Math.abs(dx)>4){const d=dx>0?1:-1;if(d!==dir){dir=d;el.style.transform='scaleX('+d+')'}}petRaf=requestAnimationFrame(frame)};
+ if(mode==='follow'){petMouse=e=>{tx=Math.max(0,Math.min(W(),e.clientX-40));ty=Math.max(0,Math.min(H(),e.clientY-60))};document.addEventListener('pointermove',petMouse)}
+ else petRoam=setInterval(()=>{tx=Math.random()*W();ty=Math.random()*H()},5200);
+ frame();
+}
+function petSay(t){if(S.lowStim)return;S.pet.lastWords=t;save('pet');
+ if(S.pet.mode!=='fixed'){petExpr='happy';renderPet();setTimeout(()=>{petExpr='idle';renderPet()},1500);return}
+ toast(petName(S.pet.type),t)}
+function petAction(k){
+ if(k==='petpage'){closeSheet();cur='petpage';render();return}
+ const L=PET_LINES[k]||PET_LINES.pet;petSay(L[Math.floor(Math.random()*L.length)]);
+ petExpr='happy';renderPet();setTimeout(()=>{petExpr='idle';renderPet()},1600);
+}
+function setPetMode(m){S.pet.mode=m;save('pet');renderPet();petSay(m==='follow'?'我来陪着你走~ 你去哪我去哪':m==='roam'?'我自己到处逛逛,想我了就点我':'好啦,我就待在这儿等你');toast('陪伴模式',m==='follow'?'跟随手指(只显示宠物)':m==='roam'?'自由漫游':'固定位置')}
+const exportAllMobile=()=>{const d={_device:'mobile'},t=todayStr();Object.keys(DEF).forEach(k=>d[k]=S[k]);d.backup=Object.assign({},S.backup,{last:t});dl(JSON.stringify(d,null,2),`Ella双相情绪管理系统_手机备份_${t}.json`,'application/json');S.backup.last=t;save('backup');const el=$('#backupLast');if(el)el.textContent='最近备份:'+t;toast('已导出','请妥善保存')};
+const importAllMobile=(v,b)=>{const f=b.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);DB.restore(d);normalizeState();closeSheet();initTheme();renderPet();render();toast('已导入','数据恢复成功')}catch(e){toast('导入失败','文件格式不正确')}};r.readAsText(f)};
+function captureMood(o){
+ const note=$('#mNote');if(note)o.note=note.value.trim();
+ const more=$('#moodMore');if(!more)return;
+ [['energy','#mEnergy'],['anxiety','#mAnxiety'],['irritability','#mIrritability']].forEach(([k,id])=>{const el=$(id);if(!el||el.value==='')return;const n=+el.value;if(Number.isFinite(n)&&n>=0&&n<=10)o[k]=n});
+ const unusual=$('#mUnusual');if(unusual)o.unusual=unusual.checked;
+}
+
+const AC={
+ nav:v=>{closeSheet();cur=v;render();window.scrollTo(0,0)},
+ theme:()=>{S.theme=S.theme==='dark'?'light':'dark';save('theme');initTheme();render()},
+ fs:v=>{if(!FS_NAME[v])return;S.fontSize=v;save('fontSize');initTheme();render();toast('字号已调整','当前：'+FS_NAME[v]+'（只影响显示）')},
+ palette:v=>{const p=PAL_DEF.find(x=>x[0]===v);if(!p)return;S.palette=v;save('palette');initTheme();render();toast('配色已切换','当前：'+p[1]+' · 可与白天／夜间组合')},
+ calm:()=>{S.calm=!S.calm;save('calm');initTheme();render();toast('减压模式',S.calm?'已开启:不显示进度条与比较性数字':'已关闭')},
+ lowStim:()=>{S.lowStim=!S.lowStim;save('lowStim');initTheme();applyPetMode();render();toast('低刺激模式',S.lowStim?'已开启:首页已精简':'已关闭')},
+ affirm:()=>{affIdx=Math.floor(Math.random()*AFFIRMATIONS.length);render()},
+ affirmLib:()=>openAffirmLib(),
+ affCat:v=>{affCat=v;openAffirmLib()},
+ affOne:v=>{affIdx=+v;closeSheet();render()},
+ moodPick:v=>{const t=todayStr(),o=S.mood.find(x=>x.date===t)||{date:t};o.mood=+v;o.recorded=true;captureMood(o);
+  if(!S.mood.includes(o))S.mood.push(o);save('mood');render();toast('记下了','心境已保存 🌿')},
+ saveMood:()=>{const t=todayStr(),o=S.mood.find(x=>x.date===t)||{date:t};if(!o.mood){toast('先选一个心境分数','1–10 分任选一项');return}captureMood(o);
+  if(!S.mood.includes(o))S.mood.push(o);save('mood');render();toast('已保存',S.lowStim?'记录已存本机':'心境与补充内容已存本机')},
+ trendRange:v=>{trendRange=+v;render()},
+ medMgr:()=>openMedMgr(),
+ mdSearch:()=>{},
+ mdPick:v=>{$('#mdName').value=v;toast('已选',v)},
+ mdAdd:()=>{const n=$('#mdName').value.trim()||MED_LIB[0].n,d=$('#mdDose').value.trim(),times=$$('[data-slot]:checked').map(x=>slotTime(x.dataset.slot,'08:00'));
+  if(!times.length){toast('选个时段','早 / 中 / 晚 / 睡前至少选一个','warn');return}
+  S.meds.push({id:'m'+uid(),name:n,dose:d,times});save('meds');closeSheet();render();toast('已添加',n+' · '+times.map(slotName).join('/'))},
+ mdDel:v=>{S.meds=S.meds.filter(x=>x.id!==v);save('meds');openMedMgr();render()},
+ mdSlots:()=>{$$('[data-stime]').forEach(x=>{S.medSlots[x.dataset.stime]=x.value});save('medSlots');closeSheet();render();toast('已保存','服药时段已更新')},
+ notify:()=>{if('Notification'in window)Notification.requestPermission().then(p=>toast('通知权限',p==='granted'?'已开启':'可在浏览器设置里开启'))},
+ saveSleep:()=>{const t=todayStr(),o=S.sleep.find(x=>x.date===t)||{date:t},raw=$('#sHours').value.trim(),h=+raw;if(raw===''||!Number.isFinite(h)||h<0||h>24){toast('请核对睡眠时长','填写 0–24 小时；整夜未睡可以记 0');return}o.bed=$('#sBed').value;o.wake=$('#sWake').value;o.hours=h;o.recorded=true;
+  if(!S.sleep.includes(o))S.sleep.push(o);save('sleep');render();toast('记下了','规律作息比时长更重要一点 🌙')},
+ journal:()=>openJournal(),
+ journalSave:()=>{S.journal.push({id:uid(),date:todayStr(),title:$('#jTitle').value.trim(),text:$('#jText').value,mood:+$('#jMood').value});save('journal');closeSheet();toast('已保存','写下来就已经很好了','ok');render()},
+ cope:v=>openCope(+v),
+ copeSave:()=>{const t=[$('#crA').value,$('#crB').value,$('#crC').value].filter(Boolean).join(' → ');if(t){S.journal.push({id:uid(),date:todayStr(),title:'认知重评',text:t,mood:5});save('journal')}closeSheet();toast('已存进日记','慢慢来 🌿')},
+ breath:()=>{const orb=$('#orb');if(!orb)return;if(breathT){clearTimeout(breathT);breathT=null;orb.textContent='准备';orb.style.transform='';return}
+  let i=0;const seq=[4,7,8],lab=['吸气','屏气','呼气'];
+  const cyc=()=>{const s=seq[i%3];orb.textContent=lab[i%3]+' '+s;orb.style.transition=`transform ${s}s ease`;orb.style.transform=i%3===2?'scale(.78)':'scale(1.2)';i++;breathT=setTimeout(cyc,s*1000)};cyc()},
+ spend:()=>openSpend(),
+ saveSpend:()=>saveSpendFrom('#spAmt','#spNote'),
+ saveSpend2:()=>{saveSpendFrom('#spAmt2','#spNote2');closeSheet()},
+ savePeriod:()=>{S.period.push({date:$('#pDate').value,flow:$('#pFlow').value,note:$('#pNote').value.trim()});save('period');render();toast('记下了','连着记 2–3 个周期更容易看出规律')},
+ edu:()=>openEdu(),eduCat:v=>{eduCat=v;openEdu()},eduQ:()=>{},
+ eduOne:v=>{const e=MEDU[+v];sheet(e.t,`<div class="tiny muted mb">${esc(e.cat||'')}</div><div style="font-size:13px;line-height:1.85">${String(e.c).replace(/\*\*/g,'')}</div><div class="tiny muted mt">完整出处见桌面版循证文献库。</div>`)},
+ petPick:v=>{S.pet.type=v;save('pet');renderPet();render();toast('换好啦','新伙伴来陪你 🐾')},
+ petName:()=>{},
+ petMode:v=>{setPetMode(v);render()},
+ petMenu:()=>openPetMenu(),
+ petAct:v=>petAction(v),
+ pcColor:v=>{pickColor=v;render()},
+ petGen:()=>{const n=$('#pcName').value.trim()||'我的小伙伴';const o={id:'c_'+uid(),n,e:'🐾',c:pickColor,s:$('#pcShape').value,ear:$('#pcEars').value,ex:$('#pcExtra').value,pose:$('#pcPose').value};
+  S.pet.custom.push(o);S.pet.type=o.id;S.pet.name=n;save('pet');renderPet();render();toast('领养成功',n+' 来陪你啦 ✨')},
+ saveProfile:()=>{S.profile.name=$('#pfName').value.trim();save('profile');render();toast('已保存','资料只存本机')},
+ fb:()=>openFb(),
+ fbSave:()=>{const t=$('#fbText').value.trim();if(!t){toast('还没写内容','写一句就好','warn');return}
+  S.feedback.push({id:uid(),text:t,by:$('#fbBy').value.trim(),date:todayStr()});save('feedback');openFb();toast('已记下','记得导出给维护者')},
+ fbExport:()=>{if(!S.feedback.length){toast('还没有建议','先写一条','warn');return}
+  dl(JSON.stringify({_type:'bipolar-feedback',_app:APP,_date:todayStr(),suggestions:S.feedback.map(x=>({cat:'feat',text:x.text,by:x.by,date:x.date}))},null,2),`用后建议包_${todayStr()}.json`,'application/json');toast('已导出','发给维护者即可,不含健康记录')},
+ fbIssue:()=>{const t=['### 用后建议 · '+APP,'',...S.feedback.map(x=>'- '+x.text)].join('\n');dl(t,`建议_Issue_${todayStr()}.md`,'text/markdown');toast('已生成','可贴到 GitHub Issue')},
+ updates:()=>openUpdates(),checkupd:()=>checkOnlineUpdate(false),crisis:()=>openCrisis(),hotline:()=>openHotline(),
+ crisisSave:()=>{S.crisisSigns=$('#cSigns').value;S.crisisDo=$('#cDo').value;S.crisisWho=$('#cWho').value;save('crisisSigns');save('crisisDo');save('crisisWho');closeSheet();toast('已保存','平稳时和信任的人一起看过会更稳妥')},
+ crisisCopy:()=>copyText(`我的危机计划\n早期信号:${S.crisisSigns||''}\n能稳住我的事:${S.crisisDo||''}\n可联系的人:${S.crisisWho||''}\n紧急:120 / 110 / 12356`),crisisPrint:()=>crisisPrint(),
+ data:()=>openData(),backupICS:()=>backupICS(),
+ exportAll:exportAllMobile,
+ about:()=>openAbout()
+};
+function saveSpendFrom(ai,ni){const a=+$(ai).value,n=$(ni).value.trim();if(!a){toast('填个金额','也可以直接关掉不记','warn');return}
+ S.spend.push({id:uid(),date:todayStr(),amt:a,note:n,cool:true});save('spend');render();toast('先放一放','24 小时后再决定,不着急 🌿')}
+const CH={
+ medck:(v,b)=>{const t=todayStr();S.medLog[t]=S.medLog[t]||{};S.medLog[t][v]=b.checked;save('medLog');render()},
+ evick:(v,b)=>{const t=todayStr(),a=S.eviDone[t]||[];S.eviDone[t]=b.checked?[...a,v]:a.filter(x=>x!==v);save('eviDone')},
+ wdck:(v,b)=>{const t=todayStr(),[k,i]=v.split('_');S.warn[t]=S.warn[t]||{};S.warn[t][k]=S.warn[t][k]||[];S.warn[t][k][+i]=b.checked;save('warn');render()},
+ importAll:importAllMobile
+};
+const IN={
+ eduQ:(v,b)=>{eduQ=b.value;const box=$('#eduRows');if(box)box.innerHTML=eduRows(eduList())},
+ mdSearch:(v,b)=>{const q=b.value.trim(),box=$('#mdList');if(!box)return;
+  const list=MED_LIB.filter(x=>!q||x.n.includes(q)||x.cat.includes(q)).slice(0,12);
+  box.innerHTML=list.map(x=>`<div class="li"><span class="txt">${esc(x.n)}<div class="sub">${esc(x.cat)} · ${(x.spec||[]).join(' / ')}</div></span><button class="b sm" data-act="mdPick" data-v="${esc(x.n)}">选</button></div>`).join('')||'<div class="empty">药库里没有,可在下面自行填报</div>'},
+ petName:(v,b)=>{S.pet.name=b.value;save('pet');renderPet()}
+};
+function bind(){
+ const page=$('#page');
+ if(!page.dataset.bound){page.dataset.bound='1';
+  page.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||e.target.tagName==='INPUT'&&e.target.type==='checkbox')return;const f=AC[b.dataset.act];if(f){f(b.dataset.v,b)}});
+  page.addEventListener('change',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=CH[b.dataset.act];if(f)f(b.dataset.v,b)});
+  page.addEventListener('input',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=IN[b.dataset.act];if(f)f(b.dataset.v,b)});
+  $('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=AC[b.dataset.act];if(f)f(b.dataset.v,b)});
+  $('#modal').addEventListener('change',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=CH[b.dataset.act];if(f)f(b.dataset.v,b)});
+  $('#modal').addEventListener('input',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=IN[b.dataset.act];if(f)f(b.dataset.v,b)});
+  $('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeSheet()});
+ }
+}
+function render(){
+ rememberTab();
+ $('#page').innerHTML=({today:rToday,record:rRecord,firstaid:rFirstaid,petpage:rPetPage,me:rMe})[cur]();
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===cur));bind();
+}
+/* 闹钟 */
+function playBeep(){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(e){}}
+function checkAlarm(){if(!S.alarm.enabled)return;const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),t=todayStr();
+ const due=[];S.meds.forEach(m=>m.times.forEach((tm,i)=>{if(tm===hm&&!(S.medLog[t]||{})[m.id+'_'+i])due.push({m,i,tm})}));
+ if(!due.length||DB.session.getItem('bwm_rem_'+t+'_'+hm))return;DB.session.setItem('bwm_rem_'+t+'_'+hm,'1');
+ if(S.alarm.sound)playBeep();
+ if('Notification'in window&&Notification.permission==='granted'){try{new Notification('该服药啦 💊',{body:due.map(x=>x.m.name).join('、')})}catch(e){}}
+ sheet('该服药啦 💊',due.map(x=>`<div class="li"><span class="txt">${esc(x.m.name)} ${esc(x.m.dose||'')} · ${x.tm}</span></div>`).join('')+`<div class="row mt"><button class="b pri" data-act="nav" data-v="today">去勾选</button><button class="b" data-act="close">稍后</button></div><div class="tiny muted mt">只提醒,不调量;漏服记下来复诊时告诉医生就好。</div>`);
+}
+AC.quick=()=>openQuick();
+AC.quickGo=v=>quickGo(v);
+AC.recSeg=v=>{recSeg=v;render();window.scrollTo(0,0)};
+AC.close=()=>closeSheet();
+function init(){
+ let restoreCard=false;
+ try{
+  const entry=window.history.state;
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload'&&entry&&$$('.tab').some(t=>t.dataset.v===entry.ellaTab)){
+    cur=entry.ellaTab;restoreCard=cur==='me'&&entry.card===true;
+  }
+ }catch{}
+ affIdx=Math.floor(Math.random()*AFFIRMATIONS.length);
+ initTheme();renderPet();render();
+ if(restoreCard)openHistorySheet();
+ setTimeout(backupReminder,1200);
+ $('#btnTheme').onclick=()=>AC.theme();
+ $('#btnQuick').onclick=()=>openQuick();
+ $('#btnAffirm').onclick=()=>AC.affirm();
+ $$('.tab').forEach(t=>t.onclick=()=>AC.nav(t.dataset.v));
+ setInterval(checkAlarm,20000);
+ 
+ setInterval(()=>{if(petExpr==='idle'&&Math.random()<.35){const H=new Date().getHours();petSay(H<10?'早上好呀,今天也一起慢慢来 🌅':H>=22?'很晚了,今天的事就到这里吧 🌙':'我在哦,想摸摸我就点一下')}},180000);
+}
+document.body.inert=true;
+const readyDB=DB.init().then(()=>{
+  normalizeState();
+  init();
+}).finally(()=>{document.body.inert=false});
+window.EllaData=Object.freeze({ready:readyDB,flush:DB.flush,
+  async getDailyHistory(start,end){await readyDB;return DB.getDailyHistory(start,end)}
+});
+window.getDailyHistory=window.EllaData.getDailyHistory;
+readyDB.catch(err=>console.error('Ella 初始化失败',err.name));
+
+
+</script>
+</body>
+</html>

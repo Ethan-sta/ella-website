@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ella双相情绪管理系统 · 下载中心</title>
+<meta name="description" content="Ella双相情绪管理系统：电脑版与手机版下载中心。循证院外自我管理、情绪节律与复发预警、用药提醒与陪伴宠物。数据仅存本机。">
+<meta name="theme-color" content="#f4f7fb">
+<style>
+:root{--bg:#F6F5EF;--surface:#FFFDF8;--surface2:#ECEFE6;--text:#26362F;--text2:#5B6861;--text3:#66726B;--border:#DDE2D8;--primary:#426456;--primary2:#A67B4B;--soft:#DCE8DD;--ok:#3F6B4F;--warn:#8A5A1F;--shadow:none;--glow:none;--r:14px}
+html[data-theme=dark]{--bg:#151A17;--surface:#1E2622;--surface2:#232D27;--text:#E9E6DD;--text2:#A9B3AB;--text3:#8E9A92;--border:#2E3A34;--primary:#9CC2AD;--primary2:#C9A06B;--soft:rgba(156,194,173,.14);--ok:#8FC49A;--warn:#D9B36A;--shadow:none;--glow:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.7;transition:background .3s}
+html[data-theme=dark] body{background-image:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 80px}
+.hd{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border)}
+.hd .in{max-width:980px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:10px}
+.lg{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary2));display:grid;place-items:center;color:#fff;font-size:17px;flex:0 0 32px}
+.hd b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .sb{font-size:10.5px;color:var(--text3);display:block;margin-top:-3px}
+.hd .tx{min-width:0;flex:1;overflow:hidden}
+.sp{flex:1}
+.ib{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:11px;min-height:36px;padding:6px 12px;font-size:12.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ib:hover{border-color:var(--primary);color:var(--primary)}
+.hero{padding:52px 0 26px;text-align:center}
+.hero .kick{font-size:11px;letter-spacing:4px;color:var(--primary);font-weight:800}
+h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1px;line-height:1.3;margin:10px 0 8px}
+.hero p{max-width:620px;margin:0 auto;color:var(--text2);font-size:15px}
+.ver{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:6px 14px;border-radius:20px;background:var(--soft);border:1px solid var(--primary);color:var(--primary);font-size:12px;font-weight:700}
+html[data-theme=dark] .ver{box-shadow:var(--glow)}
+.privacy-line{margin-top:14px;font-size:11.5px;color:var(--text3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.c{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.c h2{font-size:18px;display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.c h3{font-size:14px;margin-bottom:8px}
+.c p{color:var(--text2);font-size:13px}
+.dl-ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px;flex:0 0 46px}
+.btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme=dark] .btn.pri{color:#08131a}
+.btn.pri:hover{filter:brightness(1.08);color:#fff}
+html[data-theme=dark] .btn.pri:hover{color:#08131a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:14px}.mb{margin-bottom:12px}
+.tiny{font-size:11px}.muted{color:var(--text2)}.small{font-size:12.5px}
+.qrbox{margin-top:16px;padding:14px;border:1px dashed var(--border);border-radius:14px;text-align:center;background:var(--surface2)}
+.qrbox img{width:164px;height:164px;border-radius:10px;background:#fff;padding:6px;display:block;margin:0 auto 8px}
+.qrbox .lnk{font-size:11px;color:var(--text3);word-break:break-all}
+.steps{counter-reset:s;list-style:none;margin-top:8px}
+.steps li{counter-increment:s;position:relative;padding:7px 0 7px 34px;font-size:13px;color:var(--text2)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--primary);font-size:11px;font-weight:800;display:grid;place-items:center}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feat .c{padding:16px}
+.feat .fi{font-size:21px;margin-bottom:6px}
+.feat b{font-size:13px;display:block;margin-bottom:3px}
+.up{border-left:3px solid var(--primary);padding:2px 0 2px 14px;margin-bottom:16px}
+.up h3{font-size:13.5px;margin-bottom:3px}
+.up ul{margin:6px 0 0 18px;font-size:12.5px;color:var(--text2)}
+.tag{display:inline-block;font-size:10.5px;padding:2px 9px;border-radius:20px;background:var(--soft);color:var(--primary);margin-right:6px}
+.note{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:12.5px;color:var(--text2)}
+.warn{border-left:3px solid var(--warn)}
+footer{text-align:center;color:var(--text3);font-size:11.5px;margin-top:36px;line-height:2}
+footer a{color:var(--text2)}
+@media(max-width:760px){.grid2,.feat{grid-template-columns:1fr}.hero{padding:36px 0 20px}.hd .sb{display:none}.c{padding:18px}}
+</style>
+</head>
+<body>
+<div class="hd"><div class="in">
+ <div class="lg">🌿</div>
+ <div class="tx"><b>Ella双相情绪管理系统</b><span class="sb">双端下载中心 · 数据仅存本机</span></div>
+ <div class="sp"></div>
+ <button class="ib" id="btnTheme">🌙 夜间</button>
+ <a class="ib" id="btnRepo" href="#" target="_blank" rel="noopener">🐙 仓库</a>
+</div></div>
+<div class="wrap">
+ <div class="hero">
+  <div class="kick">B I P O L A R · S E L F - C A R E</div>
+  <h1>Ella双相情绪管理系统</h1>
+  <p>一份留在本机、由你掌控的心境工作台。循证的院外自我管理、情绪节律与复发预警、用药提醒，还有一只按自然姿态陪伴你的小宠物。</p>
+  <div class="ver">✨ 当前版本 <!-- VER_BADGE_START -->v4.6 · 2026-12-28<!-- VER_BADGE_END --></div>
+  <div class="privacy-line">🔒 无后端 · 无账号 · 无追踪 · 所有记录只存在你自己的浏览器里</div>
+ </div>
+
+ <div class="grid2">
+  <div class="c">
+   <div class="row" style="flex-wrap:nowrap"><div class="dl-ic">🖥️</div><div><h2>电脑版</h2><div class="tiny muted">完整功能 · 适合每天坐下来整理</div></div></div>
+   <p class="mt">120 篇已核验文献库、10 套循证方法 50 步、82 条分期预警、39 种药物与早中晚闹钟、支出四层限额、家人同步摘要、可编辑的危机计划，以及 35 种陪伴宠物。</p>
+   <div class="row mt">
+    <a class="btn pri" id="dOpen" href="./desktop.html" target="_blank" rel="noopener">🖥️ 在线打开</a>
+    <a class="btn" id="dDown" href="./desktop.html" download="Ella双相情绪管理系统-电脑版.html">⬇️ 下载单文件 HTML</a>
+   </div>
+   <div class="tiny muted mt" id="dSize">单文件 · 离线可用 · 建议 Chrome / Edge · 双击即可使用</div>
+  </div>
+  <div class="c">
+   <div class="row" style="flex-wrap:nowrap"><div class="dl-ic">📱</div><div><h2>手机版</h2><div class="tiny muted">试用版 · 随手记一笔就好</div></div></div>
+   <p class="mt">今日一夸、心境与睡眠打卡、用药闹钟、预警速查、8 类情绪急救、分段记录页、快捷记录、35 种宠物、双主题与减压模式。可「添加到主屏幕」像 App 一样使用。</p>
+   <div class="row mt">
+    <a class="btn pri" id="mOpen" href="./mobile.html" target="_blank" rel="noopener">📱 在线打开</a>
+    <a class="btn" id="mDown" href="./mobile.html" download="Ella双相情绪管理系统-手机版.html">⬇️ 下载单文件 HTML</a>
+   </div>
+   <div class="qrbox" id="qrBox">
+    <img id="qrImg" alt="手机版二维码" style="display:none">
+    <div class="small" id="qrHint">手机扫码打开手机版</div>
+    <div class="lnk" id="qrLink"></div>
+    <button class="btn mt" id="btnCopy" style="min-height:36px;padding:7px 12px;font-size:12px">🔗 复制手机版链接</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="c mt"><h2>📲 三步装到手机</h2>
+  <ol class="steps">
+   <li>用手机扫上面的二维码，或把「手机版链接」发到手机打开。</li>
+   <li>浏览器菜单 → 「添加到主屏幕」/「添加到主屏幕(Web App)」。</li>
+   <li>之后从桌面图标进入，全屏、无地址栏；也可以下载 HTML 存到手机文件里离线打开。</li>
+  </ol>
+  <div class="note mt">两种用法的数据互不相通：在线版存在手机浏览器里，下载的 HTML 存在打开它的那个浏览器里。换设备或清缓存前，记得在「我的 → 数据备份」导出备份。</div>
+ </div>
+
+ <div class="c mt"><h2>✨ 更新了什么</h2><div class="small muted mb">维护者每次发布新版本，这里与两端应用内的「检查更新」都会同步显示。</div>
+  <div id="updates"></div>
+ </div>
+
+ <div class="c mt"><h2>💌 用后建议</h2>
+  <p>哪里不顺手、想要什么功能、哪里让你不舒服，都可以提。维护者会把建议归纳进下一个版本，这套系统就是靠大家慢慢变好的。</p>
+  <div class="row mt"><a class="btn pri" id="btnIssue" href="#">✍️ 提一条建议</a><a class="btn" id="btnChangelog" href="#">📝 查看完整更新日志</a></div>
+  <div class="tiny muted mt">建议内容请不要填写日记、情绪、用药、消费或联系人等个人健康记录；应用内「用后建议」页也可导出不含健康数据的建议包。</div>
+ </div>
+
+ <div class="mt"><h2 style="font-size:18px;margin:28px 0 12px">🌿 里面有什么</h2><div class="feat">
+  <div class="c"><div class="fi">📈</div><b>情绪节律与预警</b><div class="tiny muted">心境、睡眠、月经与 82 条分期信号，看趋势不看单日分数</div></div>
+  <div class="c"><div class="fi">💊</div><b>用药与闹钟</b><div class="tiny muted">39 种常用药可选、早中晚真闹钟，剂量只作记录标签</div></div>
+  <div class="c"><div class="fi">🧰</div><b>多样的情绪急救</b><div class="tiny muted">呼吸、着陆、放松、认知重评、行为激活等 18 类方法</div></div>
+  <div class="c"><div class="fi">🧪</div><b>方法论有出处</b><div class="tiny muted">10 套循证方法 50 步、120 篇核验文献，DOI / PMID 可点开</div></div>
+  <div class="c"><div class="fi">🐾</div><b>自然姿态的伙伴</b><div class="tiny muted">蜷卧、趴卧、蹲伏、四足、栖息、游动、带壳、展翅</div></div>
+  <div class="c"><div class="fi">🌗</div><b>白天 / 夜间双主题</b><div class="tiny muted">默认柔和护眼浅色，一键切夜间霓虹；减压模式不显示进度条</div></div>
+ </div></div>
+
+ <div class="note warn mt"><b>⚕️ 免责声明</b>：本工具用于自我记录与院外管理辅助，不能替代精神科医生的诊断、用药调整或心理治疗。药物增减、睡眠与光照干预请务必与主治医生沟通。出现自伤念头或严重失控，请立即拨打 120 / 110 或全国心理援助热线 12356，并前往精神科急诊、不要独处。</div>
+ <div class="note mt"><b>🔒 隐私</b>：所有记录保存在各自浏览器的 IndexedDB，不上传任何服务器，不含统计与追踪代码。分享文件、部署网页、提建议都不会带走你的数据。清除浏览器数据会丢失记录，请定期在应用内导出备份。备份文件含可读的个人记录和病史，请妥善保管。</div>
+
+ <footer>
+  Ella双相情绪管理系统 · 主作者 谈讌Ella · 持续更新 · 代码 MIT / 内容 CC BY-NC 4.0<br>
+  <span id="footLinks"><a href="#">README</a> · <a href="#">部署与更新</a> · <a href="#">文献调研报告</a></span><br>
+  文献内容基于 2021–2026 年 PubMed / OpenAlex 公开检索并逐条核验，仅供产品设计与研究规划参考。
+ </footer>
+</div>
+<script>
+/* 自动识别 GitHub Pages 地址,零配置生成下载 / Issue / 文档链接 */
+const INFO=(()=>{
+ const h=location.hostname,segs=location.pathname.split('/').filter(Boolean);
+ const pages=/^https?:$/.test(location.protocol)?new URL('./',location.href).href:'';
+ if(/\.github\.io$/i.test(h)){
+  const owner=h.split('.')[0],repo=segs[0]||'';
+  return {owner,repo,base:'./',pages,repoUrl:'https://github.com/'+owner+'/'+(repo==='index.html'||!repo?h:repo)};
+ }
+ return {owner:'',repo:'',base:'./',pages,repoUrl:''};
+})();
+const url=f=>INFO.base+f;
+/* FALLBACK_START */
+const FALLBACK={
+  "app": "Ella双相情绪管理系统",
+  "version": "4.6",
+  "date": "2026-12-28",
+  "title": "模块化协作版",
+  "items": [
+    "按职责拆分存储、算法、页面和内容源码。",
+    "保留原有记录和分析逻辑，仍支持单文件使用。"
+  ],
+  "desktop": {
+    "file": "desktop.html",
+    "size": 561975
+  },
+  "mobile": {
+    "file": "mobile.html",
+    "size": 176880
+  },
+  "history": [
+    {
+      "v": "4.6",
+      "date": "2026-12-28",
+      "title": "模块化协作版",
+      "items": [
+        "按职责拆分存储、算法、页面和内容源码。",
+        "保留原有记录和分析逻辑，仍支持单文件使用。"
+      ]
+    },
+    {
+      "v": "4.5.1",
+      "date": "2026-12-28",
+      "title": "病史卡保存与刷新定位修复",
+      "items": [
+        "病史卡输入后自动保存",
+        "刷新保留当前页面，首次访问仍进入首页",
+        "改进本地数据库兼容性和错误提示"
+      ]
+    },
+    {
+      "v": "4.5",
+      "date": "2026-12-28",
+      "title": "科普文献增补 · 表述边界修正",
+      "items": [
+        "科普与文献库增补 14 条:近五年研究与经典试验、指南,覆盖诊断鉴别、睡眠与心境、数字监测、心理教育与功能康复",
+        "修正\"每天短记优于每周长写\"的表述:记录频率没有优劣,能长期坚持、口径一致更重要,并标明证据仍有限",
+        "科普正文补充边界说明:经前加重数字不能当作患病率、前驱信号无统一时限、心理教育不能外推为单篇文章的效果",
+        "手机版同步科普措辞(手机版不含文献库)",
+        "新增病史回顾卡：起病年龄、首次发作表现、发作次数、家族史、既往用药与疗效、本次想问的问题，桌面版可打印一页，手机版在「我的 → 就诊准备」",
+        "参赛版移除面向维护者的页面：分享与部署、用后建议、版本更新日志、检查更新、关于试用版与打包说明"
+      ]
+    },
+    {
+      "v": "4.4",
+      "date": "2026-12-28",
+      "title": "本地数据库 · 旧记录自动迁移",
+      "items": [
+        "记录改存浏览器 IndexedDB，首次打开自动迁移原有记录，旧数据保留不删除",
+        "迁移失败会回滚并保留旧数据，不会覆盖；成功后可随时导出备份",
+        "多标签页同时编辑会提示冲突并阻止覆盖，保存失败可留在本页重试",
+        "新增按日期查询历史数据的接口，供后续模块使用",
+        "算法与显示未改动，周报月报结果与原版逐项一致"
+      ]
+    },
+    {
+      "v": "4.3",
+      "date": "2026-12-26",
+      "title": "字号可调 · 四套配色",
+      "items": [
+        "字号整体加大一号,桌面版右上角「Aa」与手机版「我的」可选择小 / 标准 / 大 / 特大",
+        "新增暖棕手账、鼠尾草绿、雾蓝、藕粉四套配色,可与白天 / 夜间自由组合",
+        "配色同步调整侧栏、按钮、输入框、速记卡与弹层纸面,并改善夜间模式下速记卡文字对比度",
+        "字号与配色只影响显示,不改变记录、分析或存储"
+      ]
+    },
+    {
+      "v": "4.2",
+      "date": "2026-12-25",
+      "title": "低负担记录 · 安全行动 · 隐私分享与周期复盘",
+      "items": [
+        "新增双端低刺激模式、极简记录与可选深入字段,补充心境分数含义",
+        "预警命中后直接显示分期行动卡,危机计划支持一页打印",
+        "家人摘要加入沟通需求与逐项隐私选择,新增家属行动页",
+        "新增周/月复盘、睡眠与心境同轴趋势及手动节律偏移标记",
+        "新增备份提醒、打开时补记与系统日历导出"
+      ]
+    },
+    {
+      "v": "4.1",
+      "date": "2026-12-19",
+      "title": "Ella 冠名 · GitHub 开源交付 · 双端下载与在线更新",
+      "items": [
+        "更名为「Ella双相情绪管理系统」,桌面版、手机版与全部下载文件名统一",
+        "整理成可直接推送的 GitHub 开源仓库:下载中心、README、许可、贡献指南、Issue 模板与自动部署工作流",
+        "新增双端下载中心:电脑版与手机版都能在线打开或下载单文件 HTML,手机可扫码",
+        "新增「检查更新」:联网时读取版本清单,有新版本会温和提示并给出更新说明与下载入口",
+        "宠物改为动物自然姿态(蜷卧/趴卧/蹲伏/四足/栖息/游动/带壳/展翅),不再是直立人形",
+        "手机版动线重做:分段记录页、全局快捷记录、弹层返回、今日页首屏聚焦",
+        "新增一键发布脚本与 CHANGELOG 流程,维护者每次迭代只需一条命令即可发布新版本"
+      ]
+    },
+    {
+      "v": "4.0",
+      "date": "2026-12-19",
+      "title": "更名 · 反馈闭环 · 减压升级",
+      "items": [
+        "新增「用后建议」:使用者导出建议包 / Issue 文案,维护者导入汇总并生成版本草稿",
+        "新增可维护的版本更新日志与 CHANGELOG / 更新公告导出导入",
+        "宠物重绘、跟随与漫游时只显示宠物本体",
+        "默认开启减压模式:移除进度条、完成率与连续打卡",
+        "新增手机 App 试用版"
+      ]
+    },
+    {
+      "v": "3.0",
+      "date": "2026-12-19",
+      "title": "九项功能大升级",
+      "items": [
+        "每日一夸扩至 108 句 / 11 类,新增醒目横幅与夸夸库",
+        "10 套循证方法默认全启用,按每日 / 每周 / 按需分层",
+        "复发预警扩至 82 条 · 4 组 · 3 分期,支持检索、阈值与导出",
+        "内置 39 种双相常用药物、早中晚 / 睡前真闹钟",
+        "宠物扩至 35 种并支持自定义生成与三种陪伴模式",
+        "支出四层限额与冷静期、科普 31 篇可检索、危机计划结构化可操控"
+      ]
+    }
+  ],
+  "authors": {
+    "main": "谈讌Ella"
+  },
+  "repository": "https://github.com/Ethan-sta/ella-website",
+  "homepage": "https://ethan-sta.github.io/ella-website/",
+  "publicSite": true
+};
+/* FALLBACK_END */
+const $=q=>document.querySelector(q);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function initTheme(t){
+ if(!t)try{t=localStorage.getItem('ebms_theme')}catch{}
+ t=t==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=t;
+ document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0a0713':'#f4f7fb';
+ $('#btnTheme').textContent=t==='dark'?'☀️ 白天':'🌙 夜间';
+}
+$('#btnTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ebms_theme',t)}catch{}initTheme(t)};
+initTheme();
+function setLinks(){
+ $('#dOpen').href=url('desktop.html');$('#dDown').href=url('desktop.html');
+ $('#mOpen').href=url('mobile.html');$('#mDown').href=url('mobile.html');
+ if(FALLBACK.publicSite){
+  const repo=FALLBACK.repository;
+  $('#btnRepo').href=repo;
+  $('#btnIssue').href=repo+'/issues/new';
+  $('#btnIssue').onclick=()=>confirm('反馈将公开显示。请勿填写个人信息、病史或上传记录截图及备份。继续前往 GitHub？');
+  $('#btnChangelog').href='#updates';
+  $('#btnChangelog').onclick=()=>renderVersion(FALLBACK,true);
+  $('#footLinks').innerHTML='<a href="'+repo+'#readme">项目说明</a> · <a href="./version.json">版本信息</a>';
+ }else if(INFO.repoUrl){
+  $('#btnRepo').href=INFO.repoUrl;
+  $('#btnIssue').href=INFO.repoUrl+'/issues/new/choose';
+  $('#btnChangelog').href=INFO.repoUrl+'/blob/main/CHANGELOG.md';
+  $('#footLinks').innerHTML='<a href="'+INFO.repoUrl+'#readme">README</a> · <a href="'+INFO.repoUrl+'/blob/main/docs/DEPLOY.md">部署与更新</a> · <a href="'+INFO.repoUrl+'/blob/main/docs/%E5%8F%8C%E7%9B%B8%E9%9A%9C%E7%A2%8D%E7%B3%BB%E7%BB%9F%E6%80%A7%E6%96%87%E7%8C%AE%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A.html">文献调研报告</a> · <a href="'+INFO.repoUrl+'/releases">全部版本</a>';
+ }else{
+  $('#btnRepo').style.display='none';$('#btnIssue').href='#';$('#btnChangelog').href='#';
+  $('#btnIssue').onclick=e=>{e.preventDefault();alert('发布到 GitHub Pages 后,这里会自动指向仓库的 Issues 页面。')};
+  $('#btnChangelog').onclick=e=>{e.preventDefault();alert('发布到 GitHub Pages 后,这里会指向 CHANGELOG.md。')};
+ }
+ const mobileUrl=INFO.pages?INFO.pages+'mobile.html':'';
+ $('#qrLink').textContent=mobileUrl||'发布后自动生成手机版链接';
+ if(mobileUrl && INFO.repoUrl){
+  const img=$('#qrImg');img.style.display='block';
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data='+encodeURIComponent(mobileUrl);
+  img.onerror=()=>{img.style.display='none';$('#qrHint').textContent='二维码服务暂不可用,请复制下面的链接到手机打开'};
+ }else if(mobileUrl){
+  $('#qrHint').textContent='复制下方链接到手机浏览器打开。';
+ }else{$('#qrHint').textContent='在线部署后可复制手机版链接';$('#btnCopy').style.display='none'}
+ $('#btnCopy').onclick=()=>{
+  if(!mobileUrl)return;
+  const done=()=>{$('#btnCopy').textContent='✅ 已复制';setTimeout(()=>$('#btnCopy').textContent='🔗 复制手机版链接',1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mobileUrl).then(done,()=>copyFallback(mobileUrl,done));
+  else copyFallback(mobileUrl,done);
+ };
+ function copyFallback(t,cb){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');cb()}catch(e){alert('请手动复制上面的链接')}a.remove()}
+}
+function renderVersion(v,all=false){
+ const badge=document.querySelector('.ver');
+ if(badge&&v.version)badge.innerHTML='✨ 当前版本 v'+esc(v.version)+(v.date?' · '+esc(v.date):'');
+ const list=(v.history&&v.history.length?v.history:[v]).slice(0,all?Infinity:4);
+ $('#updates').innerHTML=list.map(u=>`<div class="up"><h3>v${esc(u.v||v.version)} · ${esc(u.title||'版本更新')} <span class="tag">${esc(u.date||'')}</span></h3><ul>${(u.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ if(v.desktop&&v.desktop.size)$('#dSize').textContent='单文件 · 约 '+Math.round(v.desktop.size/1024)+' KB · 离线可用 · 建议 Chrome / Edge · 双击即可使用';
+}
+setLinks();renderVersion(FALLBACK);
+if(/^https?:$/.test(location.protocol)){
+ fetch(url('version.json')+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(v=>{if(v&&v.version)renderVersion(v)}).catch(()=>{});
+}
+
+</script>
+</body>
+</html>
