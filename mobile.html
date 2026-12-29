@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ella双相情绪管理系统 · 手机版试用</title>
-<meta name="description" content="Ella双相情绪管理系统手机版试用:情绪节律、复发预警、用药提醒、情绪急救与陪伴宠物。数据仅存本机。">
+<meta name="description" content="Ella双相情绪管理系统手机版试用:情绪节律、复发预警、用药提醒、情绪急救与陪伴宠物。记录仅存本机，只有你主动提交的意见会发给我们。">
 <meta name="theme-color" content="#f4f7fb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@ main{padding:14px 14px calc(env(safe-area-inset-bottom) + 150px)}
 .b{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 14px;font-size:13px;min-height:44px;cursor:pointer;transition:.15s}
 .b:active{transform:scale(.97)}
 .b.pri{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
-html[data-theme=dark] .b.pri{color:#08131a}
+html[data-theme=dark] .b.pri{background:#4F6B5C;border-color:#4F6B5C;color:#F2F6F2}
 .b.sm{min-height:36px;padding:7px 11px;font-size:12px}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -176,7 +176,7 @@ html[data-theme=dark][data-palette="rose"]{--bg:#221B1C;--surface:#342B2C;--surf
 <div class="app">
  <header class="hd">
   <div class="lg">🌿</div>
-  <div><b>Ella双相情绪管理系统</b><span class="sb">手机版试用 · v4.6 · 数据仅存本机</span></div>
+  <div><b>Ella双相情绪管理系统</b><span class="sb">手机版试用 · v4.6.1 · 记录仅存本机</span></div>
   <div class="sp"></div>
   <button class="icb" id="btnQuick" title="快捷记录">＋</button>
   <button class="icb" id="btnAffirm" title="每日一夸">✨</button>
@@ -1030,14 +1030,21 @@ const dayOffset=n=>{const d=new Date();d.setDate(d.getDate()+n);return todayStr(
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtCN=d=>{const x=new Date(d);return `${x.getMonth()+1}/${x.getDate()}`};
-const APP='Ella双相情绪管理系统',VER='4.6 (手机版试用)',VNUM='4.6';
+const APP='Ella双相情绪管理系统',VER='4.6.1 (手机版试用)',VNUM='4.6.1';
 const DEF={mood:[],sleep:[],meds:[],medLog:{},medPlans:{},medSlots:{},alarm:{enabled:true,sound:true},
  warn:{},journal:[],spend:[],period:[],eviDone:{},
+ episodes:[],voiceCfg:{med:false},
+ resources:[],letters:[],manual:{items:{},updatedAt:'',confirmed:false},remindCfg:{enabled:false,mood:'21:00',sleep:'08:30'},
  pet:{type:'cat',name:'',custom:[],mode:'fixed',lastWords:''},
  affirm:{last:'',fav:[]},theme:'light',fontSize:'m',palette:'paper',calm:true,feedback:[],profile:{name:''},onboard:false,crisisSigns:'',crisisDo:'',crisisWho:'',lowStim:false,backup:{last:''},history:{onset:'',firstType:'',manicN:'',depN:'',mixedN:'',family:'',meds:'',current:'',questions:'',updatedAt:''}};
 const S={};
 const DB=createEllaStore('mobile',DEF,S);
-function normalizeState(){S.lowStim=!!S.lowStim;if(!S.backup||typeof S.backup!=='object'||Array.isArray(S.backup))S.backup={last:''};else if(typeof S.backup.last!=='string')S.backup.last=''}
+function normalizeState(){S.lowStim=!!S.lowStim;if(!S.backup||typeof S.backup!=='object'||Array.isArray(S.backup))S.backup={last:''};else if(typeof S.backup.last!=='string')S.backup.last=''
+ if(!S.manual||typeof S.manual!=='object'||Array.isArray(S.manual))S.manual={items:{},updatedAt:'',confirmed:false};
+ if(!S.manual.items||typeof S.manual.items!=='object'||Array.isArray(S.manual.items))S.manual.items={};
+ if(!S.remindCfg||typeof S.remindCfg!=='object'||Array.isArray(S.remindCfg))S.remindCfg={enabled:false,mood:'21:00',sleep:'08:30'};
+ if(!S.resources||!Array.isArray(S.resources))S.resources=[];
+ if(!S.letters||!Array.isArray(S.letters))S.letters=[]}
 function save(k){
   if(k==='medLog'||k==='meds'){
     S.medPlans[todayStr()]=S.meds.reduce((n,m)=>n+m.times.length,0);
@@ -1053,7 +1060,7 @@ let sheetStack=[];
 function rememberTab(card=false){
  try{window.history.replaceState({ellaTab:cur,card},'')}catch{}
 }
-function closeSheet(){sheetStack=[];$('#overlay').classList.remove('show');rememberTab()}
+function closeSheet(){sheetStack=[];$('#overlay').classList.remove('show');rememberTab();stopSpeak()}
 function sheet(t,html){
  rememberTab();
  const m=$('#modal'),prev=m.innerHTML;
@@ -1079,6 +1086,45 @@ function quickGo(k){
 }
 function dl(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('已复制','可粘贴发送'),()=>toast('复制失败','改用导出文件吧'))}
+/* ===== 语音（设备自带合成，可选；关闭页面即停止） ===== */
+function canSpeak(){return 'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance==='function'}
+function speak(text){
+ if(!canSpeak()||!text)return false;
+ try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text));u.lang='zh-CN';u.rate=.92;window.speechSynthesis.speak(u);return true}catch(e){return false}
+}
+function stopSpeak(){try{window.speechSynthesis.cancel()}catch(e){}}
+function speakIfOn(kind,text){if(kind==='med'&&!(S.voiceCfg&&S.voiceCfg.med))return;speak(text)}
+const MED_PRAISE=['今天的药也按时吃了,很不容易。','记下了,这一件就算完成。','谢谢你还愿意照顾自己。','吃完就去做点让自己舒服的事吧。'];
+/* ===== 环境音（WebAudio 现场合成，没有外部素材，不联网） ===== */
+let sndCtx=null,sndSrc=null,sndGain=null;
+function stopSound(){
+ try{if(sndSrc)sndSrc.stop()}catch(e){}
+ sndSrc=null;sndGain=null;
+ try{if(sndCtx)sndCtx.close()}catch(e){}
+ sndCtx=null;
+}
+function playSound(kind,vol){
+ if(kind==='stop'){stopSound();return true}
+ const Aud=window.AudioContext||window.webkitAudioContext;
+ stopSound();
+ if(!Aud)return false;
+ try{
+  const ctx=new Aud();sndCtx=ctx;
+  const len=Math.floor(ctx.sampleRate*2),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;
+   if(kind==='brown'||kind==='wind'){last=(last+.02*w)/1.02;d[i]=last*3.2}else{d[i]=w}}
+  const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  let node=src;
+  if(kind==='rain'){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1500;src.connect(f);node=f}
+  else if(kind==='wind'){const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=520;f.Q.value=.8;src.connect(f);node=f}
+  else if(kind==='brown'){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=420;src.connect(f);node=f}
+  const g=ctx.createGain();g.gain.value=Math.max(0,Math.min(1,(+vol||35)/100));
+  node.connect(g);g.connect(ctx.destination);src.start();
+  sndSrc=src;sndGain=g;return true;
+ }catch(e){stopSound();return false}
+}
+function setSoundVol(v){if(sndGain)try{sndGain.gain.value=Math.max(0,Math.min(1,+v/100))}catch(e){}}
 const FS_NAME={s:'小',m:'标准',l:'大',xl:'特大'};
 const PAL_DEF=[['paper','暖棕','#B28A48'],['sage','鼠尾草','#5A7C58'],['mist','雾蓝','#4E7590'],['rose','藕粉','#A2645F']];
 function initTheme(){
@@ -1095,7 +1141,7 @@ let cur='today',affIdx=0,eduQ='',eduCat='全部',affCat='全部',pickColor=PET_C
 function affirmOfDay(){const t=todayStr(),seed=t.split('-').reduce((a,b)=>a*31+Number(b),7);return AFFIRMATIONS[seed%AFFIRMATIONS.length]}
 function affirmCard(){const a=AFFIRMATIONS[affIdx% AFFIRMATIONS.length]||affirmOfDay();
  return `<div class="affirm"><div class="lab">今 日 一 夸</div><div class="ic">${a[1]}</div><div class="q">${esc(a[0])}</div><div class="cat">${esc(a[2])} · 今天也值得被好好夸一夸</div>
- <div class="row mt"><button class="b sm" data-act="affirm">🎲 换一句</button><button class="b sm" data-act="affirmLib">📚 夸夸库(${AFFIRMATIONS.length})</button></div></div>`}
+ <div class="row mt"><button class="b sm" data-act="affirm">🎲 换一句</button><button class="b sm" data-act="affirmLib">📚 夸夸库</button></div></div>`}
 function moodChart(){const days=[];for(let i=13;i>=0;i--)days.push(dayOffset(-i));
  const data=days.map(d=>S.mood.find(x=>x.date===d)).filter(Boolean);
  if(!data.length)return '<div class="empty">还没有心境记录 🌱</div>';
@@ -1111,6 +1157,136 @@ function slotTime(k,d){return (S.medSlots||{})[k]||d}
 const SLOTS=[['morning','08:00'],['noon','12:30'],['evening','19:00'],['night','22:00']];
 function wdCount(){const l=S.warn[todayStr()]||{};return Object.values(l).reduce((s,a)=>s+(a||[]).filter(Boolean).length,0)}
 
+/* ================= 心境日历 / 标签统计 / 日记 ================= */
+const MOOD_TAGS=['压力','人际','工作','睡眠差','经前','服药','运动','开心','空虚','愤怒'];
+function moodColor(v){return v>=8?'#B4703F':v>=6?'#C99A4A':v>=4.5?'#7FA88C':v>=3?'#7C93B5':'#8C6E8E'}
+function moodCalendarHTML(){
+ const d=new Date(),y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ const map={};S.mood.forEach(r=>{if(String(r.date).slice(0,7)===`${y}-${String(m+1).padStart(2,'0')}`&&r.mood)map[r.date]=r.mood});
+ let h=['日','一','二','三','四','五','六'].map(x=>`<div style="font-size:10px;color:var(--text3);padding:3px 0">${x}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<div></div>';
+ for(let i=1;i<=days;i++){
+  const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`,v=map[ds];
+  h+=`<div title="${ds}${v?' · '+v+'/10':''}" style="font-size:10.5px;padding:5px 0;border-radius:6px;border:1px solid ${ds===todayStr()?'var(--primary)':'transparent'};background:${v?moodColor(v):'var(--surface2)'};color:${v?'#fff':'var(--text3)'}">${i}</div>`;
+ }
+ return `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center">${h}</div>`;
+}
+function tagStatsHTML(){
+ const since=dayOffset(-89),cnt={};
+ S.mood.filter(r=>String(r.date)>=since).forEach(r=>(r.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+ const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ if(!arr.length)return '<div class="empty" style="padding:14px">最近 90 天还没有打标签。记心境时点几个,就能慢慢看出常出现的状态。</div>';
+ const max=arr[0][1];
+ return arr.map(([t,n])=>`<div class="li"><span class="txt">${esc(t)}</span><span style="flex:1;height:6px;background:var(--surface2);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(8,Math.round(n/max*100))}%;background:var(--primary)"></i></span><b style="font-size:11px;color:var(--text3)">${n} 次</b></div>`).join('')
+  +'<div class="tiny muted mt">按你自己的标签计数,不做因果推断。</div>';
+}
+let jMode='free';
+function journalPage(){
+ const list=S.journal.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ return `<div class="c"><h3>写一篇 <span class="r">真实就好,不必写得漂亮</span></h3>
+  <div class="row"><button class="b sm pri" data-act="journal">✍️ 自由写</button><button class="b sm" data-act="abcOpen">🧩 ABC 模板</button></div>
+  <div class="tiny muted mt">ABC 模板按「事件—想法—情绪—行为—证据—替代想法」拆开写,不做 AI 分析,内容全由你写。</div></div>
+ <div class="c"><h3>我的日记 <span class="r">${list.length} 篇</span></h3>
+  ${list.length?list.map(e=>`<div class="li" style="align-items:flex-start"><span class="txt"><b>${esc(e.title||'无题')}</b>${e.type==='abc'?' <span class="tag">ABC</span>':''}<div class="sub">${fmtCN(e.date)}${e.mood?' · 心境 '+e.mood+'/10':''}</div><div class="small muted" style="white-space:pre-wrap;margin-top:3px">${esc((e.text||'').slice(0,100))}${(e.text||'').length>100?'…':''}</div></span><button class="b sm" data-act="jDel" data-v="${e.id}">删</button></div>`).join(''):'<div class="empty">还没有日记,写下第一篇吧 🌱</div>'}
+  <div class="tiny muted mt">日记只存在本机;换设备或清缓存前请先导出备份。</div></div>`;
+}
+function openAbc(){
+ sheet('ABC 日记 🧩',`<div class="small muted mb">按顺序写下来就好,不需要分析得很有道理。留空的格子就不写进日记。</div>
+  <label class="fld">A · 发生了什么(只写事实)</label><input id="jA" placeholder="例如:开会被临时点名发言">
+  <label class="fld">B · 当时脑子里的想法</label><input id="jB" placeholder="例如:我肯定说砸了,大家都觉得我不行">
+  <label class="fld">情绪与强度(自己估)</label><input id="jEmo" placeholder="例如:羞愧 80%、紧张 70%">
+  <label class="fld">C · 当时做了什么,或想做什么</label><input id="jC" placeholder="例如:硬撑着说完,之后一直想找借口离开">
+  <label class="fld">支持／不支持这个想法的证据(可空)</label><textarea id="jEv" rows="2" placeholder="支持:…… 不支持:……"></textarea>
+  <label class="fld">更平衡的一种说法(可空)</label><textarea id="jAlt" rows="2" placeholder="例如:我确实紧张,但把要点说完了。"></textarea>
+  <label class="fld">标题(可空)</label><input id="jTitle2" placeholder="默认写 ABC 记录">
+  <button class="b pri mt" data-act="abcSave">保存这篇</button>`);
+}
+/* ================= 心理资源 / 未来信 / 说明书 ================= */
+const RES_KINDS=[['sentence','被爱过的一句话'],['cope','管用过的应对'],['other','其他想留住的']];
+function resKindName(k){return (RES_KINDS.find(x=>x[0]===k)||[])[1]||'其他'}
+function openResources(){
+ const list=S.resources.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ sheet('心理资源 🗂️',`<div class="small muted mb">把听过的、自己说过的、真正管用的话存下来,难受的时候不用重新想。全部手动填写,只存这台设备。</div>
+  <div class="grid2"><div><label class="fld">类型</label><select id="resKind">${RES_KINDS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+  <div><label class="fld">日期</label><input type="date" id="resDate" value="${todayStr()}"></div></div>
+  <label class="fld">内容</label><textarea id="resText" rows="3" placeholder="例如:朋友说「你不用表现得很好,我也在。」"></textarea>
+  <label class="fld">备注(可空)</label><input id="resNote" placeholder="谁说的、当时的情境">
+  <button class="b pri mt" data-act="resAdd">存进资源库</button>
+  <div class="divider"></div><div class="small muted mb">已存 ${list.length} 条</div>
+  ${list.length?list.map(x=>`<div class="li" style="align-items:flex-start"><span class="txt"><div class="sub">${esc(resKindName(x.kind))} · ${fmtCN(x.date||todayStr())}</div><div class="small">${esc(x.text)}</div>${x.note?`<div class="tiny muted">${esc(x.note)}</div>`:''}</span><span class="row" style="gap:6px"><button class="b sm" data-act="resCopy" data-v="${x.id}">复制</button><button class="b sm" data-act="resDel" data-v="${x.id}">删</button></span></div>`).join(''):'<div class="empty">还没有存过。一句话也可以。</div>'}`);
+}
+function letterDaysLeft(x){return Math.round((new Date(x.unlock+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/86400000)}
+function openLetters(){
+ const list=S.letters.slice().sort((a,b)=>String(a.unlock).localeCompare(String(b.unlock)));
+ sheet('给未来的信 ✉️',`<div class="small muted mb">写给三个月后、一年后的自己。到解锁日期之前正文不显示;想反悔可以提前删掉重写。只支持文字。</div>
+  <label class="fld">标题</label><input id="ltTitle" placeholder="写给三个月后的我">
+  <label class="fld">解锁日期</label><input type="date" id="ltUnlock" value="${new Date(Date.now()+90*86400000).toISOString().slice(0,10)}">
+  <label class="fld">正文</label><textarea id="ltBody" rows="6" placeholder="如果你现在很难,我想告诉你……"></textarea>
+  <button class="b pri mt" data-act="ltAdd">封存起来</button>
+  <div class="divider"></div><div class="small muted mb">已写 ${list.length} 封</div>
+  ${list.length?list.map(x=>{const d=letterDaysLeft(x),locked=d>0;return `<div class="li" style="align-items:flex-start"><span class="txt"><b>${esc(x.title||'无题')}</b> <span class="tag">${locked?'还有 '+d+' 天解锁':'已解锁'}</span><div class="sub">${fmtCN(x.unlock)}</div><div class="small ${locked?'muted':''}" style="white-space:pre-wrap;margin-top:3px">${locked?'到解锁日期才能打开。想重写,可以先删掉这封。':esc(x.body)}</div></span><span class="row" style="gap:6px">${locked?'':`<button class="b sm" data-act="ltCopy" data-v="${x.id}">复制</button>`}<button class="b sm" data-act="ltDel" data-v="${x.id}">删</button></span></div>`}).join(''):'<div class="empty">还没有写过。想到什么就先存一句。</div>'}`);
+}
+const MANUAL_KEYS=[['signals','我的预警信号','别人能观察到、比日常更早的变化'],['help','我难受时需要什么','具体一点:安静陪着、不要讲道理、帮我订饭……'],['avoid','我不希望被怎样对待','例如:不要在我低落时说「想开点」'],['meds','用药与过敏','药名、剂量、过敏史(写清即可,不做判断)'],['contact','紧急时可以联系谁','姓名、关系、电话;只存在本机'],['good','我好起来是什么样子','让家人知道恢复不是一天完成的']];
+function manualItems(){return (S.manual&&S.manual.items)||{}}
+function manualDraft(){
+ const h=S.history||{},c={signs:S.crisisSigns||'',strategies:S.crisisDo||'',contacts:S.crisisWho||''};
+ return {signals:c.signs,help:c.strategies,avoid:'',meds:h.meds||'',contact:c.contacts,good:''};
+}
+function manualText(){
+ const m=manualItems();
+ return '我的心理使用说明书\n\n'+MANUAL_KEYS.map(([k,label])=>`【${label}】\n${m[k]||'(未填写)'}`).join('\n\n')+'\n\n(由我自己整理,未经他人代写。)';
+}
+function openManual(){
+ const m=manualItems();
+ sheet('我的说明书 📄',`<div class="small muted mb">一份由你自己写的、给家人和医生看的一页说明。可以由现有内容生成草稿,但每一句都要你确认过;随时可以改。</div>
+  <div class="row"><button class="b sm" data-act="mnDraft">用现有内容生成草稿</button><button class="b sm" data-act="mnCopy">复制全文</button><button class="b sm" data-act="mnTxt">导出 TXT</button></div>
+  <div class="tiny muted mt">${S.manual&&S.manual.updatedAt?'上次保存:'+fmtCN(S.manual.updatedAt):'还没有保存过'}</div>
+  ${MANUAL_KEYS.map(([k,label,hint])=>`<label class="fld">${label}</label><div class="tiny muted" style="margin-bottom:4px">${hint}</div><textarea data-mn="${k}" rows="3" placeholder="可以留空">${esc(m[k]||'')}</textarea>`).join('')}
+  <button class="b pri mt" data-act="mnSave">保存说明书</button>
+  <div class="tiny muted mt">保存后仍只在本机;分享与否由你决定。</div>`);
+}
+/* ================= 全局搜索(仅本机内存) ================= */
+let srAll=false,srResults=[];
+function srSources(q){
+ const out=[],low=q.toLowerCase(),hit=s=>String(s||'').toLowerCase().includes(low);
+ MEDU.forEach((e,i)=>{if(hit(e.t)||hit(String(e.c).replace(/<[^>]+>/g,'')))out.push({t:String(e.t).replace(/^[^\s]+\s/,''),s:'科普 · '+(e.cat||'自我管理'),go:()=>{eduQ=q;eduCat='全部';closeSheet();openEdu()}})});
+ METHODS.forEach(m=>{if(hit(m.t)||hit(m.principle)||hit(m.en))out.push({t:m.t,s:'循证方法 · '+(m.grp||''),go:()=>{closeSheet();toast('方法在电脑版','手机版收录了每日层的小步骤,见今日页')}})});
+ S.meds.forEach(m=>{if(hit(m.name)||hit(m.note))out.push({t:m.name+' '+(m.dose||''),s:'用药',go:()=>{closeSheet();openMedMgr()}})});
+ if(srAll){
+  S.journal.forEach(j=>{if(hit(j.title)||hit(j.text))out.push({t:j.title||'无题日记',s:'日记 · '+fmtCN(j.date),go:()=>{closeSheet();recSeg='journal';cur='record';render()}})});
+  S.mood.forEach(m=>{if(hit(m.note))out.push({t:(m.note||'').slice(0,40),s:'心境备注 · '+fmtCN(m.date),go:()=>{closeSheet();toast('这是 '+fmtCN(m.date)+' 的备注',m.note)}})});
+  S.resources.forEach(x=>{if(hit(x.text)||hit(x.note))out.push({t:x.text.slice(0,40),s:'心理资源 · '+fmtCN(x.date||''),go:()=>openResources()})});
+  S.episodes.forEach(e=>{if(hit(e.note)||hit(e.prodrome)||hit(e.type))out.push({t:e.type+' · '+fmtCN(e.start)+' 起',s:'发作记录',go:()=>{closeSheet();recSeg='epi';cur='record';render()}})});
+ }
+ return out.slice(0,30);
+}
+function openSearch(){
+ srResults=[];
+ sheet('搜索 🔍',`<div class="small muted mb">在本机的科普、方法、药物和记录里找。搜索不上网,内容不会离开这台设备。</div>
+  <input id="srQ" placeholder="输入关键词,例如:皮疹 / 早醒 / 锂盐" data-act="srQ">
+  <label class="li"><input type="checkbox" id="srPriv" data-act="srPriv" ${srAll?'checked':''}><span class="txt">同时搜索日记、备注、资源与发作记录(私密内容)</span></label>
+  <div id="srOut" class="mt"><div class="tiny muted">输入一个字就会开始找。</div></div>`);
+ setTimeout(()=>{try{$('#srQ').focus()}catch(e){}},120);
+}
+function srRender(){
+ const q=($('#srQ')||{}).value||'',v=q.trim(),out=$('#srOut');if(!out)return;
+ if(!v.length){out.innerHTML='<div class="tiny muted">输入一个字就会开始找。</div>';return}
+ srResults=srSources(v);
+ out.innerHTML=srResults.length?srResults.map((x,i)=>`<button class="b sm" style="display:block;width:100%;text-align:left;margin-bottom:7px" data-act="srGo" data-v="${i}"><b>${esc(x.t.slice(0,60))}</b><div class="tiny muted">${esc(x.s)}</div></button>`).join(''):'<div class="empty">没有找到,换个词试试</div>';
+}
+function checkDailyReminders(){
+ if(!S.remindCfg||!S.remindCfg.enabled)return;
+ const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),t=todayStr();
+ [['mood',S.remindCfg.mood||'21:00','记一笔今天的心境'],['sleep',S.remindCfg.sleep||'08:30','记一下昨晚的睡眠']].forEach(([k,time,title])=>{
+  if(time!==hm)return;
+  if(k==='mood'&&S.mood.some(x=>x.date===t&&x.recorded))return;
+  if(k==='sleep'&&S.sleep.some(x=>x.date===t))return;
+  const flag='bw_dailyrem_'+t+'_'+k;if(DB.session.getItem(flag))return;DB.session.setItem(flag,'1');
+  if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body:'打开 Ella 记一笔就好;今天不想记也可以跳过。'})}catch(e){}}
+  toast(title,'到点了。只记一笔也行;今天不想记就跳过,没有断签。');
+ });
+}
+
 /* ================= 页面 ================= */
 function rToday(){
  const m=todayMood(),sl=todaySleep(),t=todayStr();
@@ -1124,6 +1300,8 @@ function rToday(){
    <div class="grid2"><div><label class="fld">精力 0–10</label><input type="number" id="mEnergy" min="0" max="10" step="1" value="${m&&m.energy!=null?esc(m.energy):''}"></div>
    <div><label class="fld">焦虑 0–10</label><input type="number" id="mAnxiety" min="0" max="10" step="1" value="${m&&m.anxiety!=null?esc(m.anxiety):''}"></div>
    <div><label class="fld">易激惹 0–10</label><input type="number" id="mIrritability" min="0" max="10" step="1" value="${m&&m.irritability!=null?esc(m.irritability):''}"></div></div>
+   <div class="tiny muted mt">今天像什么(可多选,可不选)</div>
+   <div class="row" style="gap:6px">${MOOD_TAGS.map(t=>`<span class="pill ${m&&(m.tags||[]).includes(t)?'on':''}" data-act="tagPick" data-v="${t}">${t}</span>`).join('')}</div>
    <label class="li"><input type="checkbox" id="mUnusual" ${m&&m.unusual?'checked':''}><span class="txt">出现不像自己的念头或行为</span></label>
    <div class="tiny muted">这些补充也只描述你的感受,不用于诊断。</div></details>
   <div class="row mt"><button class="b pri" data-act="saveMood">保存心境</button>${m?`<span class="tiny muted">今天记的是 ${m.mood}/10</span>`:`<span class="tiny muted">${S.lowStim?'尚未选择分数':'不打分也没关系'}</span>`}</div></div>`;
@@ -1144,7 +1322,7 @@ function rToday(){
  ${moodCard}${medCard}
  <div class="c"><h3>⚡ 现在需要的话</h3><div class="row">
   <button class="b sm" data-act="cope" data-v="0">🌬️ 深呼吸</button><button class="b sm" data-act="journal">📔 写日记</button>
-  <button class="b sm" data-act="spend">💰 冷静一下</button><button class="b sm" data-act="crisis">🛟 危机计划</button></div></div>
+  <button class="b sm" data-act="search">🔍 搜索</button><button class="b sm" data-act="spend">💰 冷静一下</button><button class="b sm" data-act="crisis">🛟 危机计划</button></div></div>
  <details><summary class="small" style="padding:10px 2px;color:var(--text2)">😴 补记昨晚睡眠</summary>
   <div class="c"><div class="grid2"><div><label class="fld">入睡</label><input type="time" id="sBed" value="${sl?sl.bed:'23:00'}"></div><div><label class="fld">起床</label><input type="time" id="sWake" value="${sl?sl.wake:'07:00'}"></div></div>
   <label class="fld">实际睡了(小时)</label><input type="number" id="sHours" step="0.5" value="${sl?sl.hours??8:8}">
@@ -1155,7 +1333,7 @@ function rToday(){
  <div class="tiny muted" style="text-align:center;padding:12px 10px 10px">${APP} · 手机版试用<br>自我管理辅助,不替代诊疗;有紧急情况请拨 120 / 12356</div>`;
 }
 let recSeg='trend',trendRange=7;
-const REC_SEGS=[['trend','📈 趋势'],['warn','🚨 预警'],['sleep','😴 睡眠'],['period','🌸 月经'],['spend','💰 支出']];
+const REC_SEGS=[['trend','📈 趋势'],['journal','📔 日记'],['warn','🚨 预警'],['sleep','😴 睡眠'],['period','🌸 月经'],['spend','💰 支出'],['epi','🗓️ 发作']];
 function recBar(){return `<div class="seg">${REC_SEGS.map(([k,n])=>`<span class="pill ${recSeg===k?'on':''}" data-act="recSeg" data-v="${k}">${n}</span>`).join('')}</div>`}
 function trendReview(){
  const n=trendRange,dates=new Set(Array.from({length:n},(_,i)=>dayOffset(-i)));
@@ -1176,9 +1354,13 @@ function rRecord(){
  let body='';
  if(recSeg==='trend')body=`<div class="c"><h3>近 14 天心境</h3><div class="small muted mb">看趋势,不看单日分数。</div>${moodChart()}</div>
   ${trendReview()}
+  <div class="c"><h3>这个月的心境 <span class="r">按当日分数上色</span></h3>${moodCalendarHTML()}
+   <div class="divider"></div><div class="small muted mb">最近 90 天最常出现的标签</div>${tagStatsHTML()}
+   <div class="tiny muted mt">颜色只按当日分数,没记录的日期留白;标签由你自己打,不做情绪识别。</div></div>
   <div class="c"><h3>😴 最近睡眠</h3>${S.sleep.slice(-5).reverse().map(x=>`<div class="li"><span class="txt">${fmtCN(x.date)} · ${x.hours}h</span><span class="sub">${x.bed} → ${x.wake}</span></div>`).join('')||'<div class="empty">还没有记录</div>'}
    <button class="b sm mt" data-act="recSeg" data-v="sleep">去记睡眠 →</button></div>
   <div class="c"><h3>💰 最近冷静期</h3>${S.spend.slice(-3).reverse().map(x=>`<div class="li"><span class="txt">¥${x.amt} ${esc(x.note||'')}</span><span class="sub">${fmtCN(x.date)}</span></div>`).join('')||'<div class="empty">还没有记录</div>'}</div>`;
+ if(recSeg==='journal')body=journalPage();
  if(recSeg==='warn'){
   const signals=[];WD_KEYS.forEach(k=>WD_LIB[k].items.forEach((it,i)=>{if((log[k]||[])[i])signals.push({text:it[0],stage:it[1]||'早期'})}));
   const emergency=signals.some(x=>x.stage==='紧急'),progress=signals.some(x=>x.stage==='进展'),showWarn=hit||emergency;
@@ -1203,9 +1385,30 @@ function rRecord(){
   <button class="b sm mt" data-act="saveSpend">先记下来,不马上买</button></div>
   <div class="c"><h3>最近记下</h3>${S.spend.slice(-6).reverse().map(x=>`<div class="li"><span class="txt">¥${x.amt} ${esc(x.note||'')}</span><span class="sub">${fmtCN(x.date)} · 冷静中</span></div>`).join('')||'<div class="empty">还没有记录</div>'}</div>
   <div class="tiny muted">桌面版另有单笔 / 日 / 周 / 月四层限额与趋势。</div>`;
+ if(recSeg==='epi')body=epiPage();
  return `<div class="t1">记录 📝</div><div class="t2">一次只做一件事;记录是为了早一点照顾自己</div>
  ${recBar()}${body}
  <div class="row mt"><button class="b sm pri" data-act="quick">＋ 快捷记录</button><button class="b sm" data-act="nav" data-v="today">🏠 回今日</button></div>`;
+}
+const EPI_TYPES=['躁狂','轻躁狂','抑郁','混合','不确定'];
+function epiDays(e){
+ const s=new Date(e.start+'T00:00:00'),en=new Date((e.end||todayStr())+'T00:00:00');
+ const n=Math.round((en-s)/86400000)+1;return n>0?n:1;
+}
+function epiPage(){
+ const list=S.episodes.slice().sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+ const openList=S.episodes.filter(e=>!e.end);
+ return `<div class="c"><h3>补记一次 <span class="r">只用于回顾与复诊</span></h3>
+  <div class="grid2"><div><label class="fld">类型</label><select id="epType">${EPI_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
+   <div><label class="fld">开始日期</label><input type="date" id="epStart" value="${todayStr()}"></div></div>
+  <label class="fld">缓解日期(可空)</label><input type="date" id="epEnd">
+  <label class="fld">前驱表现(可空)</label><input id="epPro" placeholder="例如:连续三晚只睡 4 小时也不困">
+  <label class="fld">当时发生了什么、用了什么帮助(可空)</label><input id="epNote" placeholder="可空">
+  <button class="b pri mt" data-act="epiAdd">保存这次记录</button>
+  <div class="tiny muted mt">记不清确切日期,先写大致那天也可以;类型不确定就选「不确定」。</div></div>
+ <div class="c"><h3>已记录 ${list.length} 次${openList.length?` · ${openList.length} 次还没写缓解日期`:''}</h3>
+  ${list.length?list.map(e=>`<div class="li"><span class="txt"><b>${esc(e.type)}</b> <span class="tag">${epiDays(e)} 天</span><div class="sub">${fmtCN(e.start)}${e.end?' → '+fmtCN(e.end):' → 至今'}${e.prodrome?' · 前驱:'+esc(e.prodrome):''}</div>${e.note?`<div class="small muted">${esc(e.note)}</div>`:''}</span><span class="row" style="gap:6px"><button class="b sm" data-act="epiEnd" data-v="${e.id}">${e.end?'撤销缓解日':'标记已缓解'}</button><button class="b sm" data-act="epiDel" data-v="${e.id}">删</button></span></div>`).join(''):'<div class="empty">还没有记录。过去的发作也可以补,日期大致准确就行。</div>'}
+  <div class="tiny muted mt">不同人的周期差别很大,这里只看你自己的历史;不套固定天数,也不做预测。</div></div>`;
 }
 const COPING=[
  ['🌬️','4-7-8 呼吸','吸气 4 秒、屏气 7 秒、呼气 8 秒,做 3–4 轮。','跟着圆球慢慢来,不用数得很准。'],
@@ -1219,6 +1422,11 @@ const COPING=[
 ];
 function rFirstaid(){
  return `<div class="t1">情绪急救箱 🧰</div><div class="t2">方法多样,挑一个现在做得到的就好;不需要全部试完</div>
+ <div class="c"><h3>🎧 环境音 <span class="r">本机合成 · 不联网</span></h3>
+  <div class="small muted mb">雨声、风声、白噪音和低频都由浏览器现场生成,不用下载素材,也不会上传任何东西。觉得吵就停掉。</div>
+  <div class="row"><button class="b sm" data-act="snd" data-v="rain">雨声</button><button class="b sm" data-act="snd" data-v="wind">风声</button><button class="b sm" data-act="snd" data-v="white">白噪音</button><button class="b sm" data-act="snd" data-v="brown">低频</button><button class="b sm" data-act="snd" data-v="stop">停止</button></div>
+  <label class="fld">音量</label><input type="range" id="sndVol" data-act="sndVol" min="0" max="100" value="35">
+  <div class="tiny muted" id="sndTip">离开这一页会自动停止。</div></div>
  ${COPING.map((c,i)=>`<div class="c" style="margin-bottom:10px;padding:14px"><div class="row"><span style="font-size:24px">${c[0]}</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(c[1])}</b><div class="tiny muted">${esc(c[3])}</div></div><button class="b sm pri" data-act="cope" data-v="${i}">开始</button></div></div>`).join('')}
  ${S.lowStim?'':`<div class="c"><h3>✨ 想被夸一夸</h3><div class="small muted mb">${AFFIRMATIONS.length} 句、${AFF_CATS.length-1} 类,随便翻翻,不用记。</div>
   <div class="row"><button class="b sm pri" data-act="affirm">🎲 随机一句</button><button class="b sm" data-act="affirmLib">📚 打开夸夸库</button></div></div>`}
@@ -1246,19 +1454,18 @@ function rPetPage(){
   <div class="tiny muted mt">灵感:黑猫 / 霸王龙 / 独角兽 / 小粉龙,用上面的颜色与特征组合即可。</div></div>`;
 }
 const UPDATES=[{
-  "v": "4.6",
-  "d": "2026-12-28",
-  "t": "模块化协作版",
+  "v": "4.6.1",
+  "d": "2026-12-29",
+  "t": "合并 4.5.2–4.5.7 · 反馈入口 · 界面精简 · 语音与备份 · 手机版补齐",
   "items": [
-    "按职责拆分存储、算法、页面和内容源码。",
-    "保留原有记录和分析逻辑，仍支持单文件使用。"
+    "合并 4.5.2–4.5.7 的全部功能：意见反馈入口、侧栏与首页精简、语音播报、环境音、加密导出与导入、每日记录提醒、回归提示、夸夸情境入口、发作记录、心境日历与标签统计、用药与心境对照、翻转期脚本、ABC 日记、心理资源、给未来的信、我的说明书、全局搜索",
+    "手机版同步：语音、环境音、加密备份、发作记录、ABC 日记、心境日历与标签、心理资源、给未来的信、我的说明书、全局搜索、每日记录提醒",
+    "新增存储键 episodes / resources / letters / manual / remindCfg / voiceCfg；心境记录新增 tags / thinking / social / activity；日记新增 type 字段",
+    "保留 4.6 的模块化源码结构、分析算法与 normalizeState 钩子"
   ]
-},{"v":"4.5.1","d":"2026-12-28","t":"病史卡保存与刷新定位修复","items":["病史卡输入后自动保存","刷新保留当前页面，首次访问仍进入首页","改进本地数据库兼容性和错误提示"]},{"v":"4.5","d":"2026-12-28","t":"科普文献增补 · 表述边界修正","items":["科普与文献库增补 14 条:近五年研究与经典试验、指南,覆盖诊断鉴别、睡眠与心境、数字监测、心理教育与功能康复","修正\"每天短记优于每周长写\"的表述:记录频率没有优劣,能长期坚持、口径一致更重要,并标明证据仍有限","科普正文补充边界说明:经前加重数字不能当作患病率、前驱信号无统一时限、心理教育不能外推为单篇文章的效果"]},{v:'4.4',d:'2026-12-28',t:'本地数据库 · 旧记录自动迁移',items:['记录改存浏览器 IndexedDB，首次打开自动迁移原有记录，旧数据保留','迁移失败会回滚，不覆盖旧数据','多标签页同时编辑会提示冲突并阻止覆盖','算法与显示未改动，周报月报结果与原版一致']},{v:'4.3',d:'2026-12-26',t:'字号可调 · 四套配色',items:['字号整体加大一号,并可在「我的 → 外观与节奏」选择小／标准／大／特大','新增暖棕、鼠尾草、雾蓝、藕粉四套配色,可与白天／夜间组合','配色会同步调整侧栏、按钮、输入框与弹层的纸面颜色,不改变任何记录']},
-{v:'4.2',d:'2026-12-25',t:'低刺激 · 极简记录 · 安全行动与周期复盘',items:['新增低刺激模式、心境分数含义与可选深入记录','新增周/月复盘、分期预警行动卡与危机计划一页打印','新增备份提醒与每周系统日历提醒','修复 0 小时睡眠被误记为 8 小时的问题']},
-{v:'4.1',d:'2026-12-19',t:'Ella 冠名 · 双端下载 · 在线更新',items:['更名为「Ella双相情绪管理系统」','提供 GitHub 下载中心:电脑版 / 手机版在线打开或直接下载','新增「检查更新」,联网时提示新版本与更新说明','维护者可一键发布新版本并持续迭代']},
-{v:'4.0',d:'2026-12-19',t:'更名 · 反馈闭环 · 减压升级',items:['定名为「双相情绪管理系统」','新增用后建议与更新日志,可经常迭代','宠物重绘、跟随/漫游只显示宠物本体','默认开启减压模式,去掉进度条与连续打卡','新增手机 App 试用版']}];
+},{"v":"4.6","d":"2026-12-28","t":"模块化协作版","items":["按职责拆分存储、算法、页面和内容源码。","保留原有记录和分析逻辑，仍支持单文件使用。"]},{"v":"4.5.7","d":"2026-12-29","t":"手机版补上日记 · 资源 · 未来信 · 说明书 · 搜索 · 提醒","items":["手机版记录页新增「📔 日记」分段：自由写与 ABC 模板，按「事件—想法—情绪—行为—证据—替代想法」拆开写，不做 AI 分析","手机版趋势页新增本月心境日历（按分数上色）与最近 90 天标签统计；记心境时可以点选状态标签","手机版「我的」新增搜索：在本机的科普、方法、药物与记录里找，私密内容需手动勾选才会进入结果","手机版「我的 → 我的工具」新增心理资源、给未来的信（文字定时解锁）、我的说明书（可生成草稿、逐条改、导出 TXT）","手机版「我的」新增每日记录提醒：可设心境与睡眠两个时间，页面开着时到点提醒一次，也支持浏览器通知","手机版记录结构与电脑版保持一致，但两端备份仍按设备区分，不能互相导入","电脑版本次只同步版本号，功能与记录结构不变"]},{"v":"4.5.6","d":"2026-12-28","t":"手机版补上语音 · 环境音 · 加密备份 · 发作记录","items":["手机版服药提醒可选语音播报，到点读一遍药名；勾选服药时也会说一句鼓励（用设备自带语音，不支持时安静跳过）","手机版情绪急救箱新增「朗读步骤」与四种环境音（雨声/风声/白噪音/低频），声音由浏览器现场生成，不下载素材、不联网，离开这一页自动停止","手机版数据备份新增加密导出：自设至少 8 位口令，AES-GCM 加密；导入时自动识别加密文件并先问口令","手机版记录页新增「发作」分段：类型、开始与缓解日期、前驱表现、备注，自动算持续天数，只用于回顾与复诊，不做预测","手机版记录结构与电脑版一致，但两端备份仍按设备区分，不能互相导入","电脑版本次只同步版本号，功能与记录结构不变"]},{"v":"4.5.5","d":"2026-12-28","t":"发作记录 · 心理资源 · 全局搜索","items":["「支持」新增「发作记录」：类型、开始与缓解日期、前驱表现、备注，自动算持续天数，不做预测","情绪节律页新增本月心境日历，以及最近 90 天最常出现的标签统计","趋势页新增「用药打卡与当天心境」描述性对照，同时写明样本量与不能当作因果","睡眠页新增「翻转期怎么过」四段可以当下照做的脚本","日记新增 ABC 结构化模板：事件、想法、情绪强度、行为、证据、替代想法，不做 AI 推断","新增「我的」：心理资源、给未来的信（文字定时解锁）、我的说明书（由你逐条确认）","顶栏新增本机搜索，可找科普、方法、文献、药物、待办，可选是否包含日记与备注等私密内容","手机版同步版本号，界面与此前一致"]},{"v":"4.5.4","d":"2026-12-28","t":"记录维度 · 语音与声音 · 加密导出","items":["心境可多记思维速度、社会功能、活动量（都能留空），情绪节律页会分别画出曲线","服药打卡后给一句鼓励；服药闹钟可选语音播报，会读一遍药名（用设备自带语音）","情绪急救箱新增「朗读步骤」与环境音（雨声/风声/白噪音/低频），后者由浏览器实时合成，不下载素材、不联网","数据备份新增加密导出：自设口令、AES-GCM 加密，导入时会先问口令；普通明文导出仍保留","情绪节律页可设每日记录提醒，并能一键加入系统日历","超过 7 天没有记录时，首页只写一句「能回来就好」，不补记录、不计断签","夸夸库不再显示句数，新增按当下状态挑一句（难熬、睡不好、提不起劲……）","夜间模式主按钮降低明度与饱和度、文字改为浅色，减少刺眼","手机版本次同步版本号与夜间按钮配色，其余功能随后跟进"]},{"v":"4.5.3","d":"2026-12-28","t":"侧栏合并 · 首页只留今天","items":["电脑版左侧从 17 项合并为 7 项:「记录」「管理」「支持」「了解」四个页面内用分段切换,再进来时停在原来那一段","首页首屏只留三块:今天的状态摘要、下一步建议、现在记一笔;原来的 14 天曲线移到「趋势分析」","趋势页顶部新增「记录概览」,能看到心境、睡眠、日记、月经、支出、待办各有多少条","手机版界面与记录方式不变,只同步版本号;两端记录结构、备份与导入都不受影响"]},{"v":"4.5.2","d":"2026-12-28","t":"意见反馈 · 直接发给我们","items":["桌面版左侧「支持」新增「意见反馈」,手机版在「我的 → 更多」,写完点发送即可直达开发者,不用再导出文件","只发送你写的那段文字和可选的联系方式;情绪、睡眠、日记、用药这些记录不会跟着上传","提交失败会说明原因(内容太短、太频繁、网络不通),可以留在页面重试","同一网络下一小时最多 10 条,防止被刷","隐私说明与两端页脚同步更新:记录仍只存本机,只有主动提交的建议会发出去"]},{"v":"4.5.1","d":"2026-12-28","t":"病史卡保存与刷新定位修复","items":["病史卡输入后自动保存","刷新保留当前页面，首次访问仍进入首页","改进本地数据库兼容性和错误提示"]},{"v":"4.5","d":"2026-12-28","t":"科普文献增补 · 表述边界修正","items":["科普与文献库增补 14 条:近五年研究与经典试验、指南,覆盖诊断鉴别、睡眠与心境、数字监测、心理教育与功能康复","修正\"每天短记优于每周长写\"的表述:记录频率没有优劣,能长期坚持、口径一致更重要,并标明证据仍有限","科普正文补充边界说明:经前加重数字不能当作患病率、前驱信号无统一时限、心理教育不能外推为单篇文章的效果","手机版同步科普措辞(手机版不含文献库)","新增病史回顾卡：起病年龄、首次发作表现、发作次数、家族史、既往用药与疗效、本次想问的问题，桌面版可打印一页，手机版在「我的 → 就诊准备」","参赛版移除面向维护者的页面：分享与部署、用后建议、版本更新日志、检查更新、关于试用版与打包说明"]},{"v":"4.4","d":"2026-12-28","t":"本地数据库 · 旧记录自动迁移","items":["记录改存浏览器 IndexedDB，首次打开自动迁移原有记录，旧数据保留不删除","迁移失败会回滚并保留旧数据，不会覆盖；成功后可随时导出备份","多标签页同时编辑会提示冲突并阻止覆盖，保存失败可留在本页重试","新增按日期查询历史数据的接口，供后续模块使用","算法与显示未改动，周报月报结果与原版逐项一致"]},{"v":"4.3","d":"2026-12-26","t":"字号可调 · 四套配色","items":["字号整体加大一号,桌面版右上角「Aa」与手机版「我的」可选择小 / 标准 / 大 / 特大","新增暖棕手账、鼠尾草绿、雾蓝、藕粉四套配色,可与白天 / 夜间自由组合","配色同步调整侧栏、按钮、输入框、速记卡与弹层纸面,并改善夜间模式下速记卡文字对比度","字号与配色只影响显示,不改变记录、分析或存储"]},{"v":"4.2","d":"2026-12-25","t":"低负担记录 · 安全行动 · 隐私分享与周期复盘","items":["新增双端低刺激模式、极简记录与可选深入字段,补充心境分数含义","预警命中后直接显示分期行动卡,危机计划支持一页打印","家人摘要加入沟通需求与逐项隐私选择,新增家属行动页","新增周/月复盘、睡眠与心境同轴趋势及手动节律偏移标记","新增备份提醒、打开时补记与系统日历导出"]},{"v":"4.1","d":"2026-12-19","t":"Ella 冠名 · GitHub 开源交付 · 双端下载与在线更新","items":["更名为「Ella双相情绪管理系统」,桌面版、手机版与全部下载文件名统一","整理成可直接推送的 GitHub 开源仓库:下载中心、README、许可、贡献指南、Issue 模板与自动部署工作流","新增双端下载中心:电脑版与手机版都能在线打开或下载单文件 HTML,手机可扫码","新增「检查更新」:联网时读取版本清单,有新版本会温和提示并给出更新说明与下载入口","宠物改为动物自然姿态(蜷卧/趴卧/蹲伏/四足/栖息/游动/带壳/展翅),不再是直立人形","手机版动线重做:分段记录页、全局快捷记录、弹层返回、今日页首屏聚焦","新增一键发布脚本与 CHANGELOG 流程,维护者每次迭代只需一条命令即可发布新版本"]},{"v":"4.0","d":"2026-12-19","t":"更名 · 反馈闭环 · 减压升级","items":["新增「用后建议」:使用者导出建议包 / Issue 文案,维护者导入汇总并生成版本草稿","新增可维护的版本更新日志与 CHANGELOG / 更新公告导出导入","宠物重绘、跟随与漫游时只显示宠物本体","默认开启减压模式:移除进度条、完成率与连续打卡","新增手机 App 试用版"]},{"v":"3.0","d":"2026-12-19","t":"九项功能大升级","items":["每日一夸扩至 108 句 / 11 类,新增醒目横幅与夸夸库","10 套循证方法默认全启用,按每日 / 每周 / 按需分层","复发预警扩至 82 条 · 4 组 · 3 分期,支持检索、阈值与导出","内置 39 种双相常用药物、早中晚 / 睡前真闹钟","宠物扩至 35 种并支持自定义生成与三种陪伴模式","支出四层限额与冷静期、科普 31 篇可检索、危机计划结构化可操控"]}];
 function rMe(){
- const menu=[['medMgr','💊','药物与闹钟','39 种常用药可选'],['edu','📚','科普速览','31 篇可检索'],['crisis','🛟','危机计划与热线','一键可看'],['data','📦','数据备份与恢复','导出 / 导入'],];
+ const menu=[['medMgr','💊','药物与闹钟','39 种常用药可选'],['edu','📚','科普速览','31 篇可检索'],['crisis','🛟','危机计划与热线','一键可看'],['data','📦','数据备份与恢复','导出 / 导入'],['fbSend','💬','意见反馈','写给开发者,记录不会跟着发'],];
  return `<div class="t1">我的 ⚙️</div><div class="t2">设置都只存在这台设备上</div>
  <div class="c"><h3>👤 我的资料</h3><label class="fld">称呼(只用于问候)</label><input id="pfName" value="${esc(S.profile.name||'')}" placeholder="怎么称呼你"><button class="b sm mt" data-act="saveProfile">保存</button></div>
  <div class="c"><h3>🎨 外观与节奏</h3>
@@ -1269,9 +1476,20 @@ function rMe(){
    <div class="tiny muted mt">默认「标准」已比旧版大一号。</div></div>
   <div class="fold"><div class="tiny muted mb">配色（可与白天／夜间组合，共 8 种）</div><div class="pal-row">${PAL_DEF.map(([k,n,c])=>`<button class="pal-chip ${(S.palette||'paper')===k?'on':''}" data-act="palette" data-v="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div></div>
  <div class="c"><h3>🗂️ 就诊准备</h3><div class="menu" onclick="openHistorySheet()"><span class="mi">🗂️</span><span style="flex:1">病史回顾卡<div class="tiny muted">起病年龄 / 发作次数 / 家族史 / 用药经过，一页看完</div></span><span class="ms">›</span></div></div>
+ <div class="c"><h3>🧰 我的工具</h3>
+  <div class="menu" data-act="search"><span class="mi">🔍</span><span style="flex:1">搜索<div class="tiny muted">科普、方法、药物,可选是否包含日记与备注</div></span><span class="ms">›</span></div>
+  <div class="menu" data-act="resources"><span class="mi">🗃️</span><span style="flex:1">心理资源<div class="tiny muted">被爱过的一句话 / 管用过的应对,手动收藏</div></span><span class="ms">›</span></div>
+  <div class="menu" data-act="letters"><span class="mi">✉️</span><span style="flex:1">给未来的信<div class="tiny muted">文字定时解锁,未到期不显示正文</div></span><span class="ms">›</span></div>
+  <div class="menu" data-act="manual"><span class="mi">📄</span><span style="flex:1">我的说明书<div class="tiny muted">六段固定结构,可以先生成草稿再逐条改</div></span><span class="ms">›</span></div></div>
+ <div class="c"><h3>⏰ 每日记录提醒 <span class="r">${S.remindCfg&&S.remindCfg.enabled?'已开启':'已关闭'}</span></h3>
+  <div class="small muted mb">页面开着的时候到点提醒一次;当天已经记过就不再提醒。网页关掉后不能后台推送,也不带断签统计。</div>
+  <label class="li"><input type="checkbox" id="rmOn" data-act="rmOn" ${S.remindCfg&&S.remindCfg.enabled?'checked':''}><span class="txt">开启提醒</span></label>
+  <div class="grid2"><div><label class="fld">心境</label><input type="time" id="rmMood" value="${(S.remindCfg&&S.remindCfg.mood)||'21:00'}"></div>
+   <div><label class="fld">睡眠</label><input type="time" id="rmSleep" value="${(S.remindCfg&&S.remindCfg.sleep)||'08:30'}"></div></div>
+  <div class="row mt"><button class="b sm pri" data-act="rmSave">保存时间</button><button class="b sm" data-act="notify">开启浏览器通知</button></div></div>
  <div class="c"><h3>📋 更多</h3>${menu.map(m=>`<div class="menu" data-act="${m[0]}"><span class="mi">${m[1]}</span><span style="flex:1">${m[2]}<div class="tiny muted">${m[3]}</div></span><span class="ms">›</span></div>`).join('')}</div>
  ${S.lowStim?'':'<div class="c"><h3>🐾 桌面宠物</h3><div class="small muted">点右下角的小家伙可以抚摸、喂食、玩耍、换模式;它不会给你打分。</div><button class="b sm mt" data-act="petMenu">和它玩一会儿</button></div>'}
- <div class="tiny muted" style="text-align:center;padding:2px 10px 10px">${APP} ${VER}<br>数据仅存本机 · 无后端、无账号、无统计<br>本工具不替代精神科诊疗,药物调整请遵医嘱</div>`;
+ <div class="tiny muted" style="text-align:center;padding:2px 10px 10px">${APP} ${VER}<br>记录仅存本机 · 无账号、无统计<br>只有你主动提交的意见会发给我们<br>本工具不替代精神科诊疗,药物调整请遵医嘱</div>`;
 }
 
 /* ================= 弹层内容 ================= */
@@ -1333,6 +1551,7 @@ function openCope(i){
  if(i===4)body+=`<label class="fld">发生了什么</label><textarea id="crA" rows="2"></textarea><label class="fld">我脑中第一句话</label><textarea id="crB" rows="2"></textarea><label class="fld">换一种同样真实的说法</label><textarea id="crC" rows="2"></textarea><button class="b sm mt" data-act="copeSave">存进日记</button>`;
  if(i===6)body+=['听一首熟悉的歌','整理一格抽屉','数窗外的颜色','给植物浇点水','看 3 张喜欢的照片'].map(x=>`<div class="li"><span class="txt">${x}</span></div>`).join('');
  if(i===7)body+=`<div class="warnbox">有自伤念头或严重失控,请立即拨打 120 / 110,或全国心理援助热线 12356,并前往精神科急诊、不要独处。</div><button class="b pri" data-act="hotline">查看求助方式</button>`;
+ if(canSpeak())body+=`<div class="row mt"><button class="b sm" data-act="copeSpeak" data-v="${i}">🔊 朗读步骤</button><button class="b sm" onclick="stopSpeak()">停止朗读</button></div><div class="tiny muted mt">用设备自带的语音慢慢读,不方便看字的时候可以用。</div>`;
  sheet(c[0]+' '+c[1],body)
 }
 function openAffirmLib(){
@@ -1351,8 +1570,8 @@ function openMedMgr(){
   <div class="divider"></div><h3 style="font-size:13px">已在用的药</h3>
   ${S.meds.map(x=>`<div class="li"><span class="txt"><b>${esc(x.name)}</b> ${esc(x.dose||'')}<div class="sub">${x.times.map(slotName).join(' / ')} · ${x.times.join(' ')}</div></span><button class="b sm" data-act="mdDel" data-v="${x.id}">删</button></div>`).join('')||'<div class="empty">还没有添加</div>'}
   <div class="divider"></div><div class="grid2">${SLOTS.map(([k,d])=>`<div><label class="fld">${slotName(slotTime(k,d))}时段</label><input type="time" data-stime="${k}" value="${slotTime(k,d)}"></div>`).join('')}</div>
-  <div class="row mt"><button class="b sm" data-act="mdSlots">保存时段</button><button class="b sm" data-act="notify">开启通知</button></div>
-  <div class="tiny muted mt">闹钟需保持页面打开;开启浏览器通知后,切到别的标签页也能提醒。声音由本机生成,不联网。</div>`)
+  <div class="row mt"><button class="b sm" data-act="mdSlots">保存时段</button><button class="b sm" data-act="notify">开启通知</button><button class="b sm ${S.voiceCfg&&S.voiceCfg.med?'pri':''}" data-act="voiceMed">${S.voiceCfg&&S.voiceCfg.med?'🔊 语音播报:已开':'🔇 语音播报:已关'}</button></div>
+  <div class="tiny muted mt">语音用设备自带的合成声音,到点读一遍药名,勾选服药时也会说一句鼓励;不支持时会安静跳过。闹钟需保持页面打开;开启浏览器通知后,切到别的标签页也能提醒。声音由本机生成,不联网。</div>`)
 }
 function eduList(){return MEDU.map((e,i)=>({e,i})).filter(x=>eduCat==='全部'||x.e.cat===eduCat).filter(x=>!eduQ||(x.e.t+x.e.c).replace(/<[^>]+>/g,'').toLowerCase().includes(eduQ.toLowerCase()))}
 function eduRows(list){return list.map(x=>`<div class="li"><span class="txt"><b>${esc(x.e.t)}</b><div class="sub">${esc(x.e.cat||'自我管理')}</div></span><button class="b sm" data-act="eduOne" data-v="${x.i}">读</button></div>`).join('')||'<div class="empty">没有匹配的科普</div>'}
@@ -1369,6 +1588,13 @@ function openFb(){
   <div class="row mt"><button class="b sm pri" data-act="fbSave">存到本机</button><button class="b sm" data-act="fbExport">📦 导出建议包</button><button class="b sm" data-act="fbIssue">🐙 生成 Issue 文案</button></div>
   <div class="divider"></div><div class="small muted">已写下 ${S.feedback.length} 条:${S.feedback.slice(0,5).map(x=>`<div class="li"><span class="txt">${esc(x.text)}</span><span class="sub">${fmtCN(x.date)}</span></div>`).join('')}</div>
   <div class="tiny muted mt">维护者在桌面版「用后建议」页导入建议包、标状态、归纳成新版本并发布更新公告 —— 这样就可持续迭代。</div>`)
+}
+function openFbSend(){
+ sheet('意见反馈 💬',`<div class="small muted mb">用着哪里不顺手、想要什么、哪句话让你不舒服,都可以写在这里。只有你点「发送」时,这段文字和你愿意留的联系方式才会发到我们的服务器;记录、日记、用药不会一起发。</div>
+  <label class="fld">想说的话</label><textarea id="fsText" rows="5" maxlength="2000" placeholder="例如:首页能不能只留下最常用的三个按钮…"></textarea>
+  <label class="fld">联系方式(可不填)</label><input id="fsContact" maxlength="80" placeholder="邮箱或微信,方便我们有疑问时回你">
+  <button class="b pri mt" data-act="fbGo">发送</button>
+  <div class="tiny muted mt" id="fsTip">同一网络下一小时最多 10 条,是为了防刷。这条通路只用来收建议,不做病情咨询;有紧急情况请拨 120 / 110 或热线 12356。</div>`)
 }
 function openUpdates(){sheet('版本更新日志 ✨',UPDATES.map(u=>`<div class="c" style="margin:0 0 10px"><h3>v${u.v} · ${u.t}<span class="r">${u.d}</span></h3><ul style="margin-left:18px;font-size:12.5px;color:var(--text2)">${u.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')+`<div class="row mt"><button class="b sm pri" data-act="checkupd">🔄 检查在线更新</button></div><div class="tiny muted">桌面版可自行新增版本说明并导出 CHANGELOG.md / 更新公告.json,方便经常更新。</div>`)}
 /* ===== 在线检查更新:只读取同目录 version.json,不上传任何数据 ===== */
@@ -1428,13 +1654,64 @@ function backupReminder(){
  if(!overdue)return;DB.session.setItem(key,t);
  toast('记得备份一下',last?'最近备份日期:'+last:'还没有备份记录,可在「我的 → 数据备份」导出');
 }
+/* ===== 加密导出：AES-GCM + PBKDF2，口令只在本机用，不上传、不保存 ===== */
+let pendingEnc=null;
+function b64buf(buf){const a=new Uint8Array(buf);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
+function bufb64(s){const bin=atob(s),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
+async function deriveKey(pw,salt,iter){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptPayload(text,pw){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=150000;
+ const key=await deriveKey(pw,salt,iter);
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text));
+ return {_enc:'ella-aes-gcm',v:1,iterations:iter,salt:b64buf(salt),iv:b64buf(iv),data:b64buf(ct)};
+}
+async function decryptPayload(obj,pw){
+ const key=await deriveKey(pw,bufb64(obj.salt),obj.iterations||150000);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:bufb64(obj.iv)},key,bufb64(obj.data));
+ return new TextDecoder().decode(pt);
+}
+function exportEnc(){
+ if(!(window.crypto&&crypto.subtle)){toast('这台设备不支持','浏览器没有提供加密能力,请先用普通导出','warn');return}
+ sheet('加密导出 🔒',`<div class="small muted mb">备份文件会用口令加密(AES-GCM,口令经 PBKDF2 派生)。口令不上传、不保存在任何地方——忘了就打不开,请自己记牢。</div>
+  <label class="fld">口令(至少 8 位)</label><input type="password" id="encPw" autocomplete="new-password">
+  <label class="fld">再输一次</label><input type="password" id="encPw2" autocomplete="new-password">
+  <button class="b pri mt" data-act="encDo">生成加密文件</button>
+  <div class="tiny muted mt">加密只保护文件本身;文件丢了、口令忘了都无法找回,建议同时留一份普通导出放在自己信任的地方。</div>`);
+}
 function openData(){
  const last=(S.backup||{}).last;
  sheet('数据备份 📦',`<div class="small muted mb">所有记录只存本机 IndexedDB，旧记录在首次启动时迁移。换设备、清缓存会丢,建议定期导出。</div>
   <div class="okbox" id="backupLast">最近备份:${last?esc(last):'还没有备份记录'}</div>
   <div class="row"><button class="b sm pri" data-act="exportAll">📦 导出全部数据</button><label class="b sm" style="position:relative;overflow:hidden">📥 导入备份<input type="file" accept="application/json" style="position:absolute;inset:0;opacity:0" data-act="importAll"></label></div>
+  <div class="row mt"><button class="b sm" data-act="exportEnc">🔒 加密导出(设口令)</button></div>
   <div class="row mt"><button class="b sm" data-act="backupICS">每周备份提醒加入系统日历</button></div><div class="tiny muted mt">下载 ICS 后用系统日历打开并导入;提醒由日历应用执行,网页不会自动提醒。</div>
-  <div class="divider"></div><div class="tiny muted">导出的是你自己的记录;分享系统文件或部署网页不会带走这些数据。</div>`)
+  <div class="divider"></div><div class="tiny muted">普通导出是明文 JSON,方便自己查看;加密导出要设至少 8 位口令,忘记就打不开,建议同时留一份普通导出。两种文件都用上面的「导入备份」读回,加密文件会先问口令。<br>导出的是你自己的记录;分享系统文件或部署网页不会带走这些数据。</div>`)
+}
+async function encDoMobile(el){
+ const pw=$('#encPw').value,pw2=$('#encPw2').value;
+ if(pw.length<8){toast('口令太短','至少 8 位','warn');return}
+ if(pw!==pw2){toast('两次不一致','再核对一下口令','warn');return}
+ if(el){el.disabled=true;el.textContent='加密中…'}
+ try{
+  const data={_device:'mobile'};Object.keys(DEF).forEach(k=>data[k]=S[k]);
+  S.backup=Object.assign({},S.backup||{},{last:todayStr()});data.backup=S.backup;save('backup');
+  const obj=await encryptPayload(JSON.stringify(data),pw);
+  dl(JSON.stringify(obj),`Ella_加密备份_手机_${todayStr()}.json`,'application/json;charset=utf-8');
+  closeSheet();toast('已导出','文件已加密,请连同口令一起妥善保存');
+ }catch(e){if(el){el.disabled=false;el.textContent='生成加密文件'}toast('加密失败','这台浏览器可能限制了加密功能,可以先用普通导出','warn')}
+}
+async function decDoMobile(el){
+ if(!pendingEnc)return;
+ const input=$('#decPw'),tip=$('#decTip');
+ if(!input||!input.value){if(tip)tip.textContent='先输入口令';return}
+ if(el){el.disabled=true;el.textContent='解密中…'}
+ try{
+  const txt=await decryptPayload(pendingEnc,input.value),d=JSON.parse(txt);
+  DB.restore(d);pendingEnc=null;closeSheet();normalizeState();initTheme();renderPet();render();toast('已导入','数据恢复成功');
+ }catch(e){if(el){el.disabled=false;el.textContent='解密并导入'}if(tip)tip.textContent='口令不对,或文件被改动过'}
 }
 function openAbout(){
  sheet('关于手机版试用 ℹ️',`<div class="small muted mb">这是 ${APP} 的<b>手机 App 试用版</b>:单文件网页应用,离线可用、无需安装、无需账号,数据只存本机。</div>
@@ -1490,12 +1767,25 @@ function petAction(k){
 }
 function setPetMode(m){S.pet.mode=m;save('pet');renderPet();petSay(m==='follow'?'我来陪着你走~ 你去哪我去哪':m==='roam'?'我自己到处逛逛,想我了就点我':'好啦,我就待在这儿等你');toast('陪伴模式',m==='follow'?'跟随手指(只显示宠物)':m==='roam'?'自由漫游':'固定位置')}
 const exportAllMobile=()=>{const d={_device:'mobile'},t=todayStr();Object.keys(DEF).forEach(k=>d[k]=S[k]);d.backup=Object.assign({},S.backup,{last:t});dl(JSON.stringify(d,null,2),`Ella双相情绪管理系统_手机备份_${t}.json`,'application/json');S.backup.last=t;save('backup');const el=$('#backupLast');if(el)el.textContent='最近备份:'+t;toast('已导出','请妥善保存')};
-const importAllMobile=(v,b)=>{const f=b.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);DB.restore(d);normalizeState();closeSheet();initTheme();renderPet();render();toast('已导入','数据恢复成功')}catch(e){toast('导入失败','文件格式不正确')}};r.readAsText(f)};
+const importAllMobile=(v,b)=>{const f=b.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{
+  let d;try{d=JSON.parse(r.result)}catch(e){toast('导入失败','文件格式不正确');b.value='';return}
+  b.value='';
+  if(d&&d._enc==='ella-aes-gcm'){
+   pendingEnc=d;
+   sheet('这是加密备份 🔒',`<div class="small muted mb">输入当初设置的口令。口令只在这台手机上用来解密,不会发送到任何地方。</div>
+    <label class="fld">口令</label><input type="password" id="decPw" autocomplete="current-password">
+    <button class="b pri mt" data-act="decDo">解密并导入</button>
+    <div class="tiny muted mt" id="decTip">口令不对就打不开;文件本身不会上传。</div>`);
+   return;
+  }
+  try{DB.restore(d);normalizeState();closeSheet();initTheme();renderPet();render();toast('已导入','数据恢复成功')}catch(e){toast('导入失败','文件格式不正确,或不是手机版的备份')}};
+  r.readAsText(f)};
 function captureMood(o){
  const note=$('#mNote');if(note)o.note=note.value.trim();
  const more=$('#moodMore');if(!more)return;
  [['energy','#mEnergy'],['anxiety','#mAnxiety'],['irritability','#mIrritability']].forEach(([k,id])=>{const el=$(id);if(!el||el.value==='')return;const n=+el.value;if(Number.isFinite(n)&&n>=0&&n<=10)o[k]=n});
  const unusual=$('#mUnusual');if(unusual)o.unusual=unusual.checked;
+const tags=$$('#moodMore .pill.on').map(x=>x.dataset.v);o.tags=tags;
 }
 
 const AC={
@@ -1523,10 +1813,54 @@ const AC={
  mdDel:v=>{S.meds=S.meds.filter(x=>x.id!==v);save('meds');openMedMgr();render()},
  mdSlots:()=>{$$('[data-stime]').forEach(x=>{S.medSlots[x.dataset.stime]=x.value});save('medSlots');closeSheet();render();toast('已保存','服药时段已更新')},
  notify:()=>{if('Notification'in window)Notification.requestPermission().then(p=>toast('通知权限',p==='granted'?'已开启':'可在浏览器设置里开启'))},
+ voiceMed:()=>{if(!S.voiceCfg)S.voiceCfg={med:false};S.voiceCfg.med=!S.voiceCfg.med;save('voiceCfg');openMedMgr();toast('语音播报',S.voiceCfg.med?(canSpeak()?'已开启:到点会读一遍药名':'这台设备没有可用的语音合成,会安静跳过'):'已关闭')},
+ copeSpeak:v=>{const c=COPING[+v];if(!c)return;const ok=speak(c[0]+' '+c[1]+'。'+c[2]+'。'+c[3]);if(!ok)toast('读不了','这台设备没有可用的语音合成','warn')},
+ snd:v=>{const box=$('#sndVol'),vol=box?+box.value:35,ok=playSound(v,vol),tip=$('#sndTip');
+  if(!ok){if(tip)tip.textContent='这台设备不能播放,可以先跳过';return}
+  if(tip)tip.textContent=v==='stop'?'已停止':'正在播放,可以调音量;离开这一页会停'},
+ epiAdd:()=>{const start=$('#epStart').value||todayStr(),end=$('#epEnd').value;
+  if(end&&end<start){toast('日期不对','缓解日期不能早于开始日期','warn');return}
+  S.episodes.push({id:uid(),type:$('#epType').value,start,end,prodrome:$('#epPro').value.trim(),note:$('#epNote').value.trim()});
+  save('episodes');render();toast('已保存','这次记录已加入时间线')},
+ epiEnd:v=>{const e=S.episodes.find(x=>x.id===v);if(!e)return;e.end=e.end?'':todayStr();save('episodes');render();toast(e.end?'已标记缓解':'已撤销','只改这一条记录')},
+ epiDel:v=>{if(!confirm('删除这次发作记录?删除后无法恢复。'))return;S.episodes=S.episodes.filter(x=>x.id!==v);save('episodes');render();toast('已删除')},
  saveSleep:()=>{const t=todayStr(),o=S.sleep.find(x=>x.date===t)||{date:t},raw=$('#sHours').value.trim(),h=+raw;if(raw===''||!Number.isFinite(h)||h<0||h>24){toast('请核对睡眠时长','填写 0–24 小时；整夜未睡可以记 0');return}o.bed=$('#sBed').value;o.wake=$('#sWake').value;o.hours=h;o.recorded=true;
   if(!S.sleep.includes(o))S.sleep.push(o);save('sleep');render();toast('记下了','规律作息比时长更重要一点 🌙')},
  journal:()=>openJournal(),
- journalSave:()=>{S.journal.push({id:uid(),date:todayStr(),title:$('#jTitle').value.trim(),text:$('#jText').value,mood:+$('#jMood').value});save('journal');closeSheet();toast('已保存','写下来就已经很好了','ok');render()},
+ journalSave:()=>{S.journal.push({id:uid(),date:todayStr(),title:$('#jTitle').value.trim(),text:$('#jText').value,type:'free',mood:+$('#jMood').value});save('journal');closeSheet();toast('已保存','写下来就已经很好了','ok');render()},
+ abcOpen:()=>openAbc(),
+ abcSave:()=>{const a=$('#jA').value.trim(),th=$('#jB').value.trim();
+  if(!a&&!th){toast('还差一点','至少写下事件或想法','warn');return}
+  const ev=$('#jEv').value.trim(),alt=$('#jAlt').value.trim();
+  const text=['A · 事件：'+a,'B · 想法：'+th,'情绪与强度：'+$('#jEmo').value.trim(),'C · 行为：'+$('#jC').value.trim(),ev?'支持／不支持的证据：'+ev:'',alt?'替代想法：'+alt:''].filter(Boolean).join('\n');
+  S.journal.push({id:uid(),date:todayStr(),title:$('#jTitle2').value.trim()||'ABC 记录',text,type:'abc',mood:0});
+  save('journal');closeSheet();toast('已保存','写下来就已经很好了');if(cur==='record')render()},
+ jDel:v=>{if(!confirm('删除这篇日记?删除后无法恢复。'))return;S.journal=S.journal.filter(x=>x.id!==v);save('journal');render();toast('已删除')},
+ tagPick:v=>{const el=$$('#moodMore [data-act="tagPick"]').find(x=>x.dataset.v===v);if(el)el.classList.toggle('on')},
+ search:()=>openSearch(),
+ srGo:v=>{const x=srResults[+v];if(!x)return;x.go()},
+ resources:()=>openResources(),
+ resAdd:()=>{const text=$('#resText').value.trim();if(!text){toast('写点什么再存吧','一句话也可以','warn');return}
+  S.resources.push({id:uid(),kind:$('#resKind').value,date:$('#resDate').value||todayStr(),text,note:$('#resNote').value.trim()});
+  save('resources');openResources();toast('已存下','这条已经留在资源库里')},
+ resCopy:v=>{const x=S.resources.find(r=>r.id===v);if(x)copyText(x.text)},
+ resDel:v=>{if(!confirm('删除这条?'))return;S.resources=S.resources.filter(r=>r.id!==v);save('resources');openResources()},
+ letters:()=>openLetters(),
+ ltAdd:()=>{const body=$('#ltBody').value.trim();if(!body){toast('正文还是空的','写一句也好','warn');return}
+  const unlock=$('#ltUnlock').value||todayStr();
+  S.letters.push({id:uid(),title:$('#ltTitle').value.trim()||'写给未来的我',unlock,body,created:todayStr()});
+  save('letters');openLetters();toast('已封存',fmtCN(unlock)+' 之后可以打开')},
+ ltCopy:v=>{const x=S.letters.find(l=>l.id===v);if(x)copyText(x.body)},
+ ltDel:v=>{if(!confirm('删除这封信?删除后无法恢复。'))return;S.letters=S.letters.filter(l=>l.id!==v);save('letters');openLetters()},
+ manual:()=>openManual(),
+ mnDraft:()=>{const draft=manualDraft(),m=manualItems();MANUAL_KEYS.forEach(([k])=>{if(!m[k]&&draft[k])m[k]=draft[k]});
+  S.manual={items:m,updatedAt:todayStr(),confirmed:false};save('manual');openManual();toast('已填入草稿','请逐条读一遍,改到你自己认可再保存')},
+ mnCopy:()=>copyText(manualText()),
+ mnTxt:()=>{dl(manualText(),`我的说明书_${todayStr()}.txt`,'text/plain;charset=utf-8');toast('已导出','文件只包含你写的内容')},
+ mnSave:()=>{const items={};$$('[data-mn]').forEach(el=>{items[el.dataset.mn]=el.value.trim()});
+  S.manual={items,updatedAt:todayStr(),confirmed:true};save('manual');toast('已保存','这份说明书写的是你自己的话');openManual()},
+ rmSave:()=>{if(!S.remindCfg)S.remindCfg={enabled:false,mood:'21:00',sleep:'08:30'};
+  S.remindCfg.mood=$('#rmMood').value||'21:00';S.remindCfg.sleep=$('#rmSleep').value||'08:30';save('remindCfg');render();toast('已保存',`心境 ${S.remindCfg.mood} · 睡眠 ${S.remindCfg.sleep}`)},
  cope:v=>openCope(+v),
  copeSave:()=>{const t=[$('#crA').value,$('#crB').value,$('#crC').value].filter(Boolean).join(' → ');if(t){S.journal.push({id:uid(),date:todayStr(),title:'认知重评',text:t,mood:5});save('journal')}closeSheet();toast('已存进日记','慢慢来 🌿')},
  breath:()=>{const orb=$('#orb');if(!orb)return;if(breathT){clearTimeout(breathT);breathT=null;orb.textContent='准备';orb.style.transform='';return}
@@ -1553,17 +1887,39 @@ const AC={
  fbExport:()=>{if(!S.feedback.length){toast('还没有建议','先写一条','warn');return}
   dl(JSON.stringify({_type:'bipolar-feedback',_app:APP,_date:todayStr(),suggestions:S.feedback.map(x=>({cat:'feat',text:x.text,by:x.by,date:x.date}))},null,2),`用后建议包_${todayStr()}.json`,'application/json');toast('已导出','发给维护者即可,不含健康记录')},
  fbIssue:()=>{const t=['### 用后建议 · '+APP,'',...S.feedback.map(x=>'- '+x.text)].join('\n');dl(t,`建议_Issue_${todayStr()}.md`,'text/markdown');toast('已生成','可贴到 GitHub Issue')},
+ fbSend:()=>openFbSend(),
+ fbGo:async()=>{
+  const t=$('#fsText'),c=$('#fsContact');
+  const tip=m=>{const e=$('#fsTip');if(e)e.textContent=m};
+  if(!t)return;
+  const text=t.value.trim();
+  if(text.length<2){tip('再多写两个字吧');t.focus();return}
+  if(text.length>2000){tip('有点长了,缩到 2000 字以内吧');return}
+  tip('正在发送…');
+  try{
+   const r=await fetch('https://api.zxczxc.cyou/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,contact:(c.value||'').trim(),page:'mobile'})});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j&&j.ok){t.value='';c.value='';tip('收到啦,谢谢你愿意说这些 🌿');toast('收到了','我们会认真看,谢谢你说出来');return}
+   tip((j&&j.msg)||'没发出去,过一会儿再试一次');
+  }catch(e){tip('连不上服务器,先看看网络;也可以直接发微信给我们')}
+ },
  updates:()=>openUpdates(),checkupd:()=>checkOnlineUpdate(false),crisis:()=>openCrisis(),hotline:()=>openHotline(),
  crisisSave:()=>{S.crisisSigns=$('#cSigns').value;S.crisisDo=$('#cDo').value;S.crisisWho=$('#cWho').value;save('crisisSigns');save('crisisDo');save('crisisWho');closeSheet();toast('已保存','平稳时和信任的人一起看过会更稳妥')},
  crisisCopy:()=>copyText(`我的危机计划\n早期信号:${S.crisisSigns||''}\n能稳住我的事:${S.crisisDo||''}\n可联系的人:${S.crisisWho||''}\n紧急:120 / 110 / 12356`),crisisPrint:()=>crisisPrint(),
  data:()=>openData(),backupICS:()=>backupICS(),
  exportAll:exportAllMobile,
+ exportEnc:()=>exportEnc(),
+ encDo:(v,el)=>encDoMobile(el),
+ decDo:(v,el)=>decDoMobile(el),
  about:()=>openAbout()
 };
 function saveSpendFrom(ai,ni){const a=+$(ai).value,n=$(ni).value.trim();if(!a){toast('填个金额','也可以直接关掉不记','warn');return}
  S.spend.push({id:uid(),date:todayStr(),amt:a,note:n,cool:true});save('spend');render();toast('先放一放','24 小时后再决定,不着急 🌿')}
 const CH={
- medck:(v,b)=>{const t=todayStr();S.medLog[t]=S.medLog[t]||{};S.medLog[t][v]=b.checked;save('medLog');render()},
+ rmOn:(v,b)=>{if(!S.remindCfg)S.remindCfg={enabled:false,mood:'21:00',sleep:'08:30'};S.remindCfg.enabled=b.checked;save('remindCfg');render();toast('提醒',b.checked?'已开启:页面开着时到点提醒一次':'已关闭')},
+ srPriv:(v,b)=>{srAll=b.checked;srRender()},
+ medck:(v,b)=>{const t=todayStr();S.medLog[t]=S.medLog[t]||{};S.medLog[t][v]=b.checked;save('medLog');render();
+  if(b.checked){const msg=MED_PRAISE[Math.floor(Math.random()*MED_PRAISE.length)];toast('已记下',msg);speakIfOn('med',msg)}},
  evick:(v,b)=>{const t=todayStr(),a=S.eviDone[t]||[];S.eviDone[t]=b.checked?[...a,v]:a.filter(x=>x!==v);save('eviDone')},
  wdck:(v,b)=>{const t=todayStr(),[k,i]=v.split('_');S.warn[t]=S.warn[t]||{};S.warn[t][k]=S.warn[t][k]||[];S.warn[t][k][+i]=b.checked;save('warn');render()},
  importAll:importAllMobile
@@ -1573,7 +1929,9 @@ const IN={
  mdSearch:(v,b)=>{const q=b.value.trim(),box=$('#mdList');if(!box)return;
   const list=MED_LIB.filter(x=>!q||x.n.includes(q)||x.cat.includes(q)).slice(0,12);
   box.innerHTML=list.map(x=>`<div class="li"><span class="txt">${esc(x.n)}<div class="sub">${esc(x.cat)} · ${(x.spec||[]).join(' / ')}</div></span><button class="b sm" data-act="mdPick" data-v="${esc(x.n)}">选</button></div>`).join('')||'<div class="empty">药库里没有,可在下面自行填报</div>'},
- petName:(v,b)=>{S.pet.name=b.value;save('pet');renderPet()}
+ petName:(v,b)=>{S.pet.name=b.value;save('pet');renderPet()},
+ srQ:()=>{srRender()},
+ sndVol:(v,b)=>{setSoundVol(+b.value)}
 };
 function bind(){
  const page=$('#page');
@@ -1589,6 +1947,7 @@ function bind(){
 }
 function render(){
  rememberTab();
+ if(cur!=='firstaid')stopSound();
  $('#page').innerHTML=({today:rToday,record:rRecord,firstaid:rFirstaid,petpage:rPetPage,me:rMe})[cur]();
  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===cur));bind();
 }
@@ -1598,6 +1957,7 @@ function checkAlarm(){if(!S.alarm.enabled)return;const now=new Date(),hm=String(
  const due=[];S.meds.forEach(m=>m.times.forEach((tm,i)=>{if(tm===hm&&!(S.medLog[t]||{})[m.id+'_'+i])due.push({m,i,tm})}));
  if(!due.length||DB.session.getItem('bwm_rem_'+t+'_'+hm))return;DB.session.setItem('bwm_rem_'+t+'_'+hm,'1');
  if(S.alarm.sound)playBeep();
+ speakIfOn('med','该服药了。'+due.map(x=>x.m.name).join('、')+'。');
  if('Notification'in window&&Notification.permission==='granted'){try{new Notification('该服药啦 💊',{body:due.map(x=>x.m.name).join('、')})}catch(e){}}
  sheet('该服药啦 💊',due.map(x=>`<div class="li"><span class="txt">${esc(x.m.name)} ${esc(x.m.dose||'')} · ${x.tm}</span></div>`).join('')+`<div class="row mt"><button class="b pri" data-act="nav" data-v="today">去勾选</button><button class="b" data-act="close">稍后</button></div><div class="tiny muted mt">只提醒,不调量;漏服记下来复诊时告诉医生就好。</div>`);
 }
@@ -1622,7 +1982,7 @@ function init(){
  $('#btnAffirm').onclick=()=>AC.affirm();
  $$('.tab').forEach(t=>t.onclick=()=>AC.nav(t.dataset.v));
  setInterval(checkAlarm,20000);
- 
+ setInterval(checkDailyReminders,30000);
  setInterval(()=>{if(petExpr==='idle'&&Math.random()<.35){const H=new Date().getHours();petSay(H<10?'早上好呀,今天也一起慢慢来 🌅':H>=22?'很晚了,今天的事就到这里吧 🌙':'我在哦,想摸摸我就点一下')}},180000);
 }
 document.body.inert=true;
